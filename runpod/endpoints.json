@@ -1,0 +1,6 @@
+{
+  "_source": "the CPSC 521 tma-litmus endpoints (tma-litmus/runpod/endpoints.json, read 2026-12-03); worker image docker.io/mrggc/tma-litmus-worker:v1 = Python + runpod + libcuda only; endpoint timeout 600 s, idle 5 s, workers min 0",
+  "h100": {"endpoint_id": "llc9xu1jfgkbii", "gpu": "NVIDIA H100 80GB HBM3", "usd_per_s": 0.0016361},
+  "b200": {"endpoint_id": "3vpvoub68m8q40", "gpu": "NVIDIA B200", "usd_per_s": 0.0033861},
+  "endpoint_timeout_s": 600
+}

@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "map_sha256": "c909b2737919837cd148ac2ca0e70b0a01c98297c53656ee5e5fbe675c5543cd",
+ "file": "corpus/out/triton/attn_fwd_causal.sm_90a.ptx",
+ "arch": "sm_90a",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "gpu_uuid": "GPU-8fdea78e-849e-f318-3739-c55e0c16616c",
+ "shape": {
+  "name": "3x5x384",
+  "args": {
+   "Z": 3,
+   "H": 5,
+   "N_CTX": 384
+  }
+ },
+ "tiles": 45,
+ "launches": 3,
+ "counts": [
+  180,
+  45,
+  90,
+  180,
+  30,
+  60,
+  30,
+  60,
+  60,
+  120,
+  360,
+  360,
+  360,
+  60,
+  120,
+  60,
+  120,
+  120,
+  240,
+  180,
+  45,
+  90,
+  45,
+  90,
+  0,
+  180,
+  360,
+  360,
+  360,
+  45,
+  90,
+  45,
+  90,
+  180,
+  180,
+  180,
+  180,
+  0,
+  180,
+  180,
+  0,
+  180,
+  180,
+  0,
+  180,
+  180,
+  0,
+  180,
+  90
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.0325,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "3ef69f95190df4fdceede33d7cd8545c70c832b66d43a43ebe5202fc23ab411f",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0588,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.0294,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "3ef69f95190df4fdceede33d7cd8545c70c832b66d43a43ebe5202fc23ab411f",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0588,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.0284,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "735a8b7cc2a2350fa448e26ef212e02e4f4c69e7b9b08e9b615f562444f54ecd",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.1347,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "attn_fwd_causal.sm_90a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    3,
+    15,
+    1
+   ],
+   "block": 128,
+   "smem": 98336
+  },
+  "part": "triton_causal_h100"
+ }
+}

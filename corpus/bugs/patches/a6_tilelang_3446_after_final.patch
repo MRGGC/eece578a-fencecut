@@ -1,0 +1,30 @@
+Synthetic after (final) of TileLang #3446, emulating PR tile-ai/tilelang#3462
+(commits 2-6, 52e3418..ce8e4bd: fence.proxy.async before the shared barrier, in every thread).
+Applies to TileLang 0.1.16's generated corpus/out/tilelang/fa_fwd.{sm_90a,sm_100a}.cu (agent D, P8).
+
+--- a/fa_fwd.sm_90a.cu
++++ b/fa_fwd.sm_90a.cu
+@@ -232,9 +232,9 @@
+     for (int i_8 = 0; i_8 < 4; ++i_8) {
+       tl::ptx_stmatrix_m8n8_x4((&(((half_t*)O_shared)[((((((((int)threadIdx.x) >> 5) * 1024) + ((((int)threadIdx.x) & 15) * 64)) + (i_8 * 16)) + (((((int)threadIdx.x) & 31) >> 4) * 8)) - 4096)])), __pack_half2(((half_t)acc_o[(i_8 * 8)]), ((half_t)acc_o[((i_8 * 8) + 1)])), __pack_half2(((half_t)acc_o[((i_8 * 8) + 2)]), ((half_t)acc_o[((i_8 * 8) + 3)])), __pack_half2(((half_t)acc_o[((i_8 * 8) + 4)]), ((half_t)acc_o[((i_8 * 8) + 5)])), __pack_half2(((half_t)acc_o[((i_8 * 8) + 6)]), ((half_t)acc_o[((i_8 * 8) + 7)])));
+     }
++    tl::fence_proxy_async();
+     tl::__sync_thread_partial(3, 128);
+     if (tl::tl_shuffle_elect<128>()) {
+-      tl::fence_proxy_async();
+       tl::tma_store((&(Output[(((int)blockIdx.x) * 4096)])), (&(((half_t*)O_shared)[0])), 8192);
+       tl::tma_store_arrive();
+       tl::tma_store_wait<0, true>();
+--- a/fa_fwd.sm_100a.cu
++++ b/fa_fwd.sm_100a.cu
+@@ -219,9 +219,9 @@
+     for (int i_10 = 0; i_10 < 4; ++i_10) {
+       tl::ptx_stmatrix_m8n8_x4((&(((half_t*)O_shared)[((((((((int)threadIdx.x) >> 5) * 1024) + ((((int)threadIdx.x) & 15) * 64)) + (i_10 * 16)) + (((((int)threadIdx.x) & 31) >> 4) * 8)) - 4096)])), __pack_half2(((half_t)acc_o[(i_10 * 8)]), ((half_t)acc_o[((i_10 * 8) + 1)])), __pack_half2(((half_t)acc_o[((i_10 * 8) + 2)]), ((half_t)acc_o[((i_10 * 8) + 3)])), __pack_half2(((half_t)acc_o[((i_10 * 8) + 4)]), ((half_t)acc_o[((i_10 * 8) + 5)])), __pack_half2(((half_t)acc_o[((i_10 * 8) + 6)]), ((half_t)acc_o[((i_10 * 8) + 7)])));
+     }
++    tl::fence_proxy_async();
+     tl::__sync_thread_partial(3, 128);
+     if (tl::tl_shuffle_elect<128>()) {
+-      tl::fence_proxy_async();
+       tl::tma_store((&(Output[(((int)blockIdx.x) * 4096)])), (&(((half_t*)O_shared)[0])), 8192);
+       tl::tma_store_arrive();
+       tl::tma_store_wait<0, true>();

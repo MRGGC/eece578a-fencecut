@@ -1,0 +1,736 @@
+[
+ {
+  "file": "corpus/out/cutlass/cutlass_ex49.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 26288,
+  "ptx_fences": 16,
+  "sass_view_fences": 31,
+  "sass_view_fences_without_ptx_fences": 15,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 40728,
+  "ptx_fences": 0,
+  "sass_view_fences": 12,
+  "sass_view_fences_without_ptx_fences": 12,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/cutlass_ex55.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 10120,
+  "ptx_fences": 12,
+  "sass_view_fences": 23,
+  "sass_view_fences_without_ptx_fences": 11,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/cutlass_ex71.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 30696,
+  "ptx_fences": 57,
+  "sass_view_fences": 106,
+  "sass_view_fences_without_ptx_fences": 49,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 221312,
+  "ptx_fences": 128,
+  "sass_view_fences": 648,
+  "sass_view_fences_without_ptx_fences": 520,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/cutlass_ex88.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "ptxas step",
+  "sass_instructions": 107784,
+  "ptx_fences": 162,
+  "sass_view_fences": 351,
+  "sass_view_fences_without_ptx_fences": 189,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/gemm_sm100_1sm_c1.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1712,
+  "ptx_fences": 8,
+  "sass_view_fences": 14,
+  "sass_view_fences_without_ptx_fences": 6,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/gemm_sm100_2sm_c2.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1880,
+  "ptx_fences": 8,
+  "sass_view_fences": 15,
+  "sass_view_fences_without_ptx_fences": 7,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/gemm_sm90_coop_c1.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1440,
+  "ptx_fences": 4,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 3,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/gemm_sm90_coop_c2.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1496,
+  "ptx_fences": 4,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 3,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/cutlass/gemm_sm90_pingpong_c1.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1560,
+  "ptx_fences": 8,
+  "sass_view_fences": 11,
+  "sass_view_fences_without_ptx_fences": 3,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cld.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 4224,
+  "ptx_fences": 12,
+  "sass_view_fences": 12,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cld.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 4168,
+  "ptx_fences": 12,
+  "sass_view_fences": 12,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cld_zoo.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 352,
+  "ptx_fences": 3,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cld_zoo.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 352,
+  "ptx_fences": 3,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/corw.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 6776,
+  "ptx_fences": 20,
+  "sass_view_fences": 36,
+  "sass_view_fences_without_ptx_fences": 18,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/corw.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 6752,
+  "ptx_fences": 20,
+  "sass_view_fences": 36,
+  "sass_view_fences_without_ptx_fences": 18,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cowr.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 10960,
+  "ptx_fences": 34,
+  "sass_view_fences": 54,
+  "sass_view_fences_without_ptx_fences": 26,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/cowr.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 8936,
+  "ptx_fences": 34,
+  "sass_view_fences": 54,
+  "sass_view_fences_without_ptx_fences": 26,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/fixtures.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 520,
+  "ptx_fences": 3,
+  "sass_view_fences": 4,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/fixtures.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 520,
+  "ptx_fences": 3,
+  "sass_view_fences": 4,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/gla.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 5192,
+  "ptx_fences": 20,
+  "sass_view_fences": 28,
+  "sass_view_fences_without_ptx_fences": 8,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/gla.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 4544,
+  "ptx_fences": 20,
+  "sass_view_fences": 28,
+  "sass_view_fences_without_ptx_fences": 8,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 27920,
+  "ptx_fences": 67,
+  "sass_view_fences": 117,
+  "sass_view_fences_without_ptx_fences": 52,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 28072,
+  "ptx_fences": 67,
+  "sass_view_fences": 117,
+  "sass_view_fences_without_ptx_fences": 52,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 15248,
+  "ptx_fences": 31,
+  "sass_view_fences": 56,
+  "sass_view_fences_without_ptx_fences": 25,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 15144,
+  "ptx_fences": 31,
+  "sass_view_fences": 56,
+  "sass_view_fences_without_ptx_fences": 25,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca_fixtures.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 6296,
+  "ptx_fences": 10,
+  "sass_view_fences": 20,
+  "sass_view_fences_without_ptx_fences": 10,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca_fixtures.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 6272,
+  "ptx_fences": 10,
+  "sass_view_fences": 20,
+  "sass_view_fences_without_ptx_fences": 10,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca_mbar.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3392,
+  "ptx_fences": 6,
+  "sass_view_fences": 11,
+  "sass_view_fences_without_ptx_fences": 5,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_ca_mbar.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3360,
+  "ptx_fences": 6,
+  "sass_view_fences": 11,
+  "sass_view_fences_without_ptx_fences": 5,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_t.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 5312,
+  "ptx_fences": 11,
+  "sass_view_fences": 20,
+  "sass_view_fences_without_ptx_fences": 9,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpa_t.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 5352,
+  "ptx_fences": 11,
+  "sass_view_fences": 20,
+  "sass_view_fences_without_ptx_fences": 9,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpc.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3664,
+  "ptx_fences": 4,
+  "sass_view_fences": 28,
+  "sass_view_fences_without_ptx_fences": 24,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpc.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3048,
+  "ptx_fences": 4,
+  "sass_view_fences": 16,
+  "sass_view_fences_without_ptx_fences": 12,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpg.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 4432,
+  "ptx_fences": 27,
+  "sass_view_fences": 35,
+  "sass_view_fences_without_ptx_fences": 8,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpg.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 4352,
+  "ptx_fences": 27,
+  "sass_view_fences": 35,
+  "sass_view_fences_without_ptx_fences": 8,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpx.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 5656,
+  "ptx_fences": 12,
+  "sass_view_fences": 22,
+  "sass_view_fences_without_ptx_fences": 10,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/mpx.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 5616,
+  "ptx_fences": 12,
+  "sass_view_fences": 22,
+  "sass_view_fences_without_ptx_fences": 10,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/p7_ca_zoo.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3128,
+  "ptx_fences": 9,
+  "sass_view_fences": 9,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/p7_ca_zoo.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3128,
+  "ptx_fences": 9,
+  "sass_view_fences": 9,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/p7_zoo.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3120,
+  "ptx_fences": 24,
+  "sass_view_fences": 29,
+  "sass_view_fences_without_ptx_fences": 5,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/p7_zoo.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 2664,
+  "ptx_fences": 26,
+  "sass_view_fences": 26,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/smoke.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 344,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/smoke.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 280,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/srcr.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 2240,
+  "ptx_fences": 13,
+  "sass_view_fences": 17,
+  "sass_view_fences_without_ptx_fences": 4,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/srcr.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1848,
+  "ptx_fences": 13,
+  "sass_view_fences": 17,
+  "sass_view_fences_without_ptx_fences": 4,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/tca.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 7208,
+  "ptx_fences": 22,
+  "sass_view_fences": 31,
+  "sass_view_fences_without_ptx_fences": 9,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/util.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1968,
+  "ptx_fences": 0,
+  "sass_view_fences": 0,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/util.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1760,
+  "ptx_fences": 0,
+  "sass_view_fences": 0,
+  "sass_view_fences_without_ptx_fences": 0,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/war.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 21608,
+  "ptx_fences": 35,
+  "sass_view_fences": 184,
+  "sass_view_fences_without_ptx_fences": 153,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/war.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 16776,
+  "ptx_fences": 35,
+  "sass_view_fences": 109,
+  "sass_view_fences_without_ptx_fences": 78,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/litmus/wga.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 6680,
+  "ptx_fences": 22,
+  "sass_view_fences": 31,
+  "sass_view_fences_without_ptx_fences": 9,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_guide.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 384,
+  "ptx_fences": 6,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_guide.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 384,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_issuer.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 376,
+  "ptx_fences": 5,
+  "sass_view_fences": 6,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_issuer.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 376,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_mincut.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 392,
+  "ptx_fences": 6,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_mincut.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 384,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_none.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 344,
+  "ptx_fences": 0,
+  "sass_view_fences": 1,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/synthetic/fig2_none.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 368,
+  "ptx_fences": 0,
+  "sass_view_fences": 1,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 784,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 696,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd_causal.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1680,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd_causal.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1472,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd_perf.sm_100a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 3152,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/fa_fwd_perf.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 1088,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/issue2634_dense.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 608,
+  "ptx_fences": 1,
+  "sass_view_fences": 2,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/tilelang/issue2634_sparse.sm_90a.ptx",
+  "same_sass": true,
+  "reference": "producer cubin",
+  "sass_instructions": 640,
+  "ptx_fences": 0,
+  "sass_view_fences": 1,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/attn_fwd.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 2088,
+  "ptx_fences": 2,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 5,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/attn_fwd.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1768,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/attn_fwd_causal.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 3608,
+  "ptx_fences": 2,
+  "sass_view_fences": 10,
+  "sass_view_fences_without_ptx_fences": 8,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/attn_fwd_causal.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 2712,
+  "ptx_fences": 2,
+  "sass_view_fences": 4,
+  "sass_view_fences_without_ptx_fences": 2,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/attn_fwd_ws.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1832,
+  "ptx_fences": 3,
+  "sass_view_fences": 10,
+  "sass_view_fences_without_ptx_fences": 7,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/matmul_persistent.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1160,
+  "ptx_fences": 3,
+  "sass_view_fences": 5,
+  "sass_view_fences_without_ptx_fences": 2,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/matmul_persistent.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1128,
+  "ptx_fences": 2,
+  "sass_view_fences": 3,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/matmul_persistent_subtile.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1208,
+  "ptx_fences": 6,
+  "sass_view_fences": 8,
+  "sass_view_fences_without_ptx_fences": 2,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/matmul_persistent_subtile.sm_90a.ptx",
+  "same_sass": true,
+  "sass_instructions": 1184,
+  "ptx_fences": 4,
+  "sass_view_fences": 5,
+  "sass_view_fences_without_ptx_fences": 1,
+  "no_fences_ok": true
+ },
+ {
+  "file": "corpus/out/triton/matmul_persistent_ws.sm_100a.ptx",
+  "same_sass": true,
+  "sass_instructions": 944,
+  "ptx_fences": 4,
+  "sass_view_fences": 7,
+  "sass_view_fences_without_ptx_fences": 3,
+  "no_fences_ok": true
+ }
+]

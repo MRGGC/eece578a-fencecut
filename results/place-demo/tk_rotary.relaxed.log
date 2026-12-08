@@ -1,0 +1,12 @@
+[heavy.sh] slot 1: scripts/capped.sh -m 4G .venv/bin/fencecut repair corpus/out/bughunt/tk_rotary.sm_90a.ptx -o results/place-demo/tk_rotary.relaxed.ptx --mode relaxed --verify --ptxas --sass
+== _ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi64EEEEvNT_6layout7globalsE: 3 added; cost 1200 static units, lower bound 1200 (exact); seq:relaxed.B,relaxed.A
+  fence before 334
+  fence before 670
+  fence before 1382
+== _ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi128EEEEvNT_6layout7globalsE: 3 added; cost 1200 static units, lower bound 1200 (exact); seq:relaxed.B,relaxed.A
+  fence before 3165
+  fence before 3533
+  fence before 4309
+wrote results/place-demo/tk_rotary.relaxed.ptx: 6 fence(s) added
+verify _ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi64EEEEvNT_6layout7globalsE: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [168, 168]; sass ok
+verify _ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi128EEEEvNT_6layout7globalsE: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [168, 168]; sass ok

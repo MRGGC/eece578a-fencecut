@@ -1,0 +1,8373 @@
+{
+ "schema": "p9-predictions/2",
+ "tie_band": 1.25,
+ "models": [
+  "count",
+  "rounds",
+  "static"
+ ],
+ "sensitivity_models": [
+  "rounds_producer1"
+ ],
+ "scoring_classes": [
+  "clean",
+  "local",
+  "rename"
+ ],
+ "r_verdict": {
+  "anchor": "stripped",
+  "reference": "shipped",
+  "models": [
+   "count",
+   "rounds"
+  ],
+  "min_uuids": 2,
+  "min_shapes": 2,
+  "uninformative_shapes": 2,
+  "null_effect_factor": 2.0,
+  "descriptive_shapes": {
+   "coop_c1": [
+    "2048x2048x2048",
+    "1024x2048x1024"
+   ],
+   "pingpong_c1": [
+    "2048x2048x2048",
+    "1024x2048x1024"
+   ]
+  },
+  "prior_f": 0.06
+ },
+ "rank": [
+  {
+   "experiment": "R",
+   "kernel": "coop_c1",
+   "shape": "4096x4096x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.4375,
+      "rho_at_prior_f": 0.97375
+     },
+     "por": {
+      "k": -0.6572265625,
+      "rho_at_prior_f": 0.96056640625
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "por": {
+      "k": 0.21777350000000006,
+      "rho_at_prior_f": 1.01306641
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.5,
+      "rho_at_prior_f": 1.09
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.75,
+      "rho_at_prior_f": 1.105
+     },
+     "por": {
+      "k": 0.21777350000000006,
+      "rho_at_prior_f": 1.01306641
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [],
+    "oa": [],
+    "por": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "por": "rename",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 18.0,
+     "por": 10.96875,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 4.0,
+     "rd": 9.0,
+     "or": 4.0,
+     "oa": 9.0,
+     "por": 4.871094,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 320.0,
+     "rd": 1340.0,
+     "or": 110.0,
+     "oa": 1160.0,
+     "por": 120.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 4.0,
+     "rd": 10.0,
+     "or": 4.0,
+     "oa": 11.0,
+     "por": 4.871094,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "por",
+     "or",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 320.0,
+       "ratio": 4.1875,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 320.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 32.0,
+       "ratio": 0.5625,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 320.0,
+       "ratio": 3.625,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.0,
+       "ratio": 2.75,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/shipped",
+     "i": "por",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 10.96875,
+       "cost_j": 32.0,
+       "ratio": 0.3427734375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.871094,
+       "cost_j": 4.0,
+       "ratio": 1.2177735,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 320.0,
+       "ratio": 0.375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.871094,
+       "cost_j": 4.0,
+       "ratio": 1.2177735,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 320.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 110.0,
+       "ratio": 12.181818181818182,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 18.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 9.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 1160.0,
+       "ratio": 1.1551724137931034,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 11.0,
+       "ratio": 0.9090909090909091,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rd/por",
+     "i": "rd",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 10.96875,
+       "ratio": 4.102564102564102,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.871094,
+       "ratio": 1.8476342275472408,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 120.0,
+       "ratio": 11.166666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.871094,
+       "ratio": 2.0529269194969344,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 18.0,
+       "ratio": 0.6111111111111112,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 9.0,
+       "ratio": 0.4444444444444444,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 1160.0,
+       "ratio": 0.09482758620689655,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 11.0,
+       "ratio": 0.36363636363636365,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/por",
+     "i": "or",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 10.96875,
+       "ratio": 1.002849002849003,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.871094,
+       "ratio": 0.8211707677987737,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 120.0,
+       "ratio": 0.9166666666666666,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.871094,
+       "ratio": 0.8211707677987737,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/por",
+     "i": "oa",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 10.96875,
+       "ratio": 1.641025641025641,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.871094,
+       "ratio": 1.8476342275472408,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 120.0,
+       "ratio": 9.666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.871094,
+       "ratio": 2.2582196114466275,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/stripped",
+     "i": "por",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 10.96875,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.871094,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.871094,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "coop_c1",
+   "shape": "8192x4096x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.4375,
+      "rho_at_prior_f": 0.97375
+     },
+     "por": {
+      "k": -0.64111328125,
+      "rho_at_prior_f": 0.961533203125
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "por": {
+      "k": 0.23388674999999992,
+      "rho_at_prior_f": 1.014033205
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.5,
+      "rho_at_prior_f": 1.09
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.75,
+      "rho_at_prior_f": 1.105
+     },
+     "por": {
+      "k": 0.23388674999999992,
+      "rho_at_prior_f": 1.014033205
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [],
+    "oa": [],
+    "por": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "por": "rename",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 18.0,
+     "por": 11.484375,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 4.0,
+     "rd": 9.0,
+     "or": 4.0,
+     "oa": 9.0,
+     "por": 4.935547,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 320.0,
+     "rd": 1340.0,
+     "or": 110.0,
+     "oa": 1160.0,
+     "por": 120.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 4.0,
+     "rd": 10.0,
+     "or": 4.0,
+     "oa": 11.0,
+     "por": 4.935547,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "por",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 320.0,
+       "ratio": 4.1875,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 320.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 32.0,
+       "ratio": 0.5625,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 320.0,
+       "ratio": 3.625,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.0,
+       "ratio": 2.75,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/shipped",
+     "i": "por",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.484375,
+       "cost_j": 32.0,
+       "ratio": 0.35888671875,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.935547,
+       "cost_j": 4.0,
+       "ratio": 1.23388675,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 320.0,
+       "ratio": 0.375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.935547,
+       "cost_j": 4.0,
+       "ratio": 1.23388675,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 320.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 110.0,
+       "ratio": 12.181818181818182,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 18.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 9.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 1160.0,
+       "ratio": 1.1551724137931034,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 11.0,
+       "ratio": 0.9090909090909091,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rd/por",
+     "i": "rd",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.484375,
+       "ratio": 3.9183673469387754,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.935547,
+       "ratio": 1.8235060875724618,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 120.0,
+       "ratio": 11.166666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.935547,
+       "ratio": 2.026117875080513,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 18.0,
+       "ratio": 0.6111111111111112,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 9.0,
+       "ratio": 0.4444444444444444,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 1160.0,
+       "ratio": 0.09482758620689655,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 11.0,
+       "ratio": 0.36363636363636365,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/por",
+     "i": "or",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 11.484375,
+       "ratio": 0.9578231292517007,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.935547,
+       "ratio": 0.8104471500322052,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 120.0,
+       "ratio": 0.9166666666666666,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.935547,
+       "ratio": 0.8104471500322052,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/por",
+     "i": "oa",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 11.484375,
+       "ratio": 1.5673469387755101,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.935547,
+       "ratio": 1.8235060875724618,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 120.0,
+       "ratio": 9.666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.935547,
+       "ratio": 2.2287296625885644,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/stripped",
+     "i": "por",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.484375,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.935547,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.935547,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "coop_c1",
+   "shape": "8192x8192x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.4375,
+      "rho_at_prior_f": 0.97375
+     },
+     "por": {
+      "k": -0.633056625,
+      "rho_at_prior_f": 0.9620166025
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "por": {
+      "k": 0.24194325000000005,
+      "rho_at_prior_f": 1.014516595
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.5,
+      "rho_at_prior_f": 1.09
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 1.75,
+      "rho_at_prior_f": 1.105
+     },
+     "por": {
+      "k": 0.24194325000000005,
+      "rho_at_prior_f": 1.014516595
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [],
+    "oa": [],
+    "por": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "por": "rename",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 18.0,
+     "por": 11.742188,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 4.0,
+     "rd": 9.0,
+     "or": 4.0,
+     "oa": 9.0,
+     "por": 4.967773,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 320.0,
+     "rd": 1340.0,
+     "or": 110.0,
+     "oa": 1160.0,
+     "por": 120.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 4.0,
+     "rd": 10.0,
+     "or": 4.0,
+     "oa": 11.0,
+     "por": 4.967773,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "por",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 320.0,
+       "ratio": 4.1875,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 320.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 32.0,
+       "ratio": 0.5625,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 320.0,
+       "ratio": 3.625,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.0,
+       "ratio": 2.75,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/shipped",
+     "i": "por",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.742188,
+       "cost_j": 32.0,
+       "ratio": 0.366943375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.967773,
+       "cost_j": 4.0,
+       "ratio": 1.24194325,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 320.0,
+       "ratio": 0.375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.967773,
+       "cost_j": 4.0,
+       "ratio": 1.24194325,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 320.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 110.0,
+       "ratio": 12.181818181818182,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 18.0,
+       "ratio": 2.5,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 9.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 1160.0,
+       "ratio": 1.1551724137931034,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 11.0,
+       "ratio": 0.9090909090909091,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rd/por",
+     "i": "rd",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.742188,
+       "ratio": 3.8323351661547234,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.967773,
+       "ratio": 1.811676982825101,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 120.0,
+       "ratio": 11.166666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 4.967773,
+       "ratio": 2.012974425361223,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 10.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 18.0,
+       "ratio": 0.6111111111111112,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 9.0,
+       "ratio": 0.4444444444444444,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 1160.0,
+       "ratio": 0.09482758620689655,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 11.0,
+       "ratio": 0.36363636363636365,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/por",
+     "i": "or",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 11.742188,
+       "ratio": 0.936793040615599,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.967773,
+       "ratio": 0.8051897701444892,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 120.0,
+       "ratio": 0.9166666666666666,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.967773,
+       "ratio": 0.8051897701444892,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/por",
+     "i": "oa",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 11.742188,
+       "ratio": 1.5329340664618893,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 4.967773,
+       "ratio": 1.811676982825101,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 120.0,
+       "ratio": 9.666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 4.967773,
+       "ratio": 2.2142718678973456,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/stripped",
+     "i": "por",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.742188,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.967773,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.967773,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "coop_c1",
+   "shape": "2048x2048x2048",
+   "role": "descriptive",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 9.125,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 9.25,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": -0.75390625,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 9.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 9.0,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.12109375,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 17.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 25.0,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.12109375,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [],
+    "oa": [],
+    "por": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "por": "rename",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 324.0,
+     "or": 11.0,
+     "oa": 328.0,
+     "por": 7.875,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 4.0,
+     "rd": 40.0,
+     "or": 4.0,
+     "oa": 40.0,
+     "por": 4.484375,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 320.0,
+     "rd": 1340.0,
+     "or": 110.0,
+     "oa": 1160.0,
+     "por": 120.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 4.0,
+     "rd": 72.0,
+     "or": 4.0,
+     "oa": 104.0,
+     "por": 4.484375,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "por",
+     "or",
+     "shipped",
+     "rd",
+     "oa"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "por",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 324.0,
+       "cost_j": 32.0,
+       "ratio": 10.125,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 320.0,
+       "ratio": 4.1875,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 72.0,
+       "cost_j": 4.0,
+       "ratio": 18.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 320.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 328.0,
+       "cost_j": 32.0,
+       "ratio": 10.25,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 320.0,
+       "ratio": 3.625,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 104.0,
+       "cost_j": 4.0,
+       "ratio": 26.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/shipped",
+     "i": "por",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 7.875,
+       "cost_j": 32.0,
+       "ratio": 0.24609375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.484375,
+       "cost_j": 4.0,
+       "ratio": 1.12109375,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 320.0,
+       "ratio": 0.375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.484375,
+       "cost_j": 4.0,
+       "ratio": 1.12109375,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 320.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 324.0,
+       "cost_j": 11.0,
+       "ratio": 29.454545454545453,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 110.0,
+       "ratio": 12.181818181818182,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 72.0,
+       "cost_j": 4.0,
+       "ratio": 18.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 324.0,
+       "cost_j": 328.0,
+       "ratio": 0.9878048780487805,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 40.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 1160.0,
+       "ratio": 1.1551724137931034,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 72.0,
+       "cost_j": 104.0,
+       "ratio": 0.6923076923076923,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/por",
+     "i": "rd",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 324.0,
+       "cost_j": 7.875,
+       "ratio": 41.142857142857146,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 4.484375,
+       "ratio": 8.9198606271777,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 120.0,
+       "ratio": 11.166666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 72.0,
+       "cost_j": 4.484375,
+       "ratio": 16.05574912891986,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 324.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 72.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 328.0,
+       "ratio": 0.03353658536585366,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 40.0,
+       "ratio": 0.1,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 1160.0,
+       "ratio": 0.09482758620689655,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 104.0,
+       "ratio": 0.038461538461538464,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/por",
+     "i": "or",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 7.875,
+       "ratio": 1.3968253968253967,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.484375,
+       "ratio": 0.89198606271777,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 120.0,
+       "ratio": 0.9166666666666666,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.484375,
+       "ratio": 0.89198606271777,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/por",
+     "i": "oa",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 328.0,
+       "cost_j": 7.875,
+       "ratio": 41.65079365079365,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 4.484375,
+       "ratio": 8.9198606271777,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 120.0,
+       "ratio": 9.666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 104.0,
+       "cost_j": 4.484375,
+       "ratio": 23.191637630662022,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 328.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 104.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/stripped",
+     "i": "por",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 7.875,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.484375,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.484375,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "coop_c1",
+   "shape": "1024x2048x1024",
+   "role": "descriptive",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 4.625,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 4.25,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": -0.875,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 5.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 5.0,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 9.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 13.0,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [],
+    "oa": [],
+    "por": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "por": "rename",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 180.0,
+     "or": 11.0,
+     "oa": 168.0,
+     "por": 4.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 4.0,
+     "rd": 24.0,
+     "or": 4.0,
+     "oa": 24.0,
+     "por": 4.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 320.0,
+     "rd": 1340.0,
+     "or": 110.0,
+     "oa": 1160.0,
+     "por": 120.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 4.0,
+     "rd": 40.0,
+     "or": 4.0,
+     "oa": 56.0,
+     "por": 4.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "por",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "por",
+     "shipped",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 180.0,
+       "cost_j": 32.0,
+       "ratio": 5.625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 4.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 320.0,
+       "ratio": 4.1875,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 320.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 168.0,
+       "cost_j": 32.0,
+       "ratio": 5.25,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 4.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 320.0,
+       "ratio": 3.625,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 56.0,
+       "cost_j": 4.0,
+       "ratio": 14.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/shipped",
+     "i": "por",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 4.0,
+       "cost_j": 32.0,
+       "ratio": 0.125,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 320.0,
+       "ratio": 0.375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 320.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 4.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 180.0,
+       "cost_j": 11.0,
+       "ratio": 16.363636363636363,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 4.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 110.0,
+       "ratio": 12.181818181818182,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 180.0,
+       "cost_j": 168.0,
+       "ratio": 1.0714285714285714,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 24.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 1160.0,
+       "ratio": 1.1551724137931034,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 40.0,
+       "cost_j": 56.0,
+       "ratio": 0.7142857142857143,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/por",
+     "i": "rd",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 180.0,
+       "cost_j": 4.0,
+       "ratio": 45.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 4.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 120.0,
+       "ratio": 11.166666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 40.0,
+       "cost_j": 4.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 180.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1340.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 40.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 168.0,
+       "ratio": 0.06547619047619048,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 24.0,
+       "ratio": 0.16666666666666666,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 1160.0,
+       "ratio": 0.09482758620689655,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 56.0,
+       "ratio": 0.07142857142857142,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/por",
+     "i": "or",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 4.0,
+       "ratio": 2.75,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 120.0,
+       "ratio": 0.9166666666666666,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 4.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 110.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/por",
+     "i": "oa",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 168.0,
+       "cost_j": 4.0,
+       "ratio": 42.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 4.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 120.0,
+       "ratio": 9.666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 56.0,
+       "cost_j": 4.0,
+       "ratio": 14.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 168.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1160.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 56.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/stripped",
+     "i": "por",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 4.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "pingpong_c1",
+   "shape": "4096x4096x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.5625,
+      "rho_at_prior_f": 0.96625
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.125,
+      "rho_at_prior_f": 1.0675
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.125,
+      "rho_at_prior_f": 1.0075
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.375,
+      "rho_at_prior_f": 1.0225
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [
+     "por"
+    ],
+    "oa": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 14.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 8.0,
+     "rd": 17.0,
+     "or": 8.0,
+     "oa": 9.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 640.0,
+     "rd": 1780.0,
+     "or": 220.0,
+     "oa": 1240.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 8.0,
+     "rd": 18.0,
+     "or": 8.0,
+     "oa": 11.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 640.0,
+       "ratio": 2.78125,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 640.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 32.0,
+       "ratio": 0.4375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 8.0,
+       "ratio": 1.125,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 640.0,
+       "ratio": 1.9375,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 8.0,
+       "ratio": 1.375,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 640.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 220.0,
+       "ratio": 8.090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 14.0,
+       "ratio": 3.2142857142857144,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 9.0,
+       "ratio": 1.8888888888888888,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 1240.0,
+       "ratio": 1.435483870967742,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 11.0,
+       "ratio": 1.6363636363636365,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 14.0,
+       "ratio": 0.7857142857142857,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 9.0,
+       "ratio": 0.8888888888888888,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 1240.0,
+       "ratio": 0.1774193548387097,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 11.0,
+       "ratio": 0.7272727272727273,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "pingpong_c1",
+   "shape": "8192x4096x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.5625,
+      "rho_at_prior_f": 0.96625
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.125,
+      "rho_at_prior_f": 1.0675
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.125,
+      "rho_at_prior_f": 1.0075
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.375,
+      "rho_at_prior_f": 1.0225
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [
+     "por"
+    ],
+    "oa": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 14.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 8.0,
+     "rd": 17.0,
+     "or": 8.0,
+     "oa": 9.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 640.0,
+     "rd": 1780.0,
+     "or": 220.0,
+     "oa": 1240.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 8.0,
+     "rd": 18.0,
+     "or": 8.0,
+     "oa": 11.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 640.0,
+       "ratio": 2.78125,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 640.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 32.0,
+       "ratio": 0.4375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 8.0,
+       "ratio": 1.125,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 640.0,
+       "ratio": 1.9375,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 8.0,
+       "ratio": 1.375,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 640.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 220.0,
+       "ratio": 8.090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 14.0,
+       "ratio": 3.2142857142857144,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 9.0,
+       "ratio": 1.8888888888888888,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 1240.0,
+       "ratio": 1.435483870967742,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 11.0,
+       "ratio": 1.6363636363636365,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 14.0,
+       "ratio": 0.7857142857142857,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 9.0,
+       "ratio": 0.8888888888888888,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 1240.0,
+       "ratio": 0.1774193548387097,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 11.0,
+       "ratio": 0.7272727272727273,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "pingpong_c1",
+   "shape": "8192x8192x64",
+   "role": "verdict",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": 0.06,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 0.40625,
+      "rho_at_prior_f": 1.024375
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": 0.960625
+     },
+     "oa": {
+      "k": -0.5625,
+      "rho_at_prior_f": 0.96625
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 1.125,
+      "rho_at_prior_f": 1.0675
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.125,
+      "rho_at_prior_f": 1.0075
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 1.25,
+      "rho_at_prior_f": 1.075
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": 1.0
+     },
+     "oa": {
+      "k": 0.375,
+      "rho_at_prior_f": 1.0225
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [
+     "por"
+    ],
+    "oa": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 45.0,
+     "or": 11.0,
+     "oa": 14.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 8.0,
+     "rd": 17.0,
+     "or": 8.0,
+     "oa": 9.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 640.0,
+     "rd": 1780.0,
+     "or": 220.0,
+     "oa": 1240.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 8.0,
+     "rd": 18.0,
+     "or": 8.0,
+     "oa": 11.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "oa",
+     "shipped",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 32.0,
+       "ratio": 1.40625,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 640.0,
+       "ratio": 2.78125,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 640.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 32.0,
+       "ratio": 0.4375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 8.0,
+       "ratio": 1.125,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 640.0,
+       "ratio": 1.9375,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 8.0,
+       "ratio": 1.375,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 640.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 11.0,
+       "ratio": 4.090909090909091,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 8.0,
+       "ratio": 2.125,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 220.0,
+       "ratio": 8.090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 8.0,
+       "ratio": 2.25,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 14.0,
+       "ratio": 3.2142857142857144,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 9.0,
+       "ratio": 1.8888888888888888,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 1240.0,
+       "ratio": 1.435483870967742,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 11.0,
+       "ratio": 1.6363636363636365,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 45.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 17.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 18.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 14.0,
+       "ratio": 0.7857142857142857,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 9.0,
+       "ratio": 0.8888888888888888,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 1240.0,
+       "ratio": 0.1774193548387097,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 11.0,
+       "ratio": 0.7272727272727273,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 14.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 9.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "pingpong_c1",
+   "shape": "2048x2048x2048",
+   "role": "descriptive",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 5.25,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 5.25,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 5.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 4.0,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 9.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 12.0,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [
+     "por"
+    ],
+    "oa": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 200.0,
+     "or": 11.0,
+     "oa": 200.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 8.0,
+     "rd": 48.0,
+     "or": 8.0,
+     "oa": 40.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 640.0,
+     "rd": 1780.0,
+     "or": 220.0,
+     "oa": 1240.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 8.0,
+     "rd": 80.0,
+     "or": 8.0,
+     "oa": 104.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 32.0,
+       "ratio": 6.25,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 48.0,
+       "cost_j": 8.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 640.0,
+       "ratio": 2.78125,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 80.0,
+       "cost_j": 8.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 640.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 32.0,
+       "ratio": 6.25,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 8.0,
+       "ratio": 5.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 640.0,
+       "ratio": 1.9375,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 104.0,
+       "cost_j": 8.0,
+       "ratio": 13.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 640.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 11.0,
+       "ratio": 18.181818181818183,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 48.0,
+       "cost_j": 8.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 220.0,
+       "ratio": 8.090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 80.0,
+       "cost_j": 8.0,
+       "ratio": 10.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 200.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 48.0,
+       "cost_j": 40.0,
+       "ratio": 1.2,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 1240.0,
+       "ratio": 1.435483870967742,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 80.0,
+       "cost_j": 104.0,
+       "ratio": 0.7692307692307693,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 48.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 80.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 200.0,
+       "ratio": 0.055,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 40.0,
+       "ratio": 0.2,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 1240.0,
+       "ratio": 0.1774193548387097,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 104.0,
+       "ratio": 0.07692307692307693,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 200.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 40.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 104.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "R",
+   "kernel": "pingpong_c1",
+   "shape": "1024x2048x1024",
+   "role": "descriptive",
+   "baseline": "shipped",
+   "variants": [
+    "shipped",
+    "rd",
+    "or",
+    "oa",
+    "stripped"
+   ],
+   "anchor": "stripped",
+   "reference": "shipped",
+   "frame": "reference",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rd": {
+      "k": 2.75,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": -0.65625,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 2.25,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rd": {
+      "k": 3.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 2.0,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rd": {
+      "k": 5.0,
+      "rho_at_prior_f": null
+     },
+     "or": {
+      "k": 0.0,
+      "rho_at_prior_f": null
+     },
+     "oa": {
+      "k": 6.0,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "shipped": [
+     "rr",
+     "rs",
+     "rsu",
+     "os",
+     "ou",
+     "pos"
+    ],
+    "rd": [
+     "od"
+    ],
+    "or": [
+     "por"
+    ],
+    "oa": [],
+    "stripped": []
+   },
+   "sass_class": {
+    "shipped": "clean",
+    "rd": "local",
+    "or": "clean",
+    "oa": "local",
+    "stripped": "clean"
+   },
+   "costs": {
+    "count": {
+     "shipped": 32.0,
+     "rd": 120.0,
+     "or": 11.0,
+     "oa": 104.0,
+     "stripped": 0.0
+    },
+    "rounds": {
+     "shipped": 8.0,
+     "rd": 32.0,
+     "or": 8.0,
+     "oa": 24.0,
+     "stripped": 0.0
+    },
+    "static": {
+     "shipped": 640.0,
+     "rd": 1780.0,
+     "or": 220.0,
+     "oa": 1240.0,
+     "stripped": 0.0
+    },
+    "rounds_producer1": {
+     "shipped": 8.0,
+     "rd": 48.0,
+     "or": 8.0,
+     "oa": 56.0,
+     "stripped": 0.0
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "static": [
+     "stripped",
+     "or",
+     "shipped",
+     "oa",
+     "rd"
+    ],
+    "rounds_producer1": [
+     "stripped",
+     "or",
+     "shipped",
+     "rd",
+     "oa"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rd/shipped",
+     "i": "rd",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 120.0,
+       "cost_j": 32.0,
+       "ratio": 3.75,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 32.0,
+       "cost_j": 8.0,
+       "ratio": 4.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 640.0,
+       "ratio": 2.78125,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 48.0,
+       "cost_j": 8.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/shipped",
+     "i": "or",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 32.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 640.0,
+       "ratio": 0.34375,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 8.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "oa/shipped",
+     "i": "oa",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 104.0,
+       "cost_j": 32.0,
+       "ratio": 3.25,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 8.0,
+       "ratio": 3.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 640.0,
+       "ratio": 1.9375,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 56.0,
+       "cost_j": 8.0,
+       "ratio": 7.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "stripped/shipped",
+     "i": "stripped",
+     "j": "shipped",
+     "models": {
+      "count": {
+       "cost_i": 0.0,
+       "cost_j": 32.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 0.0,
+       "cost_j": 640.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.0,
+       "cost_j": 8.0,
+       "ratio": 0.0,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/or",
+     "i": "rd",
+     "j": "or",
+     "models": {
+      "count": {
+       "cost_i": 120.0,
+       "cost_j": 11.0,
+       "ratio": 10.909090909090908,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 32.0,
+       "cost_j": 8.0,
+       "ratio": 4.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 220.0,
+       "ratio": 8.090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 48.0,
+       "cost_j": 8.0,
+       "ratio": 6.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rd/oa",
+     "i": "rd",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 120.0,
+       "cost_j": 104.0,
+       "ratio": 1.1538461538461537,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 32.0,
+       "cost_j": 24.0,
+       "ratio": 1.3333333333333333,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 1240.0,
+       "ratio": 1.435483870967742,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 48.0,
+       "cost_j": 56.0,
+       "ratio": 0.8571428571428571,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rd/stripped",
+     "i": "rd",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 120.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 32.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1780.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 48.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/oa",
+     "i": "or",
+     "j": "oa",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 104.0,
+       "ratio": 0.10576923076923077,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 24.0,
+       "ratio": 0.3333333333333333,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 1240.0,
+       "ratio": 0.1774193548387097,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 56.0,
+       "ratio": 0.14285714285714285,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "or/stripped",
+     "i": "or",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 11.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 220.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 8.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "oa/stripped",
+     "i": "oa",
+     "j": "stripped",
+     "models": {
+      "count": {
+       "cost_i": 104.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 24.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 1240.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 56.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    }
+   ]
+  },
+  {
+   "experiment": "F",
+   "kernel": "fig2.sm_90a",
+   "shape": "it64_rare0",
+   "role": "verdict",
+   "baseline": "none",
+   "variants": [
+    "none",
+    "rr",
+    "rs",
+    "ra",
+    "por",
+    "guide"
+   ],
+   "anchor": "none",
+   "reference": "rr",
+   "frame": "anchor",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rs": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.03125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0078125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0078125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "none": [],
+    "rr": [],
+    "rs": [],
+    "ra": [
+     "rah"
+    ],
+    "por": [
+     "pos"
+    ],
+    "guide": []
+   },
+   "sass_class": {
+    "none": "clean",
+    "rr": "local",
+    "rs": "rename",
+    "ra": "local",
+    "por": "rename",
+    "guide": "rename"
+   },
+   "costs": {
+    "count": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 4.0625,
+     "ra": 3.0,
+     "por": 0.0625,
+     "guide": 4.0625
+    },
+    "rounds": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 0.015625,
+     "guide": 1.015625
+    },
+    "static": {
+     "none": 0.0,
+     "rr": 20.0,
+     "rs": 44.0,
+     "ra": 30.0,
+     "por": 84.0,
+     "guide": 44.0
+    },
+    "rounds_producer1": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 0.015625,
+     "guide": 1.015625
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "none",
+     "por",
+     "rr",
+     "ra",
+     "guide",
+     "rs"
+    ],
+    "rounds": [
+     "none",
+     "por",
+     "guide",
+     "rs",
+     "rr",
+     "ra"
+    ],
+    "static": [
+     "none",
+     "rr",
+     "ra",
+     "guide",
+     "rs",
+     "por"
+    ],
+    "rounds_producer1": [
+     "none",
+     "por",
+     "guide",
+     "rs",
+     "rr",
+     "ra"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rr/none",
+     "i": "rr",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rs/none",
+     "i": "rs",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/none",
+     "i": "ra",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/none",
+     "i": "por",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 0.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 0.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "guide/none",
+     "i": "guide",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/rs",
+     "i": "rr",
+     "j": "rs",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/ra",
+     "i": "rr",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 30.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/por",
+     "i": "rr",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 0.0625,
+       "ratio": 32.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 0.015625,
+       "ratio": 128.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 84.0,
+       "ratio": 0.23809523809523808,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 0.015625,
+       "ratio": 128.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/guide",
+     "i": "rr",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/ra",
+     "i": "rs",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 3.0,
+       "ratio": 1.3541666666666667,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 30.0,
+       "ratio": 1.4666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/por",
+     "i": "rs",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0625,
+       "ratio": 65.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.015625,
+       "ratio": 65.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 84.0,
+       "ratio": 0.5238095238095238,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.015625,
+       "ratio": 65.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/guide",
+     "i": "rs",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 4.0625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 44.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/por",
+     "i": "ra",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 0.0625,
+       "ratio": 48.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 0.015625,
+       "ratio": 192.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 84.0,
+       "ratio": 0.35714285714285715,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 0.015625,
+       "ratio": 192.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "ra/guide",
+     "i": "ra",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 4.0625,
+       "ratio": 0.7384615384615385,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 44.0,
+       "ratio": 0.6818181818181818,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/guide",
+     "i": "por",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 0.0625,
+       "cost_j": 4.0625,
+       "ratio": 0.015384615384615385,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.015625,
+       "cost_j": 1.015625,
+       "ratio": 0.015384615384615385,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 44.0,
+       "ratio": 1.9090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.015625,
+       "cost_j": 1.015625,
+       "ratio": 0.015384615384615385,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    }
+   ]
+  },
+  {
+   "experiment": "F",
+   "kernel": "fig2.sm_90a",
+   "shape": "it64_rare4",
+   "role": "verdict",
+   "baseline": "none",
+   "variants": [
+    "none",
+    "rr",
+    "rs",
+    "ra",
+    "por",
+    "guide"
+   ],
+   "anchor": "none",
+   "reference": "rr",
+   "frame": "anchor",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rs": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.15625,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0390625,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.0390625,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "none": [],
+    "rr": [],
+    "rs": [],
+    "ra": [
+     "rah"
+    ],
+    "por": [
+     "pos"
+    ],
+    "guide": []
+   },
+   "sass_class": {
+    "none": "clean",
+    "rr": "local",
+    "rs": "rename",
+    "ra": "local",
+    "por": "rename",
+    "guide": "rename"
+   },
+   "costs": {
+    "count": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 4.0625,
+     "ra": 3.0,
+     "por": 0.3125,
+     "guide": 4.0625
+    },
+    "rounds": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 0.078125,
+     "guide": 1.015625
+    },
+    "static": {
+     "none": 0.0,
+     "rr": 20.0,
+     "rs": 44.0,
+     "ra": 30.0,
+     "por": 84.0,
+     "guide": 44.0
+    },
+    "rounds_producer1": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 0.078125,
+     "guide": 1.015625
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "none",
+     "por",
+     "rr",
+     "ra",
+     "guide",
+     "rs"
+    ],
+    "rounds": [
+     "none",
+     "por",
+     "guide",
+     "rs",
+     "rr",
+     "ra"
+    ],
+    "static": [
+     "none",
+     "rr",
+     "ra",
+     "guide",
+     "rs",
+     "por"
+    ],
+    "rounds_producer1": [
+     "none",
+     "por",
+     "guide",
+     "rs",
+     "rr",
+     "ra"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rr/none",
+     "i": "rr",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rs/none",
+     "i": "rs",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/none",
+     "i": "ra",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/none",
+     "i": "por",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 0.3125,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 0.078125,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.078125,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "guide/none",
+     "i": "guide",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/rs",
+     "i": "rr",
+     "j": "rs",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/ra",
+     "i": "rr",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 30.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/por",
+     "i": "rr",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 0.3125,
+       "ratio": 6.4,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 0.078125,
+       "ratio": 25.6,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 84.0,
+       "ratio": 0.23809523809523808,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 0.078125,
+       "ratio": 25.6,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/guide",
+     "i": "rr",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/ra",
+     "i": "rs",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 3.0,
+       "ratio": 1.3541666666666667,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 30.0,
+       "ratio": 1.4666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/por",
+     "i": "rs",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.3125,
+       "ratio": 13.0,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.078125,
+       "ratio": 13.0,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 84.0,
+       "ratio": 0.5238095238095238,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.078125,
+       "ratio": 13.0,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/guide",
+     "i": "rs",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 4.0625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 44.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/por",
+     "i": "ra",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 0.3125,
+       "ratio": 9.6,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 0.078125,
+       "ratio": 38.4,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 84.0,
+       "ratio": 0.35714285714285715,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 0.078125,
+       "ratio": 38.4,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "ra/guide",
+     "i": "ra",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 4.0625,
+       "ratio": 0.7384615384615385,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 44.0,
+       "ratio": 0.6818181818181818,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/guide",
+     "i": "por",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 0.3125,
+       "cost_j": 4.0625,
+       "ratio": 0.07692307692307693,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 0.078125,
+       "cost_j": 1.015625,
+       "ratio": 0.07692307692307693,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 44.0,
+       "ratio": 1.9090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 0.078125,
+       "cost_j": 1.015625,
+       "ratio": 0.07692307692307693,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    }
+   ]
+  },
+  {
+   "experiment": "F",
+   "kernel": "fig2.sm_90a",
+   "shape": "it64_rare64",
+   "role": "verdict",
+   "baseline": "none",
+   "variants": [
+    "none",
+    "rr",
+    "rs",
+    "ra",
+    "por",
+    "guide"
+   ],
+   "anchor": "none",
+   "reference": "rr",
+   "frame": "anchor",
+   "prior_f": null,
+   "calibrated": {
+    "count": {
+     "rs": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 2.03125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    },
+    "rounds_producer1": {
+     "rs": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "ra": {
+      "k": 1.5,
+      "rho_at_prior_f": null
+     },
+     "por": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     },
+     "guide": {
+      "k": 0.5078125,
+      "rho_at_prior_f": null
+     }
+    }
+   },
+   "left_out_placements": [],
+   "aliases": {
+    "none": [],
+    "rr": [],
+    "rs": [],
+    "ra": [
+     "rah"
+    ],
+    "por": [
+     "pos"
+    ],
+    "guide": []
+   },
+   "sass_class": {
+    "none": "clean",
+    "rr": "local",
+    "rs": "rename",
+    "ra": "local",
+    "por": "rename",
+    "guide": "rename"
+   },
+   "costs": {
+    "count": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 4.0625,
+     "ra": 3.0,
+     "por": 4.0625,
+     "guide": 4.0625
+    },
+    "rounds": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 1.015625,
+     "guide": 1.015625
+    },
+    "static": {
+     "none": 0.0,
+     "rr": 20.0,
+     "rs": 44.0,
+     "ra": 30.0,
+     "por": 84.0,
+     "guide": 44.0
+    },
+    "rounds_producer1": {
+     "none": 0.0,
+     "rr": 2.0,
+     "rs": 1.015625,
+     "ra": 3.0,
+     "por": 1.015625,
+     "guide": 1.015625
+    }
+   },
+   "no_prediction": {
+    "count": [],
+    "rounds": [],
+    "static": [],
+    "rounds_producer1": []
+   },
+   "order_cheapest_first": {
+    "count": [
+     "none",
+     "rr",
+     "ra",
+     "guide",
+     "por",
+     "rs"
+    ],
+    "rounds": [
+     "none",
+     "guide",
+     "por",
+     "rs",
+     "rr",
+     "ra"
+    ],
+    "static": [
+     "none",
+     "rr",
+     "ra",
+     "guide",
+     "rs",
+     "por"
+    ],
+    "rounds_producer1": [
+     "none",
+     "guide",
+     "por",
+     "rs",
+     "rr",
+     "ra"
+    ]
+   },
+   "pairs": [
+    {
+     "pair": "rr/none",
+     "i": "rr",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rs/none",
+     "i": "rs",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/none",
+     "i": "ra",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "por/none",
+     "i": "por",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "guide/none",
+     "i": "guide",
+     "j": "none",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 0.0,
+       "ratio": null,
+       "predicted": "+"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/rs",
+     "i": "rr",
+     "j": "rs",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/ra",
+     "i": "rr",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 30.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 3.0,
+       "ratio": 0.6666666666666666,
+       "predicted": "-"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "rr/por",
+     "i": "rr",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 84.0,
+       "ratio": 0.23809523809523808,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rr/guide",
+     "i": "rr",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 2.0,
+       "cost_j": 4.0625,
+       "ratio": 0.49230769230769234,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 20.0,
+       "cost_j": 44.0,
+       "ratio": 0.45454545454545453,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 2.0,
+       "cost_j": 1.015625,
+       "ratio": 1.9692307692307693,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/ra",
+     "i": "rs",
+     "j": "ra",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 3.0,
+       "ratio": 1.3541666666666667,
+       "predicted": "+"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 30.0,
+       "ratio": 1.4666666666666666,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 3.0,
+       "ratio": 0.3385416666666667,
+       "predicted": "-"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/por",
+     "i": "rs",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 4.0625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 84.0,
+       "ratio": 0.5238095238095238,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "rs/guide",
+     "i": "rs",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 4.0625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 44.0,
+       "cost_j": 44.0,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": false
+    },
+    {
+     "pair": "ra/por",
+     "i": "ra",
+     "j": "por",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 4.0625,
+       "ratio": 0.7384615384615385,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 84.0,
+       "ratio": 0.35714285714285715,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "ra/guide",
+     "i": "ra",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 3.0,
+       "cost_j": 4.0625,
+       "ratio": 0.7384615384615385,
+       "predicted": "-"
+      },
+      "rounds": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      },
+      "static": {
+       "cost_i": 30.0,
+       "cost_j": 44.0,
+       "ratio": 0.6818181818181818,
+       "predicted": "-"
+      },
+      "rounds_producer1": {
+       "cost_i": 3.0,
+       "cost_j": 1.015625,
+       "ratio": 2.953846153846154,
+       "predicted": "+"
+      }
+     },
+     "discriminating": true
+    },
+    {
+     "pair": "por/guide",
+     "i": "por",
+     "j": "guide",
+     "models": {
+      "count": {
+       "cost_i": 4.0625,
+       "cost_j": 4.0625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "rounds": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      },
+      "static": {
+       "cost_i": 84.0,
+       "cost_j": 44.0,
+       "ratio": 1.9090909090909092,
+       "predicted": "+"
+      },
+      "rounds_producer1": {
+       "cost_i": 1.015625,
+       "cost_j": 1.015625,
+       "ratio": 1.0,
+       "predicted": "tie"
+      }
+     },
+     "discriminating": true
+    }
+   ]
+  }
+ ],
+ "dose": [
+  {
+   "shape": "4096x4096x64",
+   "name": "count-matched, side differs d=1",
+   "pair": [
+    "da1",
+    "db8"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "count-matched, side differs d=2",
+   "pair": [
+    "da2",
+    "db16"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 64.0,
+     "d_j": 64.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 8.0,
+     "d_j": 64.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 640.0,
+     "d_j": 640.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 8.0,
+     "d_j": 64.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "count-matched, side differs d=4",
+   "pair": [
+    "da4",
+    "db32"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 128.0,
+     "d_j": 128.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 16.0,
+     "d_j": 128.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 1280.0,
+     "d_j": 1280.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 16.0,
+     "d_j": 128.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "side d=1 (b vs c)",
+   "pair": [
+    "db1",
+    "dc1"
+   ],
+   "tests": "after vs before the barrier, one warp",
+   "models": {
+    "count": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 40.0,
+     "d_j": 40.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "side d=8 (b vs c)",
+   "pair": [
+    "db8",
+    "dc8"
+   ],
+   "tests": "after vs before the barrier, one warp",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "warps d=1 (a vs c)",
+   "pair": [
+    "da1",
+    "dc1"
+   ],
+   "tests": "8 warps vs 1 warp, before the barrier",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "same side, count 64 = 64",
+   "pair": [
+    "da1",
+    "dc8"
+   ],
+   "tests": "before the barrier: count 64 = 64, rounds 8 vs 36",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "a: one more fence per warp",
+   "pair": [
+    "da2",
+    "da1"
+   ],
+   "tests": "rho_dose numerator: +32 count, +4 rounds",
+   "models": {
+    "count": {
+     "d_i": 64.0,
+     "d_j": 32.0,
+     "dt_ratio": 2.0
+    },
+    "rounds": {
+     "d_i": 8.0,
+     "d_j": 4.0,
+     "dt_ratio": 2.0
+    },
+    "static": {
+     "d_i": 640.0,
+     "d_j": 320.0,
+     "dt_ratio": 2.0
+    },
+    "rounds_producer1": {
+     "d_i": 8.0,
+     "d_j": 4.0,
+     "dt_ratio": 2.0
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "c: seven more fences, one warp",
+   "pair": [
+    "dc8",
+    "dc1"
+   ],
+   "tests": "rho_dose denominator: +28 count, +28 rounds",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    }
+   }
+  },
+  {
+   "shape": "4096x4096x64",
+   "name": "b: seven more fences, issuing thread",
+   "pair": [
+    "db8",
+    "db1"
+   ],
+   "tests": "side numerator: +28 count, +28 rounds, after the barrier",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "count-matched, side differs d=1",
+   "pair": [
+    "da1",
+    "db8"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "count-matched, side differs d=2",
+   "pair": [
+    "da2",
+    "db16"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 64.0,
+     "d_j": 64.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 8.0,
+     "d_j": 64.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 640.0,
+     "d_j": 640.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 8.0,
+     "d_j": 64.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "count-matched, side differs d=4",
+   "pair": [
+    "da4",
+    "db32"
+   ],
+   "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)",
+   "models": {
+    "count": {
+     "d_i": 128.0,
+     "d_j": 128.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 16.0,
+     "d_j": 128.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 1280.0,
+     "d_j": 1280.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 16.0,
+     "d_j": 128.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "side d=1 (b vs c)",
+   "pair": [
+    "db1",
+    "dc1"
+   ],
+   "tests": "after vs before the barrier, one warp",
+   "models": {
+    "count": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 40.0,
+     "d_j": 40.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "side d=8 (b vs c)",
+   "pair": [
+    "db8",
+    "dc8"
+   ],
+   "tests": "after vs before the barrier, one warp",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "warps d=1 (a vs c)",
+   "pair": [
+    "da1",
+    "dc1"
+   ],
+   "tests": "8 warps vs 1 warp, before the barrier",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 4.0,
+     "dt_ratio": 1.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "same side, count 64 = 64",
+   "pair": [
+    "da1",
+    "dc8"
+   ],
+   "tests": "before the barrier: count 64 = 64, rounds 8 vs 36",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 32.0,
+     "dt_ratio": 1.0
+    },
+    "rounds": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 320.0,
+     "dt_ratio": 1.0
+    },
+    "rounds_producer1": {
+     "d_i": 4.0,
+     "d_j": 32.0,
+     "dt_ratio": 0.125
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "a: one more fence per warp",
+   "pair": [
+    "da2",
+    "da1"
+   ],
+   "tests": "rho_dose numerator: +32 count, +4 rounds",
+   "models": {
+    "count": {
+     "d_i": 64.0,
+     "d_j": 32.0,
+     "dt_ratio": 2.0
+    },
+    "rounds": {
+     "d_i": 8.0,
+     "d_j": 4.0,
+     "dt_ratio": 2.0
+    },
+    "static": {
+     "d_i": 640.0,
+     "d_j": 320.0,
+     "dt_ratio": 2.0
+    },
+    "rounds_producer1": {
+     "d_i": 8.0,
+     "d_j": 4.0,
+     "dt_ratio": 2.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "c: seven more fences, one warp",
+   "pair": [
+    "dc8",
+    "dc1"
+   ],
+   "tests": "rho_dose denominator: +28 count, +28 rounds",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "name": "b: seven more fences, issuing thread",
+   "pair": [
+    "db8",
+    "db1"
+   ],
+   "tests": "side numerator: +28 count, +28 rounds, after the barrier",
+   "models": {
+    "count": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "rounds": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    },
+    "static": {
+     "d_i": 320.0,
+     "d_j": 40.0,
+     "dt_ratio": 8.0
+    },
+    "rounds_producer1": {
+     "d_i": 32.0,
+     "d_j": 4.0,
+     "dt_ratio": 8.0
+    }
+   }
+  }
+ ],
+ "dose_rho": [
+  {
+   "shape": "4096x4096x64",
+   "numerator": [
+    "da2",
+    "da1"
+   ],
+   "denominator": [
+    "dc8",
+    "dc1"
+   ],
+   "models": {
+    "count": {
+     "rho": 1.1428571428571428,
+     "band": "per warp-execution",
+     "num": 32.0,
+     "den": 28.0
+    },
+    "rounds": {
+     "rho": 0.14285714285714285,
+     "band": "per round",
+     "num": 4.0,
+     "den": 28.0
+    },
+    "static": {
+     "rho": 1.1428571428571428,
+     "band": "per warp-execution",
+     "num": 320.0,
+     "den": 280.0
+    },
+    "rounds_producer1": {
+     "rho": 0.14285714285714285,
+     "band": "per round",
+     "num": 4.0,
+     "den": 28.0
+    }
+   }
+  },
+  {
+   "shape": "8192x4096x64",
+   "numerator": [
+    "da2",
+    "da1"
+   ],
+   "denominator": [
+    "dc8",
+    "dc1"
+   ],
+   "models": {
+    "count": {
+     "rho": 1.1428571428571428,
+     "band": "per warp-execution",
+     "num": 32.0,
+     "den": 28.0
+    },
+    "rounds": {
+     "rho": 0.14285714285714285,
+     "band": "per round",
+     "num": 4.0,
+     "den": 28.0
+    },
+    "static": {
+     "rho": 1.1428571428571428,
+     "band": "per warp-execution",
+     "num": 320.0,
+     "den": 280.0
+    },
+    "rounds_producer1": {
+     "rho": 0.14285714285714285,
+     "band": "per round",
+     "num": 4.0,
+     "den": 28.0
+    }
+   }
+  }
+ ],
+ "dose_bands": {
+  "per warp-execution": [
+   0.57,
+   2.3
+  ],
+  "per round": [
+   0.07,
+   0.29
+  ]
+ },
+ "manifest_sha256": "67eaf7f6958c6c0c094fec258dbe4a94d8a996e5eecf935b881c16f0acddb595",
+ "config_sha256": "bbe2f8bf4a92dafd14d704427374dfb3f444223034323b923aca6d727b57c067"
+}

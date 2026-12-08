@@ -1,0 +1,227 @@
+.version 9.5
+.target sm_90a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_in,
+	.param .u64 k_out,
+	.param .u32 k_n
+)
+.reqntid 128
+{
+	.reg .pred %p<16>;
+	.reg .b32 %r<32>;
+	.reg .b64 %rd<8>;
+	.reg .f32 %f<9>;
+	.reg .b16 %rs<4>;
+	.shared .align 128 .b8 buf[256];
+	.shared .align 8 .b64 bar;
+	ld.param.u64 %rd1, [k_in];
+	ld.param.u64 %rd2, [k_out];
+	mov.u32 %r1, %tid.x;
+	mov.u32 %r2, buf;
+	mov.u32 %r3, bar;
+	mov.u32 %r4, 256;
+	mov.u32 %r5, 0;
+	mov.u32 %r9, 0;
+	setp.eq.u32 %p1, %r1, 0;
+	setp.ne.u32 %p2, %r1, 1;
+	@!%p1 st.shared.u32 [%r2], %r1;
+	@%p2 bra L1;
+	fence.proxy.async.global;
+	@%p1 bra L2;
+	@%p1 bra L3;
+	@%p1 fence.proxy.async.shared::cta;
+	mbarrier.arrive.shared::cta.b64 %rd5, [%r3];
+	bra.uni L4;
+L3:
+	fence.proxy.async.shared::cta;
+	fence.proxy.async.shared::cta;
+	@%p1 bar.sync 0;
+	bar.sync 0;
+	fence.proxy.async;
+	st.shared.u32 [%r2], %r1;
+L4:
+L5:
+	fence.proxy.async.shared::cta;
+	fence.proxy.async.shared::cta;
+	add.u32 %r5, %r5, 1;
+	setp.lt.u32 %p4, %r5, 4;
+	@%p4 bra L5;
+L2:
+	fence.proxy.async.shared::cta;
+	fence.proxy.async.shared::cta;
+	@%p1 bra L6;
+	wgmma.fence.sync.aligned;
+L6:
+	fence.proxy.async.shared::cta;
+	add.s32 %r8, %r2, 0;
+	mov.b64 %rd3, {%r8, %r4};
+	mov.b64 %rd4, {%r8, %r4};
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd3, %rd4, %p2, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+L7:
+	@%p2 st.shared.u32 [%r2], %r1;
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%r2], [%rd1], %r4, [%r3];
+	@%p1 cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%r2], [%rd1], %r4, [%r3];
+	st.shared.u32 [%r2], %r1;
+	st.shared.u32 [%r2], %r1;
+	@%p1 bra L8;
+	wgmma.fence.sync.aligned;
+	fence.proxy.async.shared::cta;
+L8:
+	add.s32 %r8, %r2, 0;
+	mov.b64 %rd3, {%r8, %r4};
+	mov.b64 %rd4, {%r8, %r4};
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd3, %rd4, %p2, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	add.u32 %r9, %r9, 1;
+	setp.lt.u32 %p4, %r9, 4;
+	@%p4 bra L7;
+	@!%p1 bra L9;
+	ldmatrix.sync.aligned.m8n8.x1.shared.b16 {%r7}, [%r2];
+L10:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r3], 0;
+	@!%p3 bra L10;
+	st.shared.u32 [%r2], %r1;
+L11:
+	st.shared.u32 [%r2], %r1;
+	cp.async.bulk.wait_group 0;
+	st.shared.u32 [%r2], %r1;
+	fence.proxy.async.shared::cta;
+	add.u32 %r5, %r5, 1;
+	setp.lt.u32 %p4, %r5, 4;
+	@%p4 bra L11;
+L9:
+L1:
+	@%p1 fence.proxy.async.shared::cta;
+L12:
+	@!%p1 st.shared.u32 [%r2], %r1;
+	@%p1 bra L13;
+	@%p1 bra L15;
+	@%p2 st.shared.u32 [%r2], %r1;
+	st.shared.u32 [%r2+4], %r1;
+	bar.sync 0;
+	ld.acquire.shared.u32 %r6, [%r2+8];
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%r2], [%rd1], %r4, [%r3];
+	bar.sync 0;
+L15:
+	@%p1 cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	bar.sync 0;
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	cp.async.bulk.wait_group 0;
+	@%p1 fence.proxy.async.shared::cta;
+	bar.sync 1;
+	fence.proxy.async.shared::cta;
+	@%p1 st.shared.u32 [%r2], %r1;
+	bra.uni L14;
+L13:
+L16:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r3], 0;
+	@!%p3 bra L16;
+	cp.async.bulk.wait_group 0;
+	@!%p1 st.shared.u32 [%r2], %r1;
+L14:
+	@!%p1 bra L17;
+	st.shared.u32 [%r2+4], %r1;
+	@!%p1 bra L18;
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	cp.async.bulk.wait_group 0;
+	bar.sync 1;
+L18:
+	ld.shared.u32 %r6, [%r2];
+	@%p1 bra L19;
+	fence.proxy.async.shared::cta;
+	fence.proxy.async.global;
+	@%p1 cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	@!%p1 fence.proxy.async.shared::cta;
+	bra.uni L20;
+L19:
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%r2], [%rd1], %r4, [%r3];
+	fence.proxy.async.shared::cta;
+	st.release.shared.u32 [%r2+8], %r1;
+	fence.proxy.async.shared::cta;
+	@%p2 fence.proxy.async.shared::cta;
+L20:
+	wgmma.fence.sync.aligned;
+	st.shared.u32 [%r2+4], %r1;
+	add.s32 %r8, %r2, 0;
+	mov.b64 %rd3, {%r8, %r4};
+	mov.b64 %rd4, {%r8, %r4};
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd3, %rd4, %p2, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+L17:
+	@!%p1 st.shared.u32 [%r2], %r1;
+L21:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r3], 0;
+	@!%p3 bra L21;
+	add.u32 %r5, %r5, 1;
+	setp.lt.u32 %p4, %r5, 4;
+	@%p4 bra L12;
+	@!%p1 bra L22;
+L23:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r3], 0;
+	@!%p3 bra L23;
+	st.release.shared.u32 [%r2+8], %r1;
+	@!%p1 fence.proxy.async.shared::cta;
+L24:
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	cp.async.bulk.wait_group 0;
+	@%p1 fence.proxy.async.shared::cta;
+	bar.sync 0;
+	fence.proxy.async.shared::cta;
+	@%p1 st.shared.u32 [%r2], %r1;
+	@%p2 fence.proxy.async.shared::cta;
+	wgmma.fence.sync.aligned;
+	st.shared.u32 [%r2+4], %r1;
+	add.s32 %r8, %r2, 0;
+	mov.b64 %rd3, {%r8, %r4};
+	mov.b64 %rd4, {%r8, %r4};
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd3, %rd4, %p2, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	@!%p1 st.shared.u32 [%r2], %r1;
+	add.u32 %r9, %r9, 1;
+	setp.lt.u32 %p4, %r9, 4;
+	@%p4 bra L24;
+	fence.proxy.async.shared::cta;
+	@%p1 bra L25;
+L27:
+	fence.proxy.async.shared::cta;
+	@%p2 st.shared.u32 [%r2], %r1;
+	ldmatrix.sync.aligned.m8n8.x1.shared.b16 {%r7}, [%r2];
+	bar.sync 0;
+	add.u32 %r9, %r9, 1;
+	setp.lt.u32 %p4, %r9, 4;
+	@%p4 bra L27;
+	cp.async.bulk.wait_group 0;
+	@%p2 fence.proxy.async.shared::cta;
+L28:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r3], 0;
+	@!%p3 bra L28;
+	fence.proxy.async.shared::cta;
+	bra.uni L26;
+L25:
+	fence.proxy.async.shared::cta;
+	fence.proxy.async.shared::cta;
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	cp.async.bulk.wait_group 0;
+	mbarrier.arrive.shared::cta.b64 %rd5, [%r3];
+	st.shared.u32 [%r2], %r1;
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r4;
+	fence.proxy.async.shared::cta;
+	wgmma.fence.sync.aligned;
+	add.s32 %r8, %r2, 0;
+	mov.b64 %rd3, {%r8, %r4};
+	mov.b64 %rd4, {%r8, %r4};
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd3, %rd4, %p2, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+L26:
+L22:
+	@!%p1 st.shared.u32 [%r2], %r1;
+	ret;
+}

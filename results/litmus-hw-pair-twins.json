@@ -1,0 +1,203 @@
+[
+ {
+  "arch": "sm_90a",
+  "function": "tl_cowr__none__fc_dr",
+  "family": "cowr",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   414
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa__none__fc_sr",
+  "family": "mpa",
+  "twin_row": "none__fc_sr__plc_pair",
+  "pair_fence_lines": [
+   464
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa__none__fc_dr",
+  "family": "mpa",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   464,
+   613
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa_relay__none__fc_dr",
+  "family": "mpa_relay",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   464,
+   683
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa_relay__pf_i__fc_so",
+  "family": "mpa_relay",
+  "twin_row": "pf_i__fc_so__plc_pair",
+  "pair_fence_lines": [
+   464
+  ],
+  "twin_open_relaxed": 0,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": false
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa_t__none__fc_sr",
+  "family": "mpa_t",
+  "twin_row": "none__fc_sr__plc_pair",
+  "pair_fence_lines": [
+   465
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpa_t__none__fc_dr",
+  "family": "mpa_t",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   465,
+   632
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpx__none__fc_dr",
+  "family": "mpx",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   481,
+   793
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_mpx__pf_i__fc_so",
+  "family": "mpx",
+  "twin_row": "pf_i__fc_so__plc_pair",
+  "pair_fence_lines": [
+   481
+  ],
+  "twin_open_relaxed": 0,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": false
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_wga__none__fc_dr",
+  "family": "wga",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   352,
+   1005
+  ],
+  "twin_open_relaxed": 2,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_90a",
+  "function": "tl_wga__pf_i__fc_do",
+  "family": "wga",
+  "twin_row": "pf_i__fc_do__plc_pair",
+  "pair_fence_lines": [
+   353,
+   1010
+  ],
+  "twin_open_relaxed": 2,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_100a",
+  "function": "tl_tca__none__fc_sr",
+  "family": "tca",
+  "twin_row": "none__fc_sr__plc_pair",
+  "pair_fence_lines": [
+   1226
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_100a",
+  "function": "tl_tca__none__fc_dr",
+  "family": "tca",
+  "twin_row": "none__fc_dr__plc_pair",
+  "pair_fence_lines": [
+   464,
+   1227
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_100a",
+  "function": "tl_tca__pf_i__fc_so",
+  "family": "tca",
+  "twin_row": "pf_i__fc_so__plc_pair",
+  "pair_fence_lines": [
+   1234
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_100a",
+  "function": "tl_tca__pf_i__fc_do",
+  "family": "tca",
+  "twin_row": "pf_i__fc_do__plc_pair",
+  "pair_fence_lines": [
+   437,
+   1234
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ },
+ {
+  "arch": "sm_100a",
+  "function": "tl_tca__pf_w__fc_do",
+  "family": "tca",
+  "twin_row": "pf_w__fc_do__plc_pair",
+  "pair_fence_lines": [
+   464,
+   1228
+  ],
+  "twin_open_relaxed": 1,
+  "twin_open_strict": 1,
+  "placebo_under_relaxed": true
+ }
+]

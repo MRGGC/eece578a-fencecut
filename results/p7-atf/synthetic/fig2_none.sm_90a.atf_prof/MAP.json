@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "mode": "at_fences",
+ "file": "build/p7/outputs/synthetic/fig2_none.sm_90a/b51100502ad3e235.ptx",
+ "sha256": "b51100502ad3e2351cd85242b56f3366d1e53b264520c62a0d1e41cf71eed188",
+ "symbol": "__fencecut_prof",
+ "declared": "added",
+ "capacity": 3,
+ "counters": [
+  {
+   "i": 0,
+   "entry": "fig2",
+   "stmt": 114,
+   "line": 170,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 114,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 1,
+   "entry": "fig2",
+   "stmt": 200,
+   "line": 271,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 200,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 2,
+   "entry": "fig2",
+   "stmt": 218,
+   "line": 291,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 218,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  }
+ ],
+ "entries": {
+  "fig2": {
+   "counters": 3
+  }
+ }
+}

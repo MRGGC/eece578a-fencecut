@@ -1,0 +1,419 @@
+{
+ "schema": "p9-prereg-config/1",
+ "status": {
+  "value": "frozen",
+  "comment": "Frozen 2026-12-06 with results/p9-prereg.md (session 10), before any main P9 job. Its sha256 is in the prereg's file-hash table and in personal/p9-plan.md. Changes after this are prereg Deviations."
+ },
+ "ci_level": {
+  "value": 0.99,
+  "comment": "Two-sided level of the binomial order-statistic interval for the median over rounds (port of CPSC 521 p6_cost.py median_interval; alpha = 1 - ci_level). Plan D1."
+ },
+ "min_rounds": {
+  "value": 100,
+  "comment": "A (job, case, pair) with fewer counted rounds (r >= 1, primer dropped) than this gets no median, interval or verdict (prereg: >= 100; main jobs run 200)."
+ },
+ "baseline": {
+  "value": "shipped",
+  "comment": "Default baseline: the variant every ratio-to-baseline divides by (README section 1). A manifest kernel's own 'baseline' field overrides it (Figure 2 sm_90a: 'none')."
+ },
+ "anchor": {
+  "value": "stripped",
+  "comment": "Zero-fence anchor (expect any): kept in the pairs and model scoring, never a 'speedup' (D7)."
+ },
+ "delta_floor": {
+  "value": 0.003,
+  "comment": "delta(job, case) = max(delta_floor, dev(c) for c in delta_controls); dev(c) = farthest point of c's ratio-to-shipped interval from 1. Plan D2, README section 6."
+ },
+ "delta_controls": {
+  "value": [
+   "aa",
+   "cold1",
+   "cold2",
+   "cold4"
+  ],
+  "comment": "Controls that set delta. 'native' is checked against delta and flagged, not used for it (README section 6)."
+ },
+ "delta_ceiling": {
+  "value": 0.02,
+  "comment": "A (job, case) whose delta exceeds this is 'too noisy': reported, never dropped silently (plan Verification)."
+ },
+ "too_noisy_counts_in_d5": {
+  "value": false,
+  "comment": "If false, a too-noisy (job, case) gives no verdict to the D5 replication count (neither for nor against a claim); it is still listed."
+ },
+ "native_flag": {
+  "value": "outside-delta",
+  "comment": "native is flagged when its ratio-to-shipped interval reaches outside [1 - delta, 1 + delta]."
+ },
+ "h100_min_uuids": {
+  "value": 2,
+  "comment": "D5: an H100 claim needs the same resolved sign on >= this many distinct UUIDs and the opposite resolved sign on none (2 of 3)."
+ },
+ "b200_min_uuids": {
+  "value": 2,
+  "comment": "D5: a B200 claim needs the same resolved sign on >= this many distinct UUIDs (both of 2) and the opposite on none."
+ },
+ "duplicate_uuid_rule": {
+  "value": "all-jobs-agree",
+  "comment": "Two jobs on one UUID count as one unit (D5). The UUID's verdict is a sign only if every one of its jobs resolves that sign; jobs resolving opposite signs make the UUID 'conflict', which blocks a claim either way; anything else is unresolved."
+ },
+ "marginal_factor": {
+  "value": 2.0,
+  "comment": "S2 layout guard: a D5 claim is worded 'marginal (may be layout)' unless >= the GPU model's min_uuids of the UUIDs carrying its sign have |median - 1| >= marginal_factor x delta on every job."
+ },
+ "scoring_classes": {
+  "value": [
+   "clean",
+   "local",
+   "rename"
+  ],
+  "comment": "SASS classes (manifest clean_sass.class: clean = instruction stream equal apart from the fences (printed 'instruction stream equal', never 'fence-only'); local = only instruction order changed apart from the edit's own instructions such as trampoline branches and @!PT dummies, same registers; unclean = other codegen changes) whose placements enter experiment R model scoring and whose dose variants enter the dose fits; others go to the separate block. Old manifests without class: stream true -> clean, false -> unclean. Prereg (2026-12-06): 'rename' added = not clean or local, but the remaining instruction multiset is equal after canonicalising register and predicate names (R, UR, P, UP, B), with equal register count and spills, and at most 16 renamed instructions (fencecut/sassclean.py RENAME_MAX)."
+ },
+ "claim_classes": {
+  "value": [
+   "clean",
+   "local",
+   "rename"
+  ],
+  "comment": "D7: 'speedup'/'slowdown' wording only for correct, D5-replicated, not host-bound placements of these classes, always printed with the class, e.g. 'speedup (D5; local)' (clean prints as 'instruction stream equal'); replicated differences of other classes are worded 'faster/slower, codegen changed (<class>; not attributed to fences)'."
+ },
+ "geomean_classes": {
+  "value": [
+   "clean",
+   "local",
+   "rename"
+  ],
+  "comment": "D12: the primary geomeans use placements of these classes; beside them, a set over every correct placement labelled 'incl. codegen-changed'. Both are over the kernels whose SASS differs from the baseline, with 'n changed / n identical' (identical kernels listed, not averaged in at 1.0)."
+ },
+ "sensitivity_scoring_classes": {
+  "value": [
+   "clean"
+  ],
+  "comment": "S1: R's and F's anchor-calibrated verdicts are also computed with only placements of these classes scored, and reported beside the main ones (sensitivity, never the verdict)."
+ },
+ "tie_band": {
+  "value": 1.25,
+  "comment": "Ordinal pair table (DESCRIPTIVE, never a verdict): a pair whose model costs differ by a factor >= tie_band gets a directional prediction, otherwise a predicted tie. A zero cost against a non-zero one is directional (stripped has 0); 0 against 0 is a tie; a null cost gives no prediction."
+ },
+ "models": {
+  "value": [
+   "count",
+   "rounds",
+   "static"
+  ],
+  "comment": "The pre-registered cost models, read from the manifest's models[shape]: count = fence warp-executions per unit (P7), rounds = fence rounds per unit (producer-warp sites 0), static = placer static units. All three appear in the ordinal table; the quantitative verdict uses r_verdict.models (static is not a per-execution cost)."
+ },
+ "sensitivity_models": {
+  "value": [
+   "rounds_producer1"
+  ],
+  "comment": "Scored and reported like the models but labelled sensitivity; never part of a 'model holds' headline."
+ },
+ "k64_shapes": {
+  "value": {
+   "coop_c1": [
+    "4096x4096x64",
+    "8192x4096x64",
+    "8192x8192x64"
+   ],
+   "pingpong_c1": [
+    "4096x4096x64",
+    "8192x4096x64",
+    "8192x8192x64"
+   ]
+  },
+  "comment": "Experiment R: the rank-test shapes per kernel. The keys are the kernels for which 'model holds' is decided."
+ },
+ "r_verdict": {
+  "value": {
+   "anchor": "stripped",
+   "reference": "shipped",
+   "models": [
+    "count",
+    "rounds"
+   ],
+   "min_uuids": 2,
+   "min_shapes": 2,
+   "uninformative_shapes": 2,
+   "null_effect_factor": 2.0,
+   "descriptive_shapes": {
+    "coop_c1": [
+     "2048x2048x2048",
+     "1024x2048x1024"
+    ],
+    "pingpong_c1": [
+     "2048x2048x2048",
+     "1024x2048x1024"
+    ]
+   },
+   "prior_f": 0.06
+  },
+  "comment": "Experiment R's PRIMARY verdict (anchor-calibrated, quantitative), per H100 UUID and k64 shape. f = 1 - median over rounds of t_anchor/t_reference, interval [1 - hi, 1 - lo]. rho_m(i) = 1 + f (c_i/c_reference - 1) with c from the manifest models[shape]; f's interval is first widened by +-delta of that job (the anchor is a cubin with its own layout effect), then carried into rho's through its endpoints (rho is linear in f); rho's point is f's median; the table shows the raw f interval. Placement i (every correct placement of a scoring class other than the anchor and the reference) is consistent with m on a job if [lo - delta, hi + delta] of its ratio to the reference meets rho's interval; an inconsistency that disappears with the measured interval widened by +-marginal_factor x delta is 'marginally inconsistent' and still counts as inconsistent; a UUID is consistent (inconsistent) if all its jobs are. m holds on a kernel if every scored placement is consistent on >= min_uuids UUIDs at >= min_shapes informative k64 shapes and inconsistent on >= min_uuids UUIDs at none. A shape is uninformative unless the anchor is D5-resolved faster than the reference there; >= uninformative_shapes uninformative k64 shapes make the kernel uninformative. A model failing only through marginal inconsistencies is worded 'fails, marginal (may be layout)'. With no scored placement (e.g. fig2 under the clean-only set) the verdict is 'no data'. models = the main models; if more than one holds, the verdict is 'not discriminated'; sensitivity_models are reported beside, never part of it. A placement with a null model value is left out of that model's verdict and listed. descriptive_shapes get the same table, no verdict. null_effect_factor: the ordinal table marks a directional pair 'null vs predicted effect' when inside [1 - delta, 1 + delta] on >= 2 UUIDs with |rho_m(i)/rho_m(j) - 1| >= factor x delta. prior_f only illustrates rho in --predictions (the P6 prior at K = 64)."
+ },
+ "holds_min_concordant_frac": {
+  "value": 0.5,
+  "comment": "DESCRIPTIVE ordinal summary only (prereg deviation 9; the verdict is r_verdict): a model 'holds' ordinally if it has no discordant pair and >= this fraction of its directional pairs at the k64 shapes are concordant; with no directional pair, 'vacuous'."
+ },
+ "holds_discordant_scope": {
+  "value": "all",
+  "comment": "DESCRIPTIVE ordinal summary only: where 'no discordant pair' is checked: 'all' = every scored shape of the kernel, 'k64' = only the k64 shapes."
+ },
+ "score_gpu_models": {
+  "value": [
+   "H100"
+  ],
+  "comment": "GPU models on which experiment R is scored (the plan: H100). Other GPU models are listed in the JSON only."
+ },
+ "f_scoring": {
+  "value": {
+   "kernel": "fig2.sm_90a",
+   "shapes": [
+    "it64_rare0",
+    "it64_rare4",
+    "it64_rare64"
+   ],
+   "gpu_models": [
+    "H100"
+   ],
+   "anchor": "none",
+   "reference": "rr"
+  },
+  "comment": "Experiment F, its own section, never mixed into R. PRIMARY verdict: the anchor-calibrated rule of r_verdict (same min_uuids, min_shapes, uninformative_shapes, models) with ratios measured against the anchor: f_rr = median(t_reference/t_anchor) - 1 (its interval widened by +-delta of the job: rr is a cubin with its own layout effect), rho_m(i) = 1 + f_rr c_i/c_reference, measured = t_i/t_anchor. A shape is uninformative unless the reference (rr) is D5-resolved slower than the anchor (none). The ordinal table (D5 classes per pair, tie_band) is descriptive."
+ },
+ "dose": {
+  "value": {
+   "kernel": "coop_c1",
+   "shapes": [
+    "4096x4096x64",
+    "8192x4096x64"
+   ],
+   "arms": {
+    "a": [
+     "da1",
+     "da2",
+     "da4"
+    ],
+    "b": [
+     "db1",
+     "db8",
+     "db16",
+     "db32"
+    ],
+    "c": [
+     "dc1",
+     "dc8"
+    ]
+   },
+   "comparisons": [
+    {
+     "name": "count-matched, side differs d=1",
+     "pair": [
+      "da1",
+      "db8"
+     ],
+     "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)"
+    },
+    {
+     "name": "count-matched, side differs d=2",
+     "pair": [
+      "da2",
+      "db16"
+     ],
+     "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)"
+    },
+    {
+     "name": "count-matched, side differs d=4",
+     "pair": [
+      "da4",
+      "db32"
+     ],
+     "tests": "count-matched; warps and side both change (a: 8 warps before the barrier, b: issuing thread after it)"
+    },
+    {
+     "name": "side d=1 (b vs c)",
+     "pair": [
+      "db1",
+      "dc1"
+     ],
+     "tests": "after vs before the barrier, one warp"
+    },
+    {
+     "name": "side d=8 (b vs c)",
+     "pair": [
+      "db8",
+      "dc8"
+     ],
+     "tests": "after vs before the barrier, one warp"
+    },
+    {
+     "name": "warps d=1 (a vs c)",
+     "pair": [
+      "da1",
+      "dc1"
+     ],
+     "tests": "8 warps vs 1 warp, before the barrier"
+    },
+    {
+     "name": "same side, count 64 = 64",
+     "pair": [
+      "da1",
+      "dc8"
+     ],
+     "tests": "before the barrier: count 64 = 64, rounds 8 vs 36"
+    },
+    {
+     "name": "a: one more fence per warp",
+     "pair": [
+      "da2",
+      "da1"
+     ],
+     "tests": "rho_dose numerator: +32 count, +4 rounds"
+    },
+    {
+     "name": "c: seven more fences, one warp",
+     "pair": [
+      "dc8",
+      "dc1"
+     ],
+     "tests": "rho_dose denominator: +28 count, +28 rounds"
+    },
+    {
+     "name": "b: seven more fences, issuing thread",
+     "pair": [
+      "db8",
+      "db1"
+     ],
+     "tests": "side numerator: +28 count, +28 rounds, after the barrier"
+    }
+   ],
+   "predict": {
+    "count": "b",
+    "rounds": "a"
+   },
+   "rho": {
+    "numerator": [
+     "da2",
+     "da1"
+    ],
+    "denominator": [
+     "dc8",
+     "dc1"
+    ],
+    "bands": {
+     "per warp-execution": [
+      0.57,
+      2.3
+     ],
+     "per round": [
+      0.07,
+      0.29
+     ]
+    }
+   },
+   "rho_side": {
+    "numerator": [
+     "db8",
+     "db1"
+    ],
+    "denominator": [
+     "dc8",
+     "dc1"
+    ]
+   }
+  },
+  "comment": "Dose series (Plot C). Per (job, case) and per round, delta-t (ns per unit, vs shipped) is fitted through the origin against the added count and, separately, the added rounds (manifest models minus shipped's), per arm; slopes are medians over rounds with the ci_level interval. A combined fit (both regressors, all arms) is also reported. 'predict' names the arm whose slope predicts placements for each single-variable model; the combined fit always predicts too. PRIMARY dose verdict (M6): rho = [dt(da2) - dt(da1)] / [dt(dc8) - dt(dc1)] per round (the baseline cancels), median over rounds with the ci_level order-statistic interval; defined only when the denominator's own interval lies above 0. count predicts 32/28 = 1.14, rounds 4/28 = 0.14. A unit's band is the first band containing rho's whole interval, else 'neither'; the verdict is a band replicated at every dose shape (>= 2 of 3 UUIDs agree and none gives the other band; a UUID with one too-noisy and one banded job is 'mixed'), else 'neither' with the reason; a measured but undefined rho (denominator interval not above 0) is 'neither', reason 'rho_dose undefined: dt(dc8) - dt(dc1) not above 0' with the denominator's interval; 'no data' only when the four variants are missing or below min_rounds on every unit. rho_side = [dt(db8) - dt(db1)] / [dt(dc8) - dt(dc1)] is descriptive; so are the comparisons."
+ },
+ "geomean_shape": {
+  "value": {
+   "coop_c1": "2048x2048x2048",
+   "pingpong_c1": "2048x2048x2048",
+   "coop_c2": "2048x2048x2048",
+   "sm100_1sm_c1": "2048x2048x2048",
+   "sm100_2sm_c2": "2048x2048x2048",
+   "attn_fwd.sm_90a": "2x16x2048",
+   "attn_fwd_causal.sm_90a": "2x16x2048",
+   "matmul_persistent.sm_90a": "2048x2048x2048",
+   "matmul_persistent_subtile.sm_90a": "2048x2048x2048",
+   "attn_fwd.sm_100a": "2x16x2048",
+   "attn_fwd_causal.sm_100a": "2x16x2048",
+   "attn_fwd_ws.sm_100a": "2x16x2048",
+   "matmul_persistent.sm_100a": "2048x2048x2048",
+   "matmul_persistent_subtile.sm_100a": "2048x2048x2048",
+   "matmul_persistent_ws.sm_100a": "2048x2048x2048",
+   "fa_fwd.sm_90a": "b1h1s256d64",
+   "issue2634_dense.sm_90a": "256x256x256",
+   "fa_fwd.sm_100a": "b1h1s256d64",
+   "fa_fwd_perf.sm_100a": "b1h32s4096d128",
+   "fa_fwd_causal.sm_100a": "b1h32s4096d128_causal"
+  },
+  "comment": "D12: one pre-registered shape per kernel for the geomeans (fill for every timed kernel, incl. Triton/TileLang, at the freeze). A kernel missing here is left out of the geomeans and listed. Prereg: the square 2048^3 shape for every GEMM and Triton matmul, the largest attention shape (2x16x2048), each TileLang kernel's one compiled shape; chosen as representative workloads, not where fences matter most (K = 64). fig2 (constructed) is left out of the geomeans."
+ },
+ "geomean_exclude_too_noisy": {
+  "value": true,
+  "comment": "Leave too-noisy (job, case) units out of the geomeans (listed in the notes)."
+ },
+ "geomean_headline": {
+  "value": [
+   "optimize relaxed",
+   "repair relaxed"
+  ],
+  "comment": "M4: the headline geomean groups per GPU model; every other operation-mode label is secondary. A por/pos alias takes its entry's operation (repair stays repair)."
+ },
+ "geomean_uuid_combine": {
+  "value": "geomean",
+  "comment": "A kernel's value in a geomean = the geometric mean over the GPU model's distinct UUIDs of the per-UUID median ratio to shipped (jobs on one UUID: geometric mean of their medians). Then the geometric mean over kernels, with the min-max over kernels. No bootstrap (D12)."
+ },
+ "host_bound_frac": {
+  "value": 0.8,
+  "comment": "A batch is host-bound when enqueue_ms >= host_bound_frac x ms."
+ },
+ "host_bound_rule": {
+  "value": "median",
+  "comment": "'median': a (job, case) is host-bound if the median enqueue_ms/ms over its batches reaches host_bound_frac ('any': if any counted batch does). A case with a host-bound unit gets no claim (D5 claim forced to none, worded 'host-bound (no claim)') and leaves the geomeans entirely (every job of the case). The fraction of host-bound batches is always reported. Prereg: 'median' (the pilot's 'any' flagged attn_fwd 3x5x384 from 2 of 1000 batches)."
+ },
+ "host_influenced_frac": {
+  "value": 0.5,
+  "comment": "S6: a (job, case) that is not host-bound but whose median enqueue_ms/ms is >= this is labelled 'host-influenced' (claims allowed, labelled)."
+ },
+ "tile_mn": {
+  "value": {
+   "coop_c1": [
+    128,
+    128
+   ],
+   "coop_c2": [
+    128,
+    128
+   ],
+   "pingpong_c1": [
+    128,
+    128
+   ],
+   "sm100_1sm_c1": [
+    128,
+    128
+   ],
+   "sm100_2sm_c2": [
+    128,
+    128
+   ]
+  },
+  "comment": "Units per launch for the GEMMs (unit = tile) = ceil(M/tm) x ceil(N/tn); 128x128 per CTA matches P7's profile 'tiles' (e.g. coop_c1 2000x3992: 512; sm100_2sm_c2 4096^2: 1024)."
+ },
+ "units_per_launch": {
+  "value": {},
+  "comment": "units per launch for non-GEMM kernels: {kernel: {shape: n}} (e.g. from P7 profiles' 'tiles'); overrides tile_mn. A manifest kernel field 'units_per_launch' {shape: n}, if present, takes precedence. Without one, per-unit columns are null."
+ },
+ "cycles_scale": {
+  "value": "per-sm",
+  "comment": "cycles per fence round = delta-t per launch x clock x sm_count / (units x delta-rounds): the extra cycles each SM spends per unit it runs, assuming units spread evenly over all SMs. Reported at the env.json max SM clock and at the smi.csv mean SM clock."
+ },
+ "plot_c": {
+  "value": {
+   "kernel": "coop_c1",
+   "shape": "4096x4096x64",
+   "gpu": "H100"
+  },
+  "comment": "Plot C's kernel, shape and GPU model (one K = 64 shape)."
+ }
+}

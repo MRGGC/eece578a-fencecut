@@ -1,0 +1,413 @@
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index 8b4a5aadb2..4b2a316131 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -89,6 +89,21 @@ inline bool IsFenceProxyAsyncCall(const CallNode *call) {
+   return call && call->op.same_as(fence_proxy_async());
+ }
+ 
++bool IsSharedStorageSync(const Stmt &stmt) {
++  const auto *eval = stmt.as<EvaluateNode>();
++  if (eval == nullptr) {
++    return false;
++  }
++  const auto *call = eval->value.as<CallNode>();
++  if (call == nullptr || !call->op.same_as(builtin::tvm_storage_sync()) ||
++      call->args.empty()) {
++    return false;
++  }
++  const auto *scope = call->args[0].as<StringImmNode>();
++  return scope != nullptr &&
++         (scope->value == "shared" || scope->value == "shared.dyn");
++}
++
+ // Identify async intrinsics emitted by TileLang or TVM that require a fence
+ // when they follow generic proxies.
+ bool IsAsyncIntrinsic(const CallNode *call) {
+@@ -118,6 +133,16 @@ bool IsAsyncIntrinsic(const CallNode *call) {
+   return false;
+ }
+ 
++bool IsTmaStoreIntrinsic(const CallNode *call) {
++  return call != nullptr && (call->op.same_as(tma_store()) ||
++                             call->op.same_as(tma_store_scatter4()));
++}
++
++bool IsTmaLeaderCondition(const PrimExpr &condition) {
++  const auto *call = condition.as<CallNode>();
++  return call != nullptr && call->op.same_as(tl_shuffle_elect());
++}
++
+ inline bool IsSharedPointerVar(const VarNode *var) {
+   if (var == nullptr) {
+     return false;
+@@ -212,6 +237,20 @@ bool CallMayWriteSharedMemory(const CallNode *call) {
+   return writes_shared;
+ }
+ 
++bool ExprMayWriteSharedMemory(const PrimExpr &expr) {
++  bool writes_shared = false;
++  PostOrderVisit(expr, [&](const ObjectRef &node) {
++    if (writes_shared) {
++      return;
++    }
++    const auto *call = node.as<CallNode>();
++    if (call != nullptr && CallMayWriteSharedMemory(call)) {
++      writes_shared = true;
++    }
++  });
++  return writes_shared;
++}
++
+ ProxyEvent ClassifyCallProxyEvent(const CallNode *call) {
+   if (IsFenceProxyAsyncCall(call)) {
+     return ProxyEvent::kNeutral;
+@@ -231,18 +270,20 @@ ProxyEvent ClassifyCallProxyEvent(const CallNode *call) {
+ struct ProxyEventSummary {
+   bool has_async{false};
+   bool has_generic{false};
++  bool has_tma_store{false};
+ };
+ 
+ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+   ProxyEventSummary summary;
+   PostOrderVisit(stmt, [&](const ObjectRef &node) {
+-    if (summary.has_async && summary.has_generic) {
++    if (summary.has_async && summary.has_generic && summary.has_tma_store) {
+       return;
+     }
+     if (const auto *store = node.as<BufferStoreNode>()) {
+       auto scope =
+           StorageScope::Create(GetPtrStorageScope(store->buffer->data));
+-      if (scope.rank == StorageRank::kShared) {
++      if (scope.rank == StorageRank::kShared ||
++          ExprMayWriteSharedMemory(store->value)) {
+         summary.has_generic = true;
+       }
+       return;
+@@ -252,6 +293,7 @@ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+       ProxyEvent event = ClassifyCallProxyEvent(call);
+       if (event == ProxyEvent::kAsync) {
+         summary.has_async = true;
++        summary.has_tma_store |= IsTmaStoreIntrinsic(call);
+       } else if (event == ProxyEvent::kGeneric) {
+         summary.has_generic = true;
+       }
+@@ -305,6 +347,11 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     ProxyStateSet out_state;
+   };
+ 
++  struct TmaLeaderMatch {
++    int index{-1};
++    ProxyEventSummary summary;
++  };
++
+   RewriteResult RewriteWithState(const Stmt &stmt, ProxyStateSet in_state) {
+     ProxyStateSet saved = current_state_;
+     current_state_ = in_state;
+@@ -359,15 +406,75 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     return stmt;
+   }
+ 
++  Stmt RewriteTmaLeaderBranch(const IfThenElseNode *op, const PrimExpr &cond,
++                              bool fence_before_barrier) {
++    ProxyStateSet entry = current_state_;
++    RewriteResult then_res =
++        RewriteWithState(op->then_case, ProxyStateSet::None());
++    Stmt leader_branch = IfThenElse(cond, then_res.stmt);
++    if (fence_before_barrier) {
++      current_state_ = then_res.out_state.Union(ProxyStateSet::Async());
++      return leader_branch;
++    }
++
++    current_state_ = then_res.out_state.Union(entry);
++    return SeqStmt(Array<Stmt>{MakeFenceProxyAsyncStmt(), leader_branch});
++  }
++
++  TmaLeaderMatch FindTmaLeaderAfterBarrier(const Array<Stmt> &stmts,
++                                           int barrier_index) const {
++    for (int i = barrier_index + 1; i < static_cast<int>(stmts.size()); ++i) {
++      const auto *leader = stmts[i].as<IfThenElseNode>();
++      if (leader != nullptr && !leader->else_case.defined() &&
++          IsTmaLeaderCondition(leader->condition)) {
++        ProxyEventSummary summary = SummarizeProxyEvents(leader->then_case);
++        if (summary.has_tma_store) {
++          return {i, summary};
++        }
++        if (summary.has_generic || summary.has_async) {
++          return {};
++        }
++        continue;
++      }
++
++      ProxyEventSummary summary = SummarizeProxyEvents(stmts[i]);
++      if (summary.has_generic || summary.has_async) {
++        return {};
++      }
++    }
++    return {};
++  }
++
+   Stmt VisitStmt_(const SeqStmtNode *op) final {
+     Array<Stmt> seq;
+     seq.reserve(op->seq.size());
+ 
+     for (int i = 0; i < static_cast<int>(op->seq.size()); ++i) {
+       const Stmt &original = op->seq[i];
+-      Stmt mutated = VisitStmt(original);
+-      AppendFlattened(&seq, mutated);
++      if (current_state_.MayBeGeneric() && IsSharedStorageSync(original)) {
++        TmaLeaderMatch match =
++            FindTmaLeaderAfterBarrier(op->seq, static_cast<int>(i));
++        if (match.index >= 0) {
++          const auto *leader = op->seq[match.index].as<IfThenElseNode>();
++          Stmt barrier = VisitStmt(original);
++          seq.push_back(MakeFenceProxyAsyncStmt());
++          AppendFlattened(&seq, barrier);
++
++          for (int j = i + 1; j < match.index; ++j) {
++            AppendFlattened(&seq, VisitStmt(op->seq[j]));
++          }
++
++          PrimExpr cond = VisitExpr(leader->condition);
++          Stmt leader_branch = RewriteTmaLeaderBranch(leader, cond, true);
++          AppendFlattened(&seq, leader_branch);
++          i = match.index;
++          continue;
++        }
++      }
++
++      AppendFlattened(&seq, VisitStmt(original));
+     }
++
+     if (seq.size() == 1) {
+       return seq[0];
+     }
+@@ -386,7 +493,8 @@ class ProxyFenceRewriter : public StmtExprMutator {
+   Stmt VisitStmt_(const BufferStoreNode *op) final {
+     Stmt stmt = StmtExprMutator::VisitStmt_(op);
+     auto scope = StorageScope::Create(GetPtrStorageScope(op->buffer->data));
+-    if (scope.rank == StorageRank::kShared) {
++    if (scope.rank == StorageRank::kShared ||
++        ExprMayWriteSharedMemory(op->value)) {
+       current_state_ = ProxyStateSet::Generic();
+     }
+     return stmt;
+@@ -428,6 +536,14 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     PrimExpr cond = VisitExpr(op->condition);
+     ProxyStateSet entry = current_state_;
+ 
++    if (entry.MayBeGeneric() && !op->else_case.defined() &&
++        IsTmaLeaderCondition(cond)) {
++      ProxyEventSummary then_summary = SummarizeProxyEvents(op->then_case);
++      if (then_summary.has_tma_store && !then_summary.has_generic) {
++        return RewriteTmaLeaderBranch(op, cond, false);
++      }
++    }
++
+     if (entry.MayBeGeneric() && op->else_case.defined()) {
+       ProxyEventSummary then_summary = SummarizeProxyEvents(op->then_case);
+       ProxyEventSummary else_summary =
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index a82b1d114a..baab61eb5e 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -22,6 +22,198 @@ def _check(original, transformed):
+     tvm.ir.assert_structural_equal(mod["main"], transformed["main"], True)
+ 
+ 
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_out_of_leader_branch():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_before_shared_barrier():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_before_shared_barrier_with_neutral_ops():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_scans_past_neutral_leader_branch():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_preserves_generic_effect_in_leader_branch_store():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                output[0] = T.call_extern("float16", "custom_ptr_store", T.address_of(shared[0]))
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                output[0] = T.call_extern("float16", "custom_ptr_store", T.address_of(shared[0]))
++                T.fence_proxy_async()
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
+ @tilelang.testing.requires_cuda_compute_version_ge(9, 0)
+ def test_async_to_generic_no_double_fence():
+     @T.prim_func

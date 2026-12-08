@@ -1,0 +1,450 @@
+{
+ "files": {
+  "corpus/out/bughunt/deepgemm_sm90_fp8_1d2d.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.2,
+   "peak_rss_mb": 46.8
+  },
+  "corpus/out/bughunt/fa3_fwd_sm90_packgqa_varlen.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.6,
+   "peak_rss_mb": 67.8
+  },
+  "corpus/out/bughunt/fa3_fwd_sm90_pagedkv_varlen.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.4,
+   "peak_rss_mb": 67.8
+  },
+  "corpus/out/bughunt/tk_mamba2.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.4,
+   "peak_rss_mb": 67.8
+  },
+  "corpus/out/bughunt/tk_rotary.sm_90a.ptx": {
+   "entries": 2,
+   "time_s": 0.3,
+   "peak_rss_mb": 67.8
+  },
+  "corpus/out/cutlass/cutlass_ex49.sm_90a.ptx": {
+   "entries": 12,
+   "time_s": 1.1,
+   "peak_rss_mb": 88.6
+  },
+  "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx": {
+   "entries": 15,
+   "time_s": 3.0,
+   "peak_rss_mb": 106.5
+  },
+  "corpus/out/cutlass/cutlass_ex55.sm_90a.ptx": {
+   "entries": 9,
+   "time_s": 0.9,
+   "peak_rss_mb": 106.5
+  },
+  "corpus/out/cutlass/cutlass_ex71.sm_100a.ptx": {
+   "entries": 13,
+   "time_s": 2.5,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/cutlass/gemm_sm100_1sm_c1.sm_100a.ptx": {
+   "entries": 2,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/cutlass/gemm_sm100_2sm_c2.sm_100a.ptx": {
+   "entries": 2,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/cutlass/gemm_sm90_coop_c1.sm_90a.ptx": {
+   "entries": 2,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/cutlass/gemm_sm90_coop_c2.sm_90a.ptx": {
+   "entries": 2,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/cutlass/gemm_sm90_pingpong_c1.sm_90a.ptx": {
+   "entries": 2,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cld.sm_100a.ptx": {
+   "entries": 9,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cld.sm_90a.ptx": {
+   "entries": 9,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cld_zoo.sm_100a.ptx": {
+   "entries": 6,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cld_zoo.sm_90a.ptx": {
+   "entries": 6,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/corw.sm_100a.ptx": {
+   "entries": 16,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/corw.sm_90a.ptx": {
+   "entries": 16,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cowr.sm_100a.ptx": {
+   "entries": 24,
+   "time_s": 0.7,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/cowr.sm_90a.ptx": {
+   "entries": 24,
+   "time_s": 0.6,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/fixtures.sm_100a.ptx": {
+   "entries": 8,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/fixtures.sm_90a.ptx": {
+   "entries": 8,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/gla.sm_100a.ptx": {
+   "entries": 8,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/gla.sm_90a.ptx": {
+   "entries": 8,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa.sm_100a.ptx": {
+   "entries": 48,
+   "time_s": 2.6,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa.sm_90a.ptx": {
+   "entries": 48,
+   "time_s": 2.5,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca.sm_100a.ptx": {
+   "entries": 25,
+   "time_s": 1.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca.sm_90a.ptx": {
+   "entries": 25,
+   "time_s": 1.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca_fixtures.sm_100a.ptx": {
+   "entries": 10,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca_fixtures.sm_90a.ptx": {
+   "entries": 10,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca_mbar.sm_100a.ptx": {
+   "entries": 5,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_ca_mbar.sm_90a.ptx": {
+   "entries": 5,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_t.sm_100a.ptx": {
+   "entries": 9,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpa_t.sm_90a.ptx": {
+   "entries": 9,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpc.sm_100a.ptx": {
+   "entries": 4,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpc.sm_90a.ptx": {
+   "entries": 4,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpg.sm_100a.ptx": {
+   "entries": 8,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpg.sm_90a.ptx": {
+   "entries": 8,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpx.sm_100a.ptx": {
+   "entries": 9,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/mpx.sm_90a.ptx": {
+   "entries": 9,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/p7_ca_zoo.sm_100a.ptx": {
+   "entries": 35,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/p7_ca_zoo.sm_90a.ptx": {
+   "entries": 35,
+   "time_s": 0.3,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/p7_zoo.sm_100a.ptx": {
+   "entries": 69,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/p7_zoo.sm_90a.ptx": {
+   "entries": 69,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/smoke.sm_100a.ptx": {
+   "entries": 2,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/smoke.sm_90a.ptx": {
+   "entries": 2,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/srcr.sm_100a.ptx": {
+   "entries": 4,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/srcr.sm_90a.ptx": {
+   "entries": 4,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/tca.sm_100a.ptx": {
+   "entries": 9,
+   "time_s": 0.5,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/util.sm_100a.ptx": {
+   "entries": 6,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/util.sm_90a.ptx": {
+   "entries": 6,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/war.sm_100a.ptx": {
+   "entries": 25,
+   "time_s": 1.7,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/war.sm_90a.ptx": {
+   "entries": 25,
+   "time_s": 1.5,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/litmus/wga.sm_90a.ptx": {
+   "entries": 9,
+   "time_s": 0.4,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_guide.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_guide.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_issuer.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_issuer.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_mincut.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_mincut.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_none.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/synthetic/fig2_none.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/tilelang/fa_fwd.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/tilelang/fa_fwd.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/tilelang/fa_fwd_causal.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.2,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/tilelang/fa_fwd_causal.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 115.4
+  },
+  "corpus/out/tilelang/fa_fwd_perf.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 1.4,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/tilelang/fa_fwd_perf.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/tilelang/issue2634_dense.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/tilelang/issue2634_sparse.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/attn_fwd.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.2,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/attn_fwd.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/attn_fwd_causal.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.4,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/attn_fwd_causal.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.2,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/attn_fwd_ws.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/matmul_persistent.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/matmul_persistent.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/matmul_persistent_subtile.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/matmul_persistent_subtile.sm_90a.ptx": {
+   "entries": 1,
+   "time_s": 0.0,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/triton/matmul_persistent_ws.sm_100a.ptx": {
+   "entries": 1,
+   "time_s": 0.1,
+   "peak_rss_mb": 137.2
+  },
+  "corpus/out/cutlass/cutlass_ex88.sm_90a.ptx": {
+   "entries": 58,
+   "time_s": 13.5,
+   "peak_rss_mb": 245.0
+  },
+  "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx": {
+   "entries": 45,
+   "time_s": 40.6,
+   "peak_rss_mb": 404.5
+  }
+ },
+ "verdicts": {
+  "relaxed": {
+   "unfenced": 471,
+   "clean": 399,
+   "race": 2
+  },
+  "strict": {
+   "unfenced": 520,
+   "clean": 350,
+   "race": 2
+  },
+  "issuer": {
+   "unfenced": 631,
+   "clean": 239,
+   "race": 2
+  },
+  "defensive": {
+   "unfenced": 649,
+   "clean": 221,
+   "race": 2
+  }
+ },
+ "signatures": 1218,
+ "failures": [],
+ "time_s": 89.0,
+ "peak_rss_mb": 404.5
+}

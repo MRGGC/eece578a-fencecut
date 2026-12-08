@@ -1,0 +1,18 @@
+== fig2: 15 added; cost 150 static units; at-use
+  fence before 136
+  fence before 173
+  fence before 181
+  fence before 216
+  fence before 253
+  fence before 261
+  fence before 296
+  fence before 333
+  fence before 341
+  fence before 376
+  fence before 413
+  fence before 420
+  fence before 477
+  fence before 514
+  fence before 522
+wrote results/worked/fig2_none.sm_100a.at-use.ptx: 15 fence(s) added
+verify fig2: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [20, 20]; sass ok

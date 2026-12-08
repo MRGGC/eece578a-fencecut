@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "mode": "at_fences",
+ "file": "build/p7/outputs/synthetic/fig2_none.sm_100a/b11a8f0024ad58e2.ptx",
+ "sha256": "b11a8f0024ad58e22a1e4b6daf6513542e3162aa8bbaf84b6ff7d5670182ae41",
+ "symbol": "__fencecut_prof",
+ "declared": "added",
+ "capacity": 10,
+ "counters": [
+  {
+   "i": 0,
+   "entry": "fig2",
+   "stmt": 90,
+   "line": 136,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 90,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 1,
+   "entry": "fig2",
+   "stmt": 122,
+   "line": 174,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 122,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 2,
+   "entry": "fig2",
+   "stmt": 151,
+   "line": 218,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 151,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 3,
+   "entry": "fig2",
+   "stmt": 183,
+   "line": 256,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 183,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 4,
+   "entry": "fig2",
+   "stmt": 212,
+   "line": 300,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 212,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 5,
+   "entry": "fig2",
+   "stmt": 244,
+   "line": 338,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 244,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 6,
+   "entry": "fig2",
+   "stmt": 273,
+   "line": 382,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 273,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 7,
+   "entry": "fig2",
+   "stmt": 305,
+   "line": 420,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 305,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 8,
+   "entry": "fig2",
+   "stmt": 355,
+   "line": 485,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 355,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 9,
+   "entry": "fig2",
+   "stmt": 387,
+   "line": 523,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 387,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  }
+ ],
+ "entries": {
+  "fig2": {
+   "counters": 10
+  }
+ }
+}

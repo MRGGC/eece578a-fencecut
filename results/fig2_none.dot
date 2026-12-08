@@ -1,0 +1,146 @@
+digraph "fig2" {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, label="fig2", labelloc=t, newrank=true];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, arrowsize=0.6];
+  subgraph cluster_b3 {
+    label="B3  lines 75-84  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i27" [label="75: cp.async.ca", tooltip="cp.async.ca.shared.global [%r81], [%rd56], 16", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+  }
+  subgraph cluster_b6 {
+    label="B6  lines 117-147  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i59" [label="117: cp.async.ca", tooltip="cp.async.ca.shared.global [%r85], [%rd57], 16", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+    "i61" [label="125: cp.async.ca", tooltip="cp.async.ca.shared.global [%r51], [%rd58], 16", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+    "i63" [label="131: cp.async.ca", tooltip="cp.async.ca.shared.global [%r52], [%rd59], 16", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+    "i65" [label="137: cp.async.ca", tooltip="cp.async.ca.shared.global [%r53], [%rd60], 16", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+  }
+  subgraph cluster_b7 {
+    label="B7  lines 152-156"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i74" [label="152: cp.async.wait_all\ncpasync_wait", tooltip="cp.async.wait_all", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b9 {
+    label="B9  lines 170-173"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i80" [label="170: bar.sync", tooltip="bar.sync 	0", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b12 {
+    label="B12  lines 200-212  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i108" [label="208: mbarrier.arrive.expect_tx", tooltip="mbarrier.arrive.expect_tx.shared::cta.b64 _, [%r62], %r65", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black", color="#e00000", penwidth=2.8]
+    "i109" [label="212: cp.async.bulk\ntma load", tooltip="cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%r61], [%rd44], %r65, [%r62]", shape=box, style="filled,rounded", fillcolor="#3d6fc6", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b14 {
+    label="B14  lines 226-227  depth 2  spin"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i113" [label="226: mbarrier.try_wait.parity", tooltip="mbarrier.try_wait.parity.shared::cta.b64 done, [%r67], %r68", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+  }
+  subgraph cluster_b17 {
+    label="B17  lines 245-251  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i126" [label="248: st.shared", tooltip="st.shared.u32 	[%r23], %r70", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b18 {
+    label="B18  lines 254-259  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i130" [label="256: st.shared", tooltip="st.shared.u32 	[%r23+4096], %r70", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b19 {
+    label="B19  lines 262-264  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i134" [label="263: st.shared", tooltip="st.shared.u32 	[%r23+8192], %r72", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b22 {
+    label="B22  lines 279-288  depth 2"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i143" [label="280: st.shared", tooltip="st.shared.u32 	[%r89+-8192], %r76", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+    "i144" [label="281: st.shared", tooltip="st.shared.u32 	[%r89+-4096], %r76", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+    "i145" [label="282: st.shared", tooltip="st.shared.u32 	[%r89], %r76", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+    "i146" [label="283: st.shared", tooltip="st.shared.u32 	[%r89+4096], %r76", shape=box, style="filled,rounded", fillcolor="#8b0000", fontcolor="white", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b23 {
+    label="B23  lines 292-294  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i151" [label="292: bar.sync", tooltip="bar.sync 	0", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black", color="#e00000", penwidth=2.8]
+  }
+  subgraph cluster_b24 {
+    label="B24  lines 297-319  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i159" [label="305: cp.async.bulk\ntma store", tooltip="cp.async.bulk.global.shared::cta.bulk_group [%rd51], [%r77], %r80", shape=box, style="filled,rounded", fillcolor="#3d6fc6", fontcolor="white", color="#e00000", penwidth=2.8]
+    "i161" [label="311: cp.async.bulk\ntma store", tooltip="cp.async.bulk.global.shared::cta.bulk_group [%rd52], [%r61], %r80", shape=box, style="filled,rounded", fillcolor="#3d6fc6", fontcolor="white", color="#e00000", penwidth=2.8]
+    "i163" [label="319: cp.async.bulk\nbulk wait_group.read", tooltip="cp.async.bulk.wait_group.read 0", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black"]
+  }
+  subgraph cluster_b25 {
+    label="B25  lines 324-329  depth 1"; style=rounded; color="#999999"; fontsize=9; labeljust=l;
+    "i164" [label="324: bar.sync", tooltip="bar.sync 	0", shape=box, style="filled,rounded", fillcolor="#d9d9d9", fontcolor="black", color="#e00000", penwidth=2.8]
+  }
+  "ENTRY" [label="ENTRY", shape=plaintext, fontsize=9]
+  "b0" [label="", shape=point, width=0.08, tooltip="B0  lines 38-51"]
+  "b1" [label="", shape=point, width=0.08, tooltip="B1  lines 53-61"]
+  "b2" [label="", shape=point, width=0.08, tooltip="B2  lines 63-69"]
+  "b4" [label="", shape=point, width=0.08, tooltip="B4  lines 87-88"]
+  "b5" [label="", shape=point, width=0.08, tooltip="B5  lines 90-112"]
+  "b8" [label="", shape=point, width=0.08, tooltip="B8  lines 159-165"]
+  "b10" [label="", shape=point, width=0.08, tooltip="B10  lines 176-194", color="#e00000", penwidth=2.8]
+  "b11" [label="", shape=point, width=0.08, tooltip="B11  line 197  depth 1", color="#e00000", penwidth=2.8]
+  "b13" [label="", shape=point, width=0.08, tooltip="B13  lines 217-221  depth 1"]
+  "b15" [label="", shape=point, width=0.08, tooltip="B15  lines 231-236  depth 1"]
+  "b16" [label="", shape=point, width=0.08, tooltip="B16  lines 239-242  depth 1"]
+  "b20" [label="", shape=point, width=0.08, tooltip="B20  lines 268-270  depth 1", color="#e00000", penwidth=2.8]
+  "b21" [label="", shape=point, width=0.08, tooltip="B21  lines 272-275  depth 1"]
+  "b26" [label="", shape=point, width=0.08, tooltip="B26  line 333"]
+  "hub:bar:0" [label="bar 0", shape=diamond, style=filled, fillcolor="#fff2cc", fontsize=9, color="#e00000", penwidth=2.8]
+  "hub:mbar" [label="mbar", shape=diamond, style=filled, fillcolor="#fff2cc", fontsize=9]
+  "EXIT" [label="EXIT", shape=plaintext, fontsize=9]
+  "b0" -> "b1" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b1" -> "b2" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b2" -> "i27" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b4" -> "b5" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b5" -> "i59" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i59" -> "i61" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i61" -> "i63" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i63" -> "i65" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i74" -> "b8" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b8" -> "i80" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i80" -> "hub:bar:0" [style=dashed, color="#777777", color="#e00000", penwidth=2.8];
+  "i80" -> "b10" [style=solid, penwidth=1.2, color="#9a9a9a", color="#e00000", penwidth=2.8];
+  "b10" -> "b11" [style=solid, penwidth=1.2, color="#9a9a9a", color="#e00000", penwidth=2.8];
+  "b11" -> "i108" [style=solid, penwidth=1.2, color="#9a9a9a", color="#e00000", penwidth=2.8];
+  "i108" -> "i109" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i108" -> "hub:mbar" [style=dashed, color="#777777"];
+  "i109" -> "b13" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b13" -> "i113" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i113" -> "b15" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b15" -> "b16" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b16" -> "i126" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i126" -> "i130" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i130" -> "i134" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i134" -> "b20" [style=solid, penwidth=1.2, color="#9a9a9a", color="#e00000", penwidth=2.8];
+  "b20" -> "b21" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "b21" -> "i143" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i143" -> "i144" [style=solid, penwidth=0.8, color="black", label="d2", color="#e00000", penwidth=2.8];
+  "i144" -> "i145" [style=solid, penwidth=0.8, color="black", label="d2", color="#e00000", penwidth=2.8];
+  "i145" -> "i146" [style=solid, penwidth=0.8, color="black", label="d2", color="#e00000", penwidth=2.8];
+  "i151" -> "hub:bar:0" [style=dashed, color="#777777", color="#e00000", penwidth=2.8];
+  "i151" -> "i159" [style=solid, penwidth=1.2, color="#9a9a9a", color="#e00000", penwidth=2.8];
+  "i159" -> "i161" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i161" -> "i163" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i163" -> "i164" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "i164" -> "hub:bar:0" [style=dashed, color="#777777"];
+  "b26" -> "EXIT" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "ENTRY" -> "b0" [style=solid, penwidth=1.2, color="#9a9a9a"];
+  "hub:bar:0" -> "i80" [style=dashed, color="#777777"];
+  "hub:bar:0" -> "i151" [style=dashed, color="#777777", color="#e00000", penwidth=2.8];
+  "hub:bar:0" -> "i164" [style=dashed, color="#777777", color="#e00000", penwidth=2.8];
+  "hub:mbar" -> "i113" [style=dashed, color="#777777"];
+  "b0" -> "i74" [style=solid, penwidth=0.8, color="black"];
+  "b1" -> "b4" [style=solid, penwidth=0.8, color="black"];
+  "i27" -> "i27" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i27" -> "b4" [style=solid, penwidth=0.8, color="black"];
+  "b4" -> "i74" [style=solid, penwidth=0.8, color="black"];
+  "i65" -> "i59" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i65" -> "i74" [style=solid, penwidth=0.8, color="black"];
+  "i74" -> "i80" [style=solid, penwidth=0.8, color="black", color="#e00000", penwidth=2.8];
+  "i80" -> "b26" [style=solid, penwidth=0.8, color="black"];
+  "b11" -> "b13" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i113" -> "i113" [style=dotted, color="#555555", label="spin"];
+  "b15" -> "i151" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "b16" -> "b20" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i126" -> "b20" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i130" -> "b20" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "b20" -> "i151" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i146" -> "i143" [style=solid, penwidth=0.8, color="black", label="d2"];
+  "i146" -> "i151" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i151" -> "i164" [style=solid, penwidth=0.8, color="black", label="d1"];
+  "i164" -> "b11" [style=solid, penwidth=0.8, color="black", label="d1", color="#e00000", penwidth=2.8];
+  "i164" -> "b26" [style=solid, penwidth=0.8, color="black"];
+}

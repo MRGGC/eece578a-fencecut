@@ -1,0 +1,31 @@
+{
+  "job": "p9-main-b200",
+  "gpu": "b200",
+  "order_seed": 9200,
+  "note": "P9 main B200 (plan Part 3 main-B): K for the sm100 GEMMs, Triton sm_100a and TileLang sm_100a. L for a batch of about 2 ms from the B200 pilot",
+  "defaults": {"rounds": 200, "warmup_s": 1.0, "time_budget_s": 40, "case_timeout_s": 150},
+  "target_batch_ms": 2.0,
+  "kernels": [
+    {"kernel": "sm100_1sm_c1", "shapes": ["4096x4096x64", "8192x8192x64", "2048x2048x2048", "2000x3992x1048", "1024x2048x1024"], "data_seeds": [1],
+     "L": {"4096x4096x64": 192, "8192x8192x64": 64, "2048x2048x2048": 128, "2000x3992x1048": 128, "1024x2048x1024": 320},
+     "launch_us": {"4096x4096x64": 9.8, "8192x8192x64": 35, "2048x2048x2048": 15.2, "2000x3992x1048": 15, "1024x2048x1024": 6}},
+    {"kernel": "sm100_2sm_c2", "shapes": ["4096x4096x64", "8192x8192x64", "2048x2048x2048", "2000x3992x1048", "1024x2048x1024"], "data_seeds": [1],
+     "L": {"4096x4096x64": 192, "8192x8192x64": 64, "2048x2048x2048": 128, "2000x3992x1048": 128, "1024x2048x1024": 320},
+     "launch_us": {"4096x4096x64": 9.5, "8192x8192x64": 35, "2048x2048x2048": 15.2, "2000x3992x1048": 15, "1024x2048x1024": 6}},
+    {"kernel": "attn_fwd.sm_100a", "shapes": ["1x8x1024", "2x16x2048", "3x5x384"], "data_seeds": [1],
+     "L": {"1x8x1024": 96, "2x16x2048": 10, "3x5x384": 208}, "launch_us": {"1x8x1024": 20, "2x16x2048": 200, "3x5x384": 9.6}},
+    {"kernel": "attn_fwd_causal.sm_100a", "shapes": ["1x8x1024", "2x16x2048", "3x5x384"], "data_seeds": [1],
+     "L": {"1x8x1024": 128, "2x16x2048": 20, "3x5x384": 256}, "launch_us": {"1x8x1024": 14, "2x16x2048": 100, "3x5x384": 7}},
+    {"kernel": "attn_fwd_ws.sm_100a", "shapes": ["1x8x1024", "2x16x2048", "3x5x384"], "data_seeds": [1],
+     "L": {"1x8x1024": 96, "2x16x2048": 10, "3x5x384": 208}, "launch_us": {"1x8x1024": 20, "2x16x2048": 200, "3x5x384": 9.6}},
+    {"kernel": "matmul_persistent.sm_100a", "shapes": ["2048x2048x2048", "4096x4096x512", "1000x1992x1048"], "data_seeds": [1],
+     "L": {"2048x2048x2048": 128, "4096x4096x512": 128, "1000x1992x1048": 320}, "launch_us": {"2048x2048x2048": 15, "4096x4096x512": 15, "1000x1992x1048": 6}},
+    {"kernel": "matmul_persistent_subtile.sm_100a", "shapes": ["2048x2048x2048", "4096x4096x512", "1000x1992x1048"], "data_seeds": [1],
+     "L": {"2048x2048x2048": 128, "4096x4096x512": 128, "1000x1992x1048": 320}, "launch_us": {"2048x2048x2048": 15, "4096x4096x512": 15, "1000x1992x1048": 6}},
+    {"kernel": "matmul_persistent_ws.sm_100a", "shapes": ["2048x2048x2048", "4096x4096x512", "1000x1992x1048"], "data_seeds": [1],
+     "L": {"2048x2048x2048": 128, "4096x4096x512": 128, "1000x1992x1048": 320}, "launch_us": {"2048x2048x2048": 15, "4096x4096x512": 15, "1000x1992x1048": 6}},
+    {"kernel": "fa_fwd.sm_100a", "shapes": ["b1h1s256d64"], "data_seeds": [1], "L": 384, "launch_us": 5.2},
+    {"kernel": "fa_fwd_perf.sm_100a", "shapes": ["b1h32s4096d128"], "data_seeds": [1], "L": 4, "launch_us": 719},
+    {"kernel": "fa_fwd_causal.sm_100a", "shapes": ["b1h32s4096d128_causal"], "data_seeds": [1], "L": 6, "launch_us": 360}
+  ]
+}

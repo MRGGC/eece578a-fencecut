@@ -1,0 +1,1565 @@
+{
+ "jobs": [
+  {
+   "job": "4efa9ac6-9514-4045-8945-1d8c3c773c8c-u1",
+   "device": "GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-adb95ab9-bb91-7a03-2c9f-1bf8c698ad4f)",
+   "cost_usd": 0.24932,
+   "parts": {
+    "cutlass_h100": {
+     "ok": true,
+     "uuid": "GPU-adb95ab9-bb91-7a03-2c9f-1bf8c698ad4f",
+     "summary": {
+      "cases": 95,
+      "failed": 0,
+      "determinism_failed": 0,
+      "self_test_failed": 0,
+      "self_test_checked": 9,
+      "harness_problems": 0,
+      "skipped_budget": 0,
+      "probe_runs": 27,
+      "probe_mismatching": 18,
+      "elapsed_s": 142.3
+     },
+     "variants": [
+      {
+       "kernel": "coop_c1",
+       "variant": "oa",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c1",
+       "variant": "or",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c1",
+       "variant": "rd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c2",
+       "variant": "rd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "ex49",
+       "variant": "rd",
+       "run": "1000x1992x520 l=2",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex49",
+       "variant": "rd",
+       "run": "2048^3",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode k, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode k, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode m, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode m, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode n, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rr",
+       "run": "mode n, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode k, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode k, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode m, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode m, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode n, 1000x1992x1048 idx 504",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex52",
+       "variant": "rs",
+       "run": "mode n, 2048^3 idx 1024",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 0, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 0, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 1, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 1, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 2, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rd",
+       "run": "mode 2, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 0, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 0, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 1, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 1, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 2, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rr",
+       "run": "mode 2, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 0, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 0, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 1, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 1, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 2, 1024x2048x1024 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex55",
+       "variant": "rs",
+       "run": "mode 2, 5120x4096x4096 g128",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "oa",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "or",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "rd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      }
+     ],
+     "stripped": [
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        1000,
+        1992,
+        1048,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        4096,
+        4096,
+        64,
+        5
+       ],
+       "tiles": 1024,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        1000,
+        1992,
+        1048,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        4096,
+        4096,
+        64,
+        5
+       ],
+       "tiles": 1024,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        1000,
+        1992,
+        1048,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        4096,
+        4096,
+        64,
+        5
+       ],
+       "tiles": 1024,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      }
+     ]
+    },
+    "tilelang": {
+     "ok": true,
+     "uuid": "GPU-adb95ab9-bb91-7a03-2c9f-1bf8c698ad4f",
+     "kernels": {
+      "fa_fwd.sm_90a": {
+       "ok": true,
+       "all_bitwise_equal": true,
+       "reference_ok": true,
+       "inputs_intact": true,
+       "original_deterministic": true,
+       "self_test_seeds_differ": true
+      },
+      "issue2634_dense.sm_90a": {
+       "ok": true,
+       "all_bitwise_equal": true,
+       "reference_ok": true,
+       "inputs_intact": true,
+       "original_deterministic": true,
+       "self_test_seeds_differ": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "job": "e13cc155-02ca-4a44-99a1-cf50f80f5e70-u2",
+   "device": "GPU 0: NVIDIA B200 (UUID: GPU-b5f7642d-ed5c-6be7-faea-5ed34f2da86d)",
+   "cost_usd": 0.71204,
+   "parts": {
+    "cutlass_b200": {
+     "ok": false,
+     "uuid": "GPU-b5f7642d-ed5c-6be7-faea-5ed34f2da86d",
+     "summary": {
+      "cases": 76,
+      "failed": 4,
+      "determinism_failed": 0,
+      "self_test_failed": 0,
+      "self_test_checked": 6,
+      "harness_problems": 2,
+      "skipped_budget": 0,
+      "probe_runs": 18,
+      "probe_mismatching": 11,
+      "elapsed_s": 194.5
+     },
+     "variants": [
+      {
+       "kernel": "ex71",
+       "variant": "rd",
+       "run": "1024x1536x512",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex71",
+       "variant": "rd",
+       "run": "2048^3",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex71",
+       "variant": "rr",
+       "run": "1024x1536x512",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex71",
+       "variant": "rr",
+       "run": "2048^3",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex71",
+       "variant": "rs",
+       "run": "1024x1536x512",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex71",
+       "variant": "rs",
+       "run": "2048^3",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b3 h2 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b3 h2 q=k=1000 persistent",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b3 h2 q=k=1000 varlen",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b3 h2 q=k=1000 varlen persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b64 h1 q=k=256",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b64 h1 q=k=256 persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b64 h1 q=k=256 varlen",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rd",
+       "run": "b64 h1 q=k=256 varlen persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b3 h2 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b3 h2 q=k=1000 persistent",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b3 h2 q=k=1000 varlen",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b3 h2 q=k=1000 varlen persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b64 h1 q=k=256",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b64 h1 q=k=256 persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b64 h1 q=k=256 varlen",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex77",
+       "variant": "rr",
+       "run": "b64 h1 q=k=256 varlen persistent",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "variant": "oa",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "variant": "rd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "variant": "rr",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "variant": "rs",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_2sm_c2",
+       "variant": "rd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "sm100_2sm_c2",
+       "variant": "rs",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      }
+     ],
+     "stripped": [
+      {
+       "kernel": "sm100_1sm_c1",
+       "probe": "stripped",
+       "shape": [
+        1000,
+        1992,
+        1048,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 2,
+       "runs": 3,
+       "iterations_wrong": 3,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "sm100_1sm_c1",
+       "probe": "stripped",
+       "shape": [
+        4096,
+        4096,
+        64,
+        5
+       ],
+       "tiles": 1024,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "sm100_2sm_c2",
+       "probe": "stripped",
+       "shape": [
+        1000,
+        1992,
+        1048,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "sm100_2sm_c2",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "sm100_2sm_c2",
+       "probe": "stripped",
+       "shape": [
+        4096,
+        4096,
+        64,
+        5
+       ],
+       "tiles": 1024,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": []
+      }
+     ]
+    },
+    "tilelang": {
+     "ok": true,
+     "uuid": "GPU-b5f7642d-ed5c-6be7-faea-5ed34f2da86d",
+     "kernels": {
+      "fa_fwd.sm_100a": {
+       "ok": true,
+       "all_bitwise_equal": true,
+       "reference_ok": true,
+       "inputs_intact": true,
+       "original_deterministic": true,
+       "self_test_seeds_differ": true
+      },
+      "fa_fwd_causal.sm_100a": {
+       "ok": true,
+       "all_bitwise_equal": true,
+       "reference_ok": true,
+       "inputs_intact": true,
+       "original_deterministic": true,
+       "self_test_seeds_differ": true
+      },
+      "fa_fwd_perf.sm_100a": {
+       "ok": true,
+       "all_bitwise_equal": true,
+       "reference_ok": true,
+       "inputs_intact": true,
+       "original_deterministic": true,
+       "self_test_seeds_differ": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "job": "cb63f262-eb90-4577-a592-54156ab1bfe6-u1",
+   "device": "GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-adb95ab9-bb91-7a03-2c9f-1bf8c698ad4f)",
+   "cost_usd": 0.16633,
+   "parts": {
+    "cutlass_h100": {
+     "ok": false,
+     "uuid": "GPU-adb95ab9-bb91-7a03-2c9f-1bf8c698ad4f",
+     "summary": {
+      "cases": 16,
+      "failed": 8,
+      "determinism_failed": 0,
+      "self_test_failed": 0,
+      "self_test_checked": 0,
+      "harness_problems": 2,
+      "skipped_budget": 0,
+      "probe_runs": 0,
+      "probe_mismatching": 0,
+      "elapsed_s": 92.0
+     },
+     "variants": [
+      {
+       "kernel": "ex88",
+       "variant": "or",
+       "run": "bwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "or",
+       "run": "bwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "or",
+       "run": "fwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "or",
+       "run": "fwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rd",
+       "run": "bwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rd",
+       "run": "bwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rd",
+       "run": "fwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rd",
+       "run": "fwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rr",
+       "run": "bwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rr",
+       "run": "bwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rr",
+       "run": "fwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rr",
+       "run": "fwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rs",
+       "run": "bwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rs",
+       "run": "bwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rs",
+       "run": "fwd b2 h4 q=k=1000",
+       "passed": 0,
+       "cases": 0,
+       "harness": 1
+      },
+      {
+       "kernel": "ex88",
+       "variant": "rs",
+       "run": "fwd default b/h/q/k",
+       "passed": 1,
+       "cases": 1,
+       "harness": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "job": "26c5ad4e-e0c4-4d53-b7c5-44a2f82a4ddc-u2",
+   "device": "GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-eafe105d-9c78-1ccb-1c7c-4201de80e300)",
+   "cost_usd": 0.29987,
+   "parts": {
+    "cutlass_h100_followup": {
+     "ok": true,
+     "uuid": "GPU-eafe105d-9c78-1ccb-1c7c-4201de80e300",
+     "summary": {
+      "cases": 81,
+      "failed": 0,
+      "determinism_failed": 0,
+      "self_test_failed": 0,
+      "self_test_checked": 9,
+      "harness_problems": 0,
+      "skipped_budget": 0,
+      "probe_runs": 72,
+      "probe_mismatching": 32,
+      "elapsed_s": 168.8
+     },
+     "variants": [
+      {
+       "kernel": "coop_c1",
+       "variant": "or",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c1",
+       "variant": "srd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c1",
+       "variant": "srs",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c2",
+       "variant": "srd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c2",
+       "variant": "srr",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "coop_c2",
+       "variant": "srs",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "or",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "srd",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      },
+      {
+       "kernel": "pingpong_c1",
+       "variant": "srs",
+       "run": "gemm",
+       "passed": 9,
+       "cases": 9,
+       "harness": 0
+      }
+     ],
+     "stripped": [
+      {
+       "kernel": "coop_c1",
+       "probe": "acqrel",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "acqrel",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "acqrel",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 2,
+       "runs": 3,
+       "iterations_wrong": 2,
+       "iterations": 15,
+       "wrong_tiles": [
+        1,
+        1
+       ]
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        26,
+        22,
+        31
+       ]
+      },
+      {
+       "kernel": "coop_c1",
+       "probe": "stripped",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 12,
+       "iterations": 15,
+       "wrong_tiles": [
+        3,
+        12,
+        8
+       ]
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "acqrel",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "acqrel",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "acqrel",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        81,
+        80,
+        71
+       ]
+      },
+      {
+       "kernel": "coop_c2",
+       "probe": "stripped",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        140,
+        151,
+        135
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "acqrel",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "acqrel",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        80,
+        89,
+        82
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "acqrel",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 10,
+       "iterations": 15,
+       "wrong_tiles": [
+        6,
+        3,
+        4
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        108,
+        105,
+        99
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "or_acqrel",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 10,
+       "iterations": 15,
+       "wrong_tiles": [
+        6,
+        9,
+        6
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        1024,
+        2048,
+        1024,
+        5
+       ],
+       "tiles": 128,
+       "runs_wrong": 0,
+       "runs": 3,
+       "iterations_wrong": 0,
+       "iterations": 15,
+       "wrong_tiles": []
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        2048,
+        2048,
+        2048,
+        5
+       ],
+       "tiles": 256,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        124,
+        123,
+        124
+       ]
+      },
+      {
+       "kernel": "pingpong_c1",
+       "probe": "stripped",
+       "shape": [
+        2000,
+        3992,
+        1048,
+        5
+       ],
+       "tiles": 512,
+       "runs_wrong": 3,
+       "runs": 3,
+       "iterations_wrong": 15,
+       "iterations": 15,
+       "wrong_tiles": [
+        45,
+        56,
+        44
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

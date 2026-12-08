@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "map_sha256": "25644a2aa4513bed88cb7a5e7e80eba786468c1cddb062c1e1ff420f546ebeef",
+ "file": "build/p7/outputs/synthetic/fig2_none.sm_100a/b11a8f0024ad58e2.ptx",
+ "arch": "sm_100a",
+ "gpu": "NVIDIA B200",
+ "gpu_uuid": "GPU-ad4c921a-89f3-3d69-ab12-643554625ed1",
+ "shape": {
+  "name": "it64_rare32",
+  "args": {
+   "ctas": 64,
+   "threads": 128,
+   "iterations": 64,
+   "rare": 32,
+   "rare_iterations": [
+    6,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23,
+    24,
+    25,
+    30,
+    31,
+    32,
+    33,
+    34,
+    39,
+    41,
+    44,
+    45,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    56,
+    58
+   ],
+   "pattern_seed": 578
+  }
+ },
+ "tiles": 4096,
+ "launches": 3,
+ "counts": [
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  0,
+  0
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "wrong_words": [
+   0,
+   0,
+   0
+  ],
+  "words": 8388608,
+  "kind": "exact output, word for word"
+ },
+ "harness": {
+  "runner": "runner/fig2.py",
+  "part": "fig2_r2_b200",
+  "label": "fig2_none.sm_100a.atf_rr_static",
+  "counter_bytes": 80
+ }
+}

@@ -1,0 +1,29 @@
+[project]
+name = "fencecut"
+version = "0.1.0"
+description = "Checker and minimum-cut placer for fence.proxy.async in PTX (Hopper/Blackwell)"
+requires-python = ">=3.12"
+dependencies = [
+    "networkx>=3.4",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+corpus = [
+    "triton==3.9.0",
+]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=8",
+]
+
+[project.scripts]
+fencecut = "fencecut.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

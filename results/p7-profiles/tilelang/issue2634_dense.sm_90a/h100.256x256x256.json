@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "map_sha256": "ca8478b1b46bee8a45d35c1e335b6b3e402d2dcc4442b5424266ad856cbe18e9",
+ "file": "corpus/out/tilelang/issue2634_dense.sm_90a.ptx",
+ "arch": "sm_90a",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "gpu_uuid": "GPU-8fdea78e-849e-f318-3739-c55e0c16616c",
+ "shape": {
+  "name": "256x256x256",
+  "args": {
+   "M": 256,
+   "N": 256,
+   "K": 256,
+   "grid": [
+    2,
+    2,
+    1
+   ],
+   "block": 256,
+   "smem": 65536
+  }
+ },
+ "tiles": 4,
+ "launches": 4,
+ "counts": [
+  32,
+  32,
+  32,
+  28,
+  4,
+  32,
+  32,
+  32,
+  28,
+  4,
+  32,
+  16,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  4,
+  16,
+  16,
+  16,
+  4,
+  16,
+  16,
+  4,
+  16,
+  64,
+  64,
+  64,
+  48,
+  16,
+  32
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "kind": "bitwise equal to the original's output (per seed) + reference rows",
+  "bitwise_equal_launches": 4,
+  "ref_max_err_over_tol": 0.0,
+  "seeds": [
+   6000,
+   6001
+  ],
+  "original_deterministic": true,
+  "inputs_intact": true,
+  "truncated": false
+ },
+ "harness": {
+  "runner": "hw/tilelang/run.py",
+  "kernel": "issue2634_dense.sm_90a",
+  "variant": "prof",
+  "launch_order": [
+   [
+    6000,
+    0
+   ],
+   [
+    6000,
+    1
+   ],
+   [
+    6001,
+    0
+   ],
+   [
+    6001,
+    1
+   ]
+  ]
+ }
+}

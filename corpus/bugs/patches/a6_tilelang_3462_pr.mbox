@@ -1,0 +1,586 @@
+From 4d467bb85161cd1d1047d4748715ec05a99a6014 Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Fri, 9 Oct 2026 11:23:31 +0800
+Subject: [PATCH 1/6] [CUDA] Hoist TMA store proxy fence before leader branch
+
+---
+ src/cuda/transform/inject_fence_proxy.cc      | 27 ++++++++++++++
+ ...t_tilelang_transform_inject_fence_proxy.py | 35 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index 8b4a5aadb2..aa77ebb4d9 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -118,6 +118,16 @@ bool IsAsyncIntrinsic(const CallNode *call) {
+   return false;
+ }
+ 
++bool IsTmaStoreIntrinsic(const CallNode *call) {
++  return call != nullptr && (call->op.same_as(tma_store()) ||
++                             call->op.same_as(tma_store_scatter4()));
++}
++
++bool IsTmaLeaderCondition(const PrimExpr &condition) {
++  const auto *call = condition.as<CallNode>();
++  return call != nullptr && call->op.same_as(tl_shuffle_elect());
++}
++
+ inline bool IsSharedPointerVar(const VarNode *var) {
+   if (var == nullptr) {
+     return false;
+@@ -231,6 +241,7 @@ ProxyEvent ClassifyCallProxyEvent(const CallNode *call) {
+ struct ProxyEventSummary {
+   bool has_async{false};
+   bool has_generic{false};
++  bool has_tma_store{false};
+ };
+ 
+ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+@@ -252,6 +263,7 @@ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+       ProxyEvent event = ClassifyCallProxyEvent(call);
+       if (event == ProxyEvent::kAsync) {
+         summary.has_async = true;
++        summary.has_tma_store |= IsTmaStoreIntrinsic(call);
+       } else if (event == ProxyEvent::kGeneric) {
+         summary.has_generic = true;
+       }
+@@ -428,6 +440,21 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     PrimExpr cond = VisitExpr(op->condition);
+     ProxyStateSet entry = current_state_;
+ 
++    if (entry.MayBeGeneric() && !op->else_case.defined() &&
++        IsTmaLeaderCondition(cond)) {
++      ProxyEventSummary then_summary = SummarizeProxyEvents(op->then_case);
++      if (then_summary.has_tma_store && !then_summary.has_generic) {
++        Stmt pre_fence = MakeFenceProxyAsyncStmt();
++        RewriteResult then_res =
++            RewriteWithState(op->then_case, ProxyStateSet::None());
++        current_state_ = then_res.out_state.Union(entry);
++        return SeqStmt(Array<Stmt>{
++            pre_fence,
++            IfThenElse(cond, then_res.stmt),
++        });
++      }
++    }
++
+     if (entry.MayBeGeneric() && op->else_case.defined()) {
+       ProxyEventSummary then_summary = SummarizeProxyEvents(op->then_case);
+       ProxyEventSummary else_summary =
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index a82b1d114a..358ca53889 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -22,6 +22,41 @@ def _check(original, transformed):
+     tvm.ir.assert_structural_equal(mod["main"], transformed["main"], True)
+ 
+ 
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_out_of_leader_branch():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
+ @tilelang.testing.requires_cuda_compute_version_ge(9, 0)
+ def test_async_to_generic_no_double_fence():
+     @T.prim_func
+
+From 52e3418421746f79d5c6c23edaa5e9e617d5347d Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Sun, 1 Nov 2026 12:35:40 +0800
+Subject: [PATCH 2/6] Support hoisting TMA store fence before shared barrier
+
+---
+ src/cuda/transform/inject_fence_proxy.cc      | 90 ++++++++++++++++---
+ ...t_tilelang_transform_inject_fence_proxy.py | 76 ++++++++++++++++
+ 2 files changed, 156 insertions(+), 10 deletions(-)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index aa77ebb4d9..2ba13f39a3 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -89,6 +89,21 @@ inline bool IsFenceProxyAsyncCall(const CallNode *call) {
+   return call && call->op.same_as(fence_proxy_async());
+ }
+ 
++bool IsSharedStorageSync(const Stmt &stmt) {
++  const auto *eval = stmt.as<EvaluateNode>();
++  if (eval == nullptr) {
++    return false;
++  }
++  const auto *call = eval->value.as<CallNode>();
++  if (call == nullptr || !call->op.same_as(builtin::tvm_storage_sync()) ||
++      call->args.empty()) {
++    return false;
++  }
++  const auto *scope = call->args[0].as<StringImmNode>();
++  return scope != nullptr &&
++         (scope->value == "shared" || scope->value == "shared.dyn");
++}
++
+ // Identify async intrinsics emitted by TileLang or TVM that require a fence
+ // when they follow generic proxies.
+ bool IsAsyncIntrinsic(const CallNode *call) {
+@@ -317,6 +332,11 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     ProxyStateSet out_state;
+   };
+ 
++  struct TmaLeaderMatch {
++    int index{-1};
++    ProxyEventSummary summary;
++  };
++
+   RewriteResult RewriteWithState(const Stmt &stmt, ProxyStateSet in_state) {
+     ProxyStateSet saved = current_state_;
+     current_state_ = in_state;
+@@ -371,15 +391,72 @@ class ProxyFenceRewriter : public StmtExprMutator {
+     return stmt;
+   }
+ 
++  Stmt RewriteTmaLeaderBranch(const IfThenElseNode *op, const PrimExpr &cond,
++                              bool fence_before_barrier) {
++    ProxyStateSet entry = current_state_;
++    RewriteResult then_res =
++        RewriteWithState(op->then_case, ProxyStateSet::None());
++    Stmt leader_branch = IfThenElse(cond, then_res.stmt);
++    if (fence_before_barrier) {
++      current_state_ = then_res.out_state.Union(ProxyStateSet::Async());
++      return leader_branch;
++    }
++
++    current_state_ = then_res.out_state.Union(entry);
++    return SeqStmt(Array<Stmt>{MakeFenceProxyAsyncStmt(), leader_branch});
++  }
++
++  TmaLeaderMatch FindTmaLeaderAfterBarrier(const Array<Stmt> &stmts,
++                                           int barrier_index) const {
++    for (int i = barrier_index + 1; i < static_cast<int>(stmts.size()); ++i) {
++      const auto *leader = stmts[i].as<IfThenElseNode>();
++      if (leader != nullptr && !leader->else_case.defined() &&
++          IsTmaLeaderCondition(leader->condition)) {
++        ProxyEventSummary summary = SummarizeProxyEvents(leader->then_case);
++        if (summary.has_tma_store && !summary.has_generic) {
++          return {i, summary};
++        }
++        return {};
++      }
++
++      ProxyEventSummary summary = SummarizeProxyEvents(stmts[i]);
++      if (summary.has_generic || summary.has_async) {
++        return {};
++      }
++    }
++    return {};
++  }
++
+   Stmt VisitStmt_(const SeqStmtNode *op) final {
+     Array<Stmt> seq;
+     seq.reserve(op->seq.size());
+ 
+     for (int i = 0; i < static_cast<int>(op->seq.size()); ++i) {
+       const Stmt &original = op->seq[i];
+-      Stmt mutated = VisitStmt(original);
+-      AppendFlattened(&seq, mutated);
++      if (current_state_.MayBeGeneric() && IsSharedStorageSync(original)) {
++        TmaLeaderMatch match =
++            FindTmaLeaderAfterBarrier(op->seq, static_cast<int>(i));
++        if (match.index >= 0) {
++          const auto *leader = op->seq[match.index].as<IfThenElseNode>();
++          Stmt barrier = VisitStmt(original);
++          seq.push_back(MakeFenceProxyAsyncStmt());
++          AppendFlattened(&seq, barrier);
++
++          for (int j = i + 1; j < match.index; ++j) {
++            AppendFlattened(&seq, VisitStmt(op->seq[j]));
++          }
++
++          PrimExpr cond = VisitExpr(leader->condition);
++          Stmt leader_branch = RewriteTmaLeaderBranch(leader, cond, true);
++          AppendFlattened(&seq, leader_branch);
++          i = match.index;
++          continue;
++        }
++      }
++
++      AppendFlattened(&seq, VisitStmt(original));
+     }
++
+     if (seq.size() == 1) {
+       return seq[0];
+     }
+@@ -444,14 +521,7 @@ class ProxyFenceRewriter : public StmtExprMutator {
+         IsTmaLeaderCondition(cond)) {
+       ProxyEventSummary then_summary = SummarizeProxyEvents(op->then_case);
+       if (then_summary.has_tma_store && !then_summary.has_generic) {
+-        Stmt pre_fence = MakeFenceProxyAsyncStmt();
+-        RewriteResult then_res =
+-            RewriteWithState(op->then_case, ProxyStateSet::None());
+-        current_state_ = then_res.out_state.Union(entry);
+-        return SeqStmt(Array<Stmt>{
+-            pre_fence,
+-            IfThenElse(cond, then_res.stmt),
+-        });
++        return RewriteTmaLeaderBranch(op, cond, false);
+       }
+     }
+ 
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index 358ca53889..58b847998f 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -57,6 +57,82 @@ def after():
+     _check(before, after)
+ 
+ 
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_before_shared_barrier():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_is_hoisted_before_shared_barrier_with_neutral_ops():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
+ @tilelang.testing.requires_cuda_compute_version_ge(9, 0)
+ def test_async_to_generic_no_double_fence():
+     @T.prim_func
+
+From 6604ade0ee5565d504f63548359afc2c624e7017 Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Sun, 1 Nov 2026 14:30:40 +0800
+Subject: [PATCH 3/6] continue scanning past neutral leader branches
+
+---
+ src/cuda/transform/inject_fence_proxy.cc      |  5 ++-
+ ...t_tilelang_transform_inject_fence_proxy.py | 41 +++++++++++++++++++
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index 2ba13f39a3..a95b3bae86 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -416,7 +416,10 @@ class ProxyFenceRewriter : public StmtExprMutator {
+         if (summary.has_tma_store && !summary.has_generic) {
+           return {i, summary};
+         }
+-        return {};
++        if (summary.has_generic || summary.has_async) {
++          return {};
++        }
++        continue;
+       }
+ 
+       ProxyEventSummary summary = SummarizeProxyEvents(stmts[i]);
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index 58b847998f..75e41e9476 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -133,6 +133,47 @@ def after():
+     _check(before, after)
+ 
+ 
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_fence_scans_past_neutral_leader_branch():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.fence_proxy_async()
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                T.evaluate(T.int32(0))
++            if T.shuffle_elect(128):
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
+ @tilelang.testing.requires_cuda_compute_version_ge(9, 0)
+ def test_async_to_generic_no_double_fence():
+     @T.prim_func
+
+From 282cf3146ca2677dcb3a09fdc4a801f42c49f536 Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Sun, 1 Nov 2026 15:07:30 +0800
+Subject: [PATCH 4/6] add implicit shared-write check
+
+---
+ src/cuda/transform/inject_fence_proxy.cc      | 20 +++++++++-
+ ...t_tilelang_transform_inject_fence_proxy.py | 39 +++++++++++++++++++
+ 2 files changed, 57 insertions(+), 2 deletions(-)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index a95b3bae86..28f162a55f 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -237,6 +237,20 @@ bool CallMayWriteSharedMemory(const CallNode *call) {
+   return writes_shared;
+ }
+ 
++bool ExprMayWriteSharedMemory(const PrimExpr &expr) {
++  bool writes_shared = false;
++  PostOrderVisit(expr, [&](const ObjectRef &node) {
++    if (writes_shared) {
++      return;
++    }
++    const auto *call = node.as<CallNode>();
++    if (call != nullptr && CallMayWriteSharedMemory(call)) {
++      writes_shared = true;
++    }
++  });
++  return writes_shared;
++}
++
+ ProxyEvent ClassifyCallProxyEvent(const CallNode *call) {
+   if (IsFenceProxyAsyncCall(call)) {
+     return ProxyEvent::kNeutral;
+@@ -268,7 +282,8 @@ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+     if (const auto *store = node.as<BufferStoreNode>()) {
+       auto scope =
+           StorageScope::Create(GetPtrStorageScope(store->buffer->data));
+-      if (scope.rank == StorageRank::kShared) {
++      if (scope.rank == StorageRank::kShared ||
++          ExprMayWriteSharedMemory(store->value)) {
+         summary.has_generic = true;
+       }
+       return;
+@@ -478,7 +493,8 @@ class ProxyFenceRewriter : public StmtExprMutator {
+   Stmt VisitStmt_(const BufferStoreNode *op) final {
+     Stmt stmt = StmtExprMutator::VisitStmt_(op);
+     auto scope = StorageScope::Create(GetPtrStorageScope(op->buffer->data));
+-    if (scope.rank == StorageRank::kShared) {
++    if (scope.rank == StorageRank::kShared ||
++        ExprMayWriteSharedMemory(op->value)) {
+       current_state_ = ProxyStateSet::Generic();
+     }
+     return stmt;
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index 75e41e9476..41d6a1f671 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -174,6 +174,45 @@ def after():
+     _check(before, after)
+ 
+ 
++@tilelang.testing.requires_cuda_compute_version_ge(9, 0)
++def test_tma_store_preserves_generic_effect_in_leader_branch_store():
++    def tma_store_call(global_buffer, shared_buffer):
++        return T.call_intrin(
++            "handle",
++            tirx.op.Op.get("tl.tma_store"),
++            global_buffer.data,
++            shared_buffer.data,
++            256,
++            0,
++            0,
++        )
++
++    @T.prim_func
++    def before():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                output[0] = T.call_extern("float16", "custom_ptr_store", T.address_of(shared[0]))
++                T.evaluate(tma_store_call(output, shared))
++
++    @T.prim_func
++    def after():
++        with T.Kernel(128):
++            shared = T.decl_buffer((128,), T.float16, scope="shared")
++            output = T.decl_buffer((128,), T.float16, scope="global")
++            shared[0] = T.float16(0)
++            T.tvm_storage_sync("shared")
++            if T.shuffle_elect(128):
++                output[0] = T.call_extern("float16", "custom_ptr_store", T.address_of(shared[0]))
++                T.fence_proxy_async()
++                T.evaluate(tma_store_call(output, shared))
++
++    _check(before, after)
++
++
+ @tilelang.testing.requires_cuda_compute_version_ge(9, 0)
+ def test_async_to_generic_no_double_fence():
+     @T.prim_func
+
+From f47cd72f3159b182016084cdf306af13fe4a6500 Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Sun, 1 Nov 2026 15:34:11 +0800
+Subject: [PATCH 5/6] preserve fences around implicit shared writes
+
+---
+ src/cuda/transform/inject_fence_proxy.cc                        | 2 +-
+ .../transform/test_tilelang_transform_inject_fence_proxy.py     | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index 28f162a55f..1b23ab013d 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -428,7 +428,7 @@ class ProxyFenceRewriter : public StmtExprMutator {
+       if (leader != nullptr && !leader->else_case.defined() &&
+           IsTmaLeaderCondition(leader->condition)) {
+         ProxyEventSummary summary = SummarizeProxyEvents(leader->then_case);
+-        if (summary.has_tma_store && !summary.has_generic) {
++        if (summary.has_tma_store) {
+           return {i, summary};
+         }
+         if (summary.has_generic || summary.has_async) {
+diff --git a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+index 41d6a1f671..baab61eb5e 100644
+--- a/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
++++ b/testing/python/transform/test_tilelang_transform_inject_fence_proxy.py
+@@ -204,6 +204,7 @@ def after():
+             shared = T.decl_buffer((128,), T.float16, scope="shared")
+             output = T.decl_buffer((128,), T.float16, scope="global")
+             shared[0] = T.float16(0)
++            T.fence_proxy_async()
+             T.tvm_storage_sync("shared")
+             if T.shuffle_elect(128):
+                 output[0] = T.call_extern("float16", "custom_ptr_store", T.address_of(shared[0]))
+
+From ce8e4bdf51bef782b037f7cdf388f5d56b8523ea Mon Sep 17 00:00:00 2001
+From: edragain <edragain@163.com>
+Date: Mon, 2 Nov 2026 10:24:46 +0800
+Subject: [PATCH 6/6] add check condition
+
+---
+ src/cuda/transform/inject_fence_proxy.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/cuda/transform/inject_fence_proxy.cc b/src/cuda/transform/inject_fence_proxy.cc
+index 1b23ab013d..4b2a316131 100644
+--- a/src/cuda/transform/inject_fence_proxy.cc
++++ b/src/cuda/transform/inject_fence_proxy.cc
+@@ -276,7 +276,7 @@ struct ProxyEventSummary {
+ ProxyEventSummary SummarizeProxyEvents(const Stmt &stmt) {
+   ProxyEventSummary summary;
+   PostOrderVisit(stmt, [&](const ObjectRef &node) {
+-    if (summary.has_async && summary.has_generic) {
++    if (summary.has_async && summary.has_generic && summary.has_tma_store) {
+       return;
+     }
+     if (const auto *store = node.as<BufferStoreNode>()) {

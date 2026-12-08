@@ -1,0 +1,13 @@
+--- a/kernels/rotary/rotary.cu
++++ b/kernels/rotary/rotary.cu
+@@ -78,6 +78,10 @@
+             rt_fl<16, headdim> x;
+             rt_fl<16, headdim/2> x1, x2, temp1, temp2;
+             warp::load(x, args.input.x[warpid()]);
++            // The producer refills this slot with TMA (async proxy) once every consumer warp has
++            // arrived. Order this warp's generic-proxy ldmatrix reads before that write.
++            asm volatile("fence.proxy.async.shared::cta;\n" ::: "memory");
++            __syncwarp();
+             if(laneid() == 0) arrive(args.inputs_finished);
+             __syncwarp();
+             for(int i = 0; i < headdim/32; i++) {

@@ -1,0 +1,2423 @@
+[
+ {
+  "key_str": "bug:a1_tilelang_2634|strict|handoff|r->async-w|ld@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79|bar.sync@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+  "key": {
+   "codebase": "bug:a1_tilelang_2634",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79",
+   "tgt_family": "bar.sync",
+   "tgt_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "Strict-only: the in-place B_s read `:79` is consumed (added and stored back at `:85`) before the next named barrier `:76`/`:92`, which Strict takes as the first release; the hand-off to the TMA producer is the empty-barrier arrive `:120-121`, after every thread's fence `:108` (as main-block issue2634_dense).",
+  "evidence": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:85",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:92",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:108",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:121"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 7,
+  "findings": 7,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 7
+  },
+  "source_sites": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79"
+  ]
+ },
+ {
+  "key_str": "bug:a1_tilelang_2634|strict|handoff|r->async-w|ld@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79|bar.sync@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:92",
+  "key": {
+   "codebase": "bug:a1_tilelang_2634",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79",
+   "tgt_family": "bar.sync",
+   "tgt_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:92",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "Strict-only: the in-place B_s read `:79` is consumed (added and stored back at `:85`) before the next named barrier `:76`/`:92`, which Strict takes as the first release; the hand-off to the TMA producer is the empty-barrier arrive `:120-121`, after every thread's fence `:108` (as main-block issue2634_dense).",
+  "evidence": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:85",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:92",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:108",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:121"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:79"
+  ]
+ },
+ {
+  "key_str": "bug:a1_tilelang_2634|strict|handoff|w->async-r|st@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:72|bar.sync@build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+  "key": {
+   "codebase": "bug:a1_tilelang_2634",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:72",
+   "tgt_family": "bar.sync",
+   "tgt_frame": "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:76",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (E_s vs A_s/B_s in buf_dyn_shmem)",
+  "reason": "E_s (`buf_dyn_shmem + 49152`, 2 KB) is written generically `:72` and read generically into E_local `:102`; no async op touches it (wgmma_sp reads A_s/B_s, the TMA loads write A_s `[32768, 49152)` and B_s `[0, 32768)`), as main-block A30.",
+  "evidence": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:24",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:25",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:26",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:72",
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:102"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "build/bugs/stage/a1_tilelang_2634/issue2634_sparse.sm_90a.cu:72"
+  ]
+ },
+ {
+  "key_str": "bug:b1_triton_7262|relaxed|pair|w->async-w|st@venvs/triton-3.5.0/lib/python3.12/site-packages/triton/language/standard.py:291|tma_load@build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py:14",
+  "key": {
+   "codebase": "bug:b1_triton_7262",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "venvs/triton-3.5.0/lib/python3.12/site-packages/triton/language/standard.py:291",
+   "tgt_family": "tma_load",
+   "tgt_frame": "build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py:14",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the reduction barrier with the barrier after the fix's fence",
+  "reason": "tl.sum's reduction scratch stores (`standard.py:291`, Triton 3.5.0) -> the next tile's TMA load (`:14`): the executed route crosses the loop back edge, `bar.sync`, the fix's unpredicated fence.proxy.async and `bar.sync` before the load; the witness (PTX 1904 -> [bar 0] -> 206 -> 217) skips that fence through the hub (tag alt-route-fenced).",
+  "evidence": [
+   "build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py:13",
+   "build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py:14",
+   "build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py:15",
+   "corpus/out/bugs/b1_triton_7262/after.sm_100a.ptx:204"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 2,
+  "pairs": 132,
+  "findings": 2,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 2
+  },
+  "source_sites": [
+   "venvs/triton-3.5.0/lib/python3.12/site-packages/triton/language/standard.py:291"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|st@msa_decode_nvfp4_specialized.cu:1143|tcgen05@msa_decode_nvfp4_specialized.cu:387",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:1143",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:387",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs an epilogue barrier with a loop barrier (as main-block A34)",
+  "reason": "Epilogue stores of the general kernel (sInv `:1143`; split path sO `:1179`, sStat `:1193`, sRemoteO `:1196`, sScale `:1214`, sInv `:1217`) after the last MMA: the witness pairs an epilogue `__syncthreads` with a loop barrier through the bar 0 hub. Every thread runs the same CTA barrier sequence and nothing after the epilogue branches back, so no MMA follows these stores.",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1131",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1143",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1144",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1179",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1217"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 6,
+  "pairs": 96,
+  "findings": 96,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 96
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1143"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|st@msa_decode_nvfp4_specialized.cu:1179|tcgen05@msa_decode_nvfp4_specialized.cu:387",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:1179",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:387",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs an epilogue barrier with a loop barrier (as main-block A34)",
+  "reason": "Epilogue stores of the general kernel (sInv `:1143`; split path sO `:1179`, sStat `:1193`, sRemoteO `:1196`, sScale `:1214`, sInv `:1217`) after the last MMA: the witness pairs an epilogue `__syncthreads` with a loop barrier through the bar 0 hub. Every thread runs the same CTA barrier sequence and nothing after the epilogue branches back, so no MMA follows these stores.",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1131",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1143",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1144",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1179",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1217"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 18,
+  "pairs": 6816,
+  "findings": 288,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 288
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1179",
+   "msa_decode_nvfp4_specialized.cu:1193",
+   "msa_decode_nvfp4_specialized.cu:1196",
+   "msa_decode_nvfp4_specialized.cu:1214",
+   "msa_decode_nvfp4_specialized.cu:1217"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|st@msa_decode_nvfp4_specialized.cu:1768|tcgen05@msa_decode_nvfp4_specialized.cu:1444",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:1768",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:1444",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub joins the pinned kernel's barriers and skips the writers' fences",
+  "reason": "The predicted bar 0 hub extra of the pinned kernel (record Change 'relaxed appears', note b2_flashinfer_6138.md:84-87): Q staging `:1786`, bookkeeping `:1666-1849`, sS `:1939` and the epilogue `:2105` reach the four MMAs only through in(bar) -> hub -> out(bar); in the kernel each writer passes its fence `:1877`/`:1899`/`:2012`/`:2066` before the MMA's barrier, or the store follows the last MMA (tag alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1786",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1877",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1878",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:2012",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:2013"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 6,
+  "pairs": 7904,
+  "findings": 160,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 160
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1666",
+   "msa_decode_nvfp4_specialized.cu:1667",
+   "msa_decode_nvfp4_specialized.cu:1768",
+   "msa_decode_nvfp4_specialized.cu:1772",
+   "msa_decode_nvfp4_specialized.cu:1786",
+   "msa_decode_nvfp4_specialized.cu:1818",
+   "msa_decode_nvfp4_specialized.cu:1819",
+   "msa_decode_nvfp4_specialized.cu:1821",
+   "msa_decode_nvfp4_specialized.cu:1844",
+   "msa_decode_nvfp4_specialized.cu:1849",
+   "msa_decode_nvfp4_specialized.cu:1939",
+   "msa_decode_nvfp4_specialized.cu:2105",
+   "msa_decode_nvfp4_specialized.cu:2109",
+   "msa_decode_nvfp4_specialized.cu:2111",
+   "msa_decode_nvfp4_specialized.cu:2127",
+   "msa_decode_nvfp4_specialized.cu:2137",
+   "msa_decode_nvfp4_specialized.cu:2155",
+   "msa_decode_nvfp4_specialized.cu:2158"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|st@msa_decode_nvfp4_specialized.cu:836|tcgen05@msa_decode_nvfp4_specialized.cu:387",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:836",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:387",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "candidate",
+  "reason": "Same shape as the fixed bug, in the general family kernel_msa_decode_nvfp4_kv_paged<...> (`:753-1230`), which the fix does not touch: every thread writes MMA operands with generic st.shared (store_batch's dequant stores into sK/sV `:746-747`, the Q staging `:931`, the P tile `:1059`) -> `bar.sync 1, 512` / `__syncthreads` -> elected `tcgen05.mma` (`mma_f8 :387`), and the kernel has no fence.proxy.async anywhere (only tcgen05.fence::after_thread_sync, `:939/:976/:1090`). The group's first source is bookkeeping (`:836` sPT / `:876` sTokenBase), which is disjoint; the candidate comes from the operand stores in the same group. Fix-commit version.",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:746",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:917",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:931",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:935",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:951",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1059",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:387"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "SASS not checked; upstream PR #6138 measured the general family at 0/3000 wrong outputs (record note, corpus/bugs/notes/b2_flashinfer_6138.md:112), against 3-96/3000 for the pinned kernel before the fix",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 18,
+  "pairs": 14688,
+  "findings": 288,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "po": 288
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1059",
+   "msa_decode_nvfp4_specialized.cu:1062",
+   "msa_decode_nvfp4_specialized.cu:746",
+   "msa_decode_nvfp4_specialized.cu:747",
+   "msa_decode_nvfp4_specialized.cu:836",
+   "msa_decode_nvfp4_specialized.cu:876",
+   "msa_decode_nvfp4_specialized.cu:877",
+   "msa_decode_nvfp4_specialized.cu:879",
+   "msa_decode_nvfp4_specialized.cu:887",
+   "msa_decode_nvfp4_specialized.cu:931",
+   "msa_decode_nvfp4_specialized.cu:993"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|st@msa_decode_nvfp4_specialized.cu:876|tcgen05@msa_decode_nvfp4_specialized.cu:387",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:876",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:387",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "candidate",
+  "reason": "Same shape as the fixed bug, in the general family kernel_msa_decode_nvfp4_kv_paged<...> (`:753-1230`), which the fix does not touch: every thread writes MMA operands with generic st.shared (store_batch's dequant stores into sK/sV `:746-747`, the Q staging `:931`, the P tile `:1059`) -> `bar.sync 1, 512` / `__syncthreads` -> elected `tcgen05.mma` (`mma_f8 :387`), and the kernel has no fence.proxy.async anywhere (only tcgen05.fence::after_thread_sync, `:939/:976/:1090`). The group's first source is bookkeeping (`:836` sPT / `:876` sTokenBase), which is disjoint; the candidate comes from the operand stores in the same group. Fix-commit version.",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:746",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:917",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:931",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:935",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:951",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1059",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:387"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "SASS not checked; upstream PR #6138 measured the general family at 0/3000 wrong outputs (record note, corpus/bugs/notes/b2_flashinfer_6138.md:112), against 3-96/3000 for the pinned kernel before the fix",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 6,
+  "pairs": 4800,
+  "findings": 96,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "po": 96
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1059",
+   "msa_decode_nvfp4_specialized.cu:1062",
+   "msa_decode_nvfp4_specialized.cu:746",
+   "msa_decode_nvfp4_specialized.cu:747",
+   "msa_decode_nvfp4_specialized.cu:876",
+   "msa_decode_nvfp4_specialized.cu:877",
+   "msa_decode_nvfp4_specialized.cu:879",
+   "msa_decode_nvfp4_specialized.cu:887",
+   "msa_decode_nvfp4_specialized.cu:931",
+   "msa_decode_nvfp4_specialized.cu:993"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|tmem_alloc@msa_decode_nvfp4_specialized.cu:1746|tcgen05@msa_decode_nvfp4_specialized.cu:1444",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "tmem_alloc",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:1746",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:1444",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub skips the fence :1877 after the alloc-slot hand-off",
+  "reason": "tcgen05.alloc's TMEM-address slot (pinned kernel) reaches the MMA only through the bar 0 hub; every thread passes the fence `:1877` before the first MMA's barrier (tag alt-route-fenced). tmem_alloc: tcgen05.alloc writes the TMEM address to its own shared slot, read back after the barrier; the MMA never reads that slot (as main-block A43/A5: the alloc protocol).",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1746",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1877",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:1878"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 6,
+  "pairs": 160,
+  "findings": 160,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 160
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:1746"
+  ]
+ },
+ {
+  "key_str": "bug:b2_flashinfer_6138|relaxed|pair|w->async-r|tmem_alloc@msa_decode_nvfp4_specialized.cu:802|tcgen05@msa_decode_nvfp4_specialized.cu:387",
+  "key": {
+   "codebase": "bug:b2_flashinfer_6138",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "tmem_alloc",
+   "src_frame": "msa_decode_nvfp4_specialized.cu:802",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "msa_decode_nvfp4_specialized.cu:387",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "other",
+  "reason": "tmem_alloc: tcgen05.alloc writes the TMEM address to its own shared slot, read back after the barrier; the MMA never reads that slot (as main-block A43/A5: the alloc protocol); the general kernel has no proxy fence on any route (program-order layer).",
+  "evidence": [
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:802",
+   "third_party/bugs/b2_flashinfer_6138/after/csrc/msa_decode_nvfp4_specialized.cu:881"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "tcgen05.alloc protocol; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 24,
+  "pairs": 384,
+  "findings": 384,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "po": 384
+  },
+  "source_sites": [
+   "msa_decode_nvfp4_specialized.cu:802"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|r->async-w|ld@tensorrt_llm/kernels/fusedMoeCommKernels.cu:484|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "WAR generic read -> the next token's TMA load into the same per-warp shared buffer (`:442` via `:628`, or `:592` via `:916`). Sender reads (pack memmove `:484`, protoPack `ll128:108`, startWorkspaceS2GReg `:581`) are never followed by a proxy fence; the receiver's head/tail read `:464` comes after the fence `:692` (the note's 'not changed by the fix'). Every read's value is consumed before the next __syncwarp (stored back to shared, to global, or compared). Receiver reads before :692 (protoUnpack `ll128:135`, the flag check `ll128:50`) are fenced; their witnesses use the warp hub.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:464",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:50",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:135",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:628",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:916"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 24,
+  "pairs": 85174,
+  "findings": 317,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 180,
+   "sync": 105,
+   "warp": 32
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cuda_bf16.hpp:248",
+   "/opt/cuda/targets/x86_64-linux/include/cuda_fp16.h:5193",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:464",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "tensorrt_llm/kernels/ll128Proto.cuh:108",
+   "tensorrt_llm/kernels/ll128Proto.cuh:50"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|r->async-w|ld@tensorrt_llm/kernels/ll128Proto.cuh:135|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "tensorrt_llm/kernels/ll128Proto.cuh:135",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "WAR generic read -> the next token's TMA load into the same per-warp shared buffer (`:442` via `:628`, or `:592` via `:916`). Sender reads (pack memmove `:484`, protoPack `ll128:108`, startWorkspaceS2GReg `:581`) are never followed by a proxy fence; the receiver's head/tail read `:464` comes after the fence `:692` (the note's 'not changed by the fix'). Every read's value is consumed before the next __syncwarp (stored back to shared, to global, or compared). Receiver reads before :692 (protoUnpack `ll128:135`, the flag check `ll128:50`) are fenced; their witnesses use the warp hub.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:464",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:50",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:135",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:628",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:916"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 22,
+  "pairs": 79520,
+  "findings": 220,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 220
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:277",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:282",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:287",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "tensorrt_llm/kernels/ll128Proto.cuh:135",
+   "tensorrt_llm/kernels/quantization.cuh:426"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|r->async-w|ld@tensorrt_llm/kernels/ll128Proto.cuh:50|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "tensorrt_llm/kernels/ll128Proto.cuh:50",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "WAR generic read -> the next token's TMA load into the same per-warp shared buffer (`:442` via `:628`, or `:592` via `:916`). Sender reads (pack memmove `:484`, protoPack `ll128:108`, startWorkspaceS2GReg `:581`) are never followed by a proxy fence; the receiver's head/tail read `:464` comes after the fence `:692` (the note's 'not changed by the fix'). Every read's value is consumed before the next __syncwarp (stored back to shared, to global, or compared). Receiver reads before :692 (protoUnpack `ll128:135`, the flag check `ll128:50`) are fenced; their witnesses use the warp hub.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:464",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:50",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:135",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:628",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:916"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 22,
+  "pairs": 19750,
+  "findings": 155,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 40,
+   "sync": 115
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:464",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:484",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "tensorrt_llm/kernels/ll128Proto.cuh:108",
+   "tensorrt_llm/kernels/ll128Proto.cuh:50"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-r|cp.async@tensorrt_llm/kernels/cudaAsyncOps.cuh:145|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "cp.async",
+   "src_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:145",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "warp-hub",
+  "cause_detail": "one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other",
+  "reason": "Generic shared writes -> the receiver's per-field S2G (`startFieldS2G` `:459`, called at `:697`). Every lane runs the fix's `fence_view_async_shared()` `:692` and `__syncwarp` `:693` in s2gAllFields before any S2G, after all of its own writes (unpack memmove `:489`, protoUnpack ll128 `:140`, the basic-field ldgsts `cudaAsyncOps.cuh:145`, s2gKernel's preload `:1328`). The witnesses use the warp hub (layer warp): one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other, skipping :692 (the B3 note's predicted imprecision, b3_trtllm_17621.md:74).",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:692",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:693",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:697",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:459",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 22,
+  "pairs": 196,
+  "findings": 196,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 196
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/cudaAsyncOps.cuh:145"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-r|st@tensorrt_llm/kernels/fusedMoeCommKernels.cu:1328|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "tensorrt_llm/kernels/fusedMoeCommKernels.cu:1328",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "warp-hub",
+  "cause_detail": "one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other",
+  "reason": "Generic shared writes -> the receiver's per-field S2G (`startFieldS2G` `:459`, called at `:697`). Every lane runs the fix's `fence_view_async_shared()` `:692` and `__syncwarp` `:693` in s2gAllFields before any S2G, after all of its own writes (unpack memmove `:489`, protoUnpack ll128 `:140`, the basic-field ldgsts `cudaAsyncOps.cuh:145`, s2gKernel's preload `:1328`). The witnesses use the warp hub (layer warp): one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other, skipping :692 (the B3 note's predicted imprecision, b3_trtllm_17621.md:74).",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:692",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:693",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:697",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:459",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 2,
+  "pairs": 160,
+  "findings": 32,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 32
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:1328"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-r|st@tensorrt_llm/kernels/fusedMoeCommKernels.cu:489|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "warp-hub",
+  "cause_detail": "one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other",
+  "reason": "Generic shared writes -> the receiver's per-field S2G (`startFieldS2G` `:459`, called at `:697`). Every lane runs the fix's `fence_view_async_shared()` `:692` and `__syncwarp` `:693` in s2gAllFields before any S2G, after all of its own writes (unpack memmove `:489`, protoUnpack ll128 `:140`, the basic-field ldgsts `cudaAsyncOps.cuh:145`, s2gKernel's preload `:1328`). The witnesses use the warp hub (layer warp): one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other, skipping :692 (the B3 note's predicted imprecision, b3_trtllm_17621.md:74).",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:692",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:693",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:697",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:459",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 4,
+  "pairs": 27216,
+  "findings": 48,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 48
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tensorrt_llm/kernels/ll128Proto.cuh:109",
+   "tensorrt_llm/kernels/ll128Proto.cuh:111",
+   "tensorrt_llm/kernels/ll128Proto.cuh:140"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-r|st@tensorrt_llm/kernels/ll128Proto.cuh:140|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:166",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "warp-hub",
+  "cause_detail": "one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other",
+  "reason": "Generic shared writes -> the receiver's per-field S2G (`startFieldS2G` `:459`, called at `:697`). Every lane runs the fix's `fence_view_async_shared()` `:692` and `__syncwarp` `:693` in s2gAllFields before any S2G, after all of its own writes (unpack memmove `:489`, protoUnpack ll128 `:140`, the basic-field ldgsts `cudaAsyncOps.cuh:145`, s2gKernel's preload `:1328`). The witnesses use the warp hub (layer warp): one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other, skipping :692 (the B3 note's predicted imprecision, b3_trtllm_17621.md:74).",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:692",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:693",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:697",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:459",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 2,
+  "pairs": 9200,
+  "findings": 16,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 16
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tensorrt_llm/kernels/ll128Proto.cuh:109",
+   "tensorrt_llm/kernels/ll128Proto.cuh:111",
+   "tensorrt_llm/kernels/ll128Proto.cuh:140"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-w|cp.async@tensorrt_llm/kernels/cudaAsyncOps.cuh:145|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "cp.async",
+   "src_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:145",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "cpasync-completed",
+  "reason": "The basic fields' ldgsts (cp.async `:613-614`) complete at `cp_async_wait_group<0>` (`cudaAsyncOps.cuh:145`, waitG2SBasicFields `:645`) and are read (pack / s2gBasicFields) before the next token's TMA load can overwrite the buffer; no proxy fence on the sender path (WAW, completed cp.async). Routes into the receiver's G2S (`:592`) are another warp role.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/cudaAsyncOps.cuh:145",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:613",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:645",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:628"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "cp.async completed at wait_group 0; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 24,
+  "pairs": 266,
+  "findings": 266,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 90,
+   "sync": 112,
+   "warp": 64
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/cudaAsyncOps.cuh:145"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-w|st@tensorrt_llm/kernels/fusedMoeCommKernels.cu:489|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "other",
+  "reason": "WAW on the sender: packAllFields' memmove writes (`:489`), protoPack's flag/tail writes (`ll128:109/:111`) and the NVFP4 quantize writes (`:183-196`) -> `__syncwarp` -> the next token's TMA load into the same buffer (`:442` via `:628`), with no proxy fence anywhere in doSend. Text-level missing fence; in practice the warp reads every written byte back (startWorkspaceS2GReg `:581`, then `__syncwarp` `:583`) before the next load is issued, so the stores are complete.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:109",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:111",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:183",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:581",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:583",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:628"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "WAW, stores read back before the hand-off; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 24,
+  "pairs": 101480,
+  "findings": 400,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 180,
+   "sync": 188,
+   "warp": 32
+  },
+  "source_sites": [
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:183",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:188",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:190",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:196",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tensorrt_llm/kernels/ll128Proto.cuh:109",
+   "tensorrt_llm/kernels/ll128Proto.cuh:111"
+  ]
+ },
+ {
+  "key_str": "bug:b3_trtllm_17621|relaxed|pair|w->async-w|st@tensorrt_llm/kernels/ll128Proto.cuh:140|bulk@tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+  "key": {
+   "codebase": "bug:b3_trtllm_17621",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "tgt_family": "bulk",
+   "tgt_frame": "tensorrt_llm/kernels/cudaAsyncOps.cuh:156",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "warp-hub",
+  "cause_detail": "one warp hub joins every bar.warp.sync (__syncwarp), so a route can leave any __syncwarp and enter any other",
+  "reason": "Receiver writes (protoUnpack `ll128:140`, unpack memmove `:489`) -> the next token's FIFO load (`:592` via `:916`): s2gAllFields' fence `:692` lies between them on every executed receiver route; the witnesses use the warp hub (layer warp). Caveat: the `:489` instances were not separated by inlining frame (packAllFields vs unpackAllFields); a packAllFields instance here would be the sender WAW of the `:489 -> :156` group (model-only), which changes the text-level count by at most one and the bug level not at all.",
+  "evidence": [
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/ll128Proto.cuh:140",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:692",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:916",
+   "third_party/bugs/b3_trtllm_17621/after/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu:592"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 22,
+  "pairs": 79584,
+  "findings": 220,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "warp": 220
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cuda_bf16.hpp:256",
+   "/opt/cuda/targets/x86_64-linux/include/cuda_fp16.hpp:254",
+   "tensorrt_llm/kernels/fusedMoeCommKernels.cu:489",
+   "tensorrt_llm/kernels/ll128Proto.cuh:140"
+  ]
+ },
+ {
+  "key_str": "bug:b4_tilelang_1850|relaxed|pair|w->async-r|cp.async@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51|wgmma@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+  "key": {
+   "codebase": "bug:b4_tilelang_1850",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "cp.async",
+   "src_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51",
+   "tgt_family": "wgmma",
+   "tgt_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the loop barrier with an epilogue barrier and skips the loop fence",
+  "reason": "The loop's cp.async completion (`cp_async_wait<2>` `:51`) reaches the epilogue wgmma only through in(bar :52) -> hub -> out(bar :74/:94); every thread executes the loop fence `:60` after `:52` in the same iteration (tag alt-route-fenced). The epilogue's own unfenced stages are the candidate groups.",
+  "evidence": [
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:52",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:60",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:74",
+   "corpus/out/bugs/b4_tilelang_1850/after.sm_90a.ptx:815"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 4,
+  "findings": 4,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 4
+  },
+  "source_sites": [
+   "tl_templates/cuda/copy.h:24"
+  ]
+ },
+ {
+  "key_str": "bug:b4_tilelang_1850|relaxed|pair|w->async-r|cp.async@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51|wgmma@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+  "key": {
+   "codebase": "bug:b4_tilelang_1850",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "cp.async",
+   "src_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51",
+   "tgt_family": "wgmma",
+   "tgt_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the loop barrier with an epilogue barrier and skips the loop fence",
+  "reason": "The loop's cp.async completion (`cp_async_wait<2>` `:51`) reaches the epilogue wgmma only through in(bar :52) -> hub -> out(bar :74/:94); every thread executes the loop fence `:60` after `:52` in the same iteration (tag alt-route-fenced). The epilogue's own unfenced stages are the candidate groups.",
+  "evidence": [
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:51",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:52",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:60",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:74",
+   "corpus/out/bugs/b4_tilelang_1850/after.sm_90a.ptx:815"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 8,
+  "findings": 4,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 4
+  },
+  "source_sites": [
+   "tl_templates/cuda/copy.h:22",
+   "tl_templates/cuda/copy.h:24"
+  ]
+ },
+ {
+  "key_str": "bug:b4_tilelang_1850|relaxed|pair|w->async-r|cp.async@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73|wgmma@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+  "key": {
+   "codebase": "bug:b4_tilelang_1850",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "cp.async",
+   "src_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73",
+   "tgt_family": "wgmma",
+   "tgt_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "candidate",
+  "reason": "The pipelined epilogue that the fix leaves unfenced (note b4_tilelang_1850.md:125-139): the last two stages' cp.async writes complete at `cp_async_wait<2>` `:73` / `<0>` `:93` -> `__syncthreads :74/:94` -> `wgmma_ss` `:86/:106`, with no fence.proxy.async (0.1.9 fences only inside the loop, `:60`). Same shape as #1850 itself. Fix-commit version under the bug's non-default flags (gemm v1, TMA lowering and warp specialization off). Seen while triaging, outside the proxy model and not verified: 0.1.9's epilogue waits `cp_async_wait<2>` (`:73`, PTX `cp.async.wait_group 2` at 1194) where 0.1.8 waits `cp.async.wait_group 1` (before.sm_90a.ptx:1209); with 32 groups committed, the first epilogue wgmma's stage (k-tile 30, committed at k=28) is then not covered by the wait, a possible cp.async completion race.",
+  "evidence": [
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:74",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:81",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:93",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+   "corpus/out/bugs/b4_tilelang_1850/after.sm_90a.ptx:1194"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 8,
+  "findings": 4,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 4
+  },
+  "source_sites": [
+   "tl_templates/cuda/copy.h:22",
+   "tl_templates/cuda/copy.h:24"
+  ]
+ },
+ {
+  "key_str": "bug:b4_tilelang_1850|relaxed|pair|w->async-r|cp.async@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73|wgmma@build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+  "key": {
+   "codebase": "bug:b4_tilelang_1850",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "cp.async",
+   "src_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73",
+   "tgt_family": "wgmma",
+   "tgt_frame": "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "candidate",
+  "reason": "The pipelined epilogue that the fix leaves unfenced (note b4_tilelang_1850.md:125-139): the last two stages' cp.async writes complete at `cp_async_wait<2>` `:73` / `<0>` `:93` -> `__syncthreads :74/:94` -> `wgmma_ss` `:86/:106`, with no fence.proxy.async (0.1.9 fences only inside the loop, `:60`). Same shape as #1850 itself. Fix-commit version under the bug's non-default flags (gemm v1, TMA lowering and warp specialization off). Seen while triaging, outside the proxy model and not verified: 0.1.9's epilogue waits `cp_async_wait<2>` (`:73`, PTX `cp.async.wait_group 2` at 1194) where 0.1.8 waits `cp.async.wait_group 1` (before.sm_90a.ptx:1209); with 32 groups committed, the first epilogue wgmma's stage (k-tile 30, committed at k=28) is then not covered by the wait, a possible cp.async completion race.",
+  "evidence": [
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:73",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:74",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:81",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:86",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:93",
+   "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu:106",
+   "corpus/out/bugs/b4_tilelang_1850/after.sm_90a.ptx:1194"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 4,
+  "findings": 4,
+  "file_list": [
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 4
+  },
+  "source_sites": [
+   "tl_templates/cuda/copy.h:24"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|relaxed|pair|w->async-r|st@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:377|tma_store@cake_device_helpers/cake_tma_store_4d_fe168f8f1026468a.cuh:24",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:377",
+   "tgt_family": "tma_store",
+   "tgt_frame": "cake_device_helpers/cake_tma_store_4d_fe168f8f1026468a.cuh:24",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the named barrier 7 hub (one hub per barrier id, the same imprecision as the bar 0 hub) pairs an earlier `barrier.sync 7` with the one after the epilogue fence",
+  "reason": "Epilogue amax scratch (`amax_smem[...] = bm0/bm1` `:376-377`, at `smem_raw + 214016`) -> the C TMA store (`tma_store_4d`, reading epi_pairs at `smem_raw + 197632`, 16 KB, disjoint). Every executed route passes the epilogue fence `:443` before `barrier.sync 7` `:444`; the witness (PTX 1019 -> 3047 -> [bar 7] -> 4558 -> 4589) skips it through the barrier-7 hub (tag alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:118",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:120",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:377",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:380",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:443",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:444",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:448"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 8,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:377"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|relaxed|pair|w->async-r|tmem_alloc@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:195|tma_store@cake_device_helpers/cake_tma_store_4d_fe168f8f1026468a.cuh:24",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "tmem_alloc",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:195",
+   "tgt_family": "tma_store",
+   "tgt_frame": "cake_device_helpers/cake_tma_store_4d_fe168f8f1026468a.cuh:24",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the named barrier 7 hub (one hub per barrier id, the same imprecision as the bar 0 hub) pairs an earlier `barrier.sync 7` with the one after the epilogue fence",
+  "reason": "tcgen05.alloc's TMEM-address slot (`smem_raw + 240`, `:192-195`) -> the C TMA store through the barrier-7 hub; the epilogue fence `:443` precedes `barrier.sync 7` `:444` on every executed route. tmem_alloc: tcgen05.alloc writes the TMEM address to its own shared slot, read back after the barrier; the MMA never reads that slot (as main-block A43/A5: the alloc protocol).",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:195",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:443",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:444"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:195"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|bar.sync@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:1417",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "bar.sync",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:1417",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|bar.sync@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:273",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "bar.sync",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:273",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|mbarrier.arrive@cake_device_helpers/cake_mbarrier_arrive_71ef360c3ac78eb7.cuh:26",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "mbarrier.arrive",
+   "tgt_frame": "cake_device_helpers/cake_mbarrier_arrive_71ef360c3ac78eb7.cuh:26",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 2,
+  "findings": 2,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 2
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|mbarrier.arrive@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:267",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "mbarrier.arrive",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:267",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|mbarrier.arrive@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:561",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "mbarrier.arrive",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:561",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|mbarrier.arrive@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:848",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "mbarrier.arrive",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:848",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|mbarrier.arrive@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:966",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "mbarrier.arrive",
+   "tgt_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:966",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b5_flashinfer_7428|strict|handoff|r->async-w|ld@cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203|tcgen05.commit@cake_device_helpers/cake_elect_commit_cg2_multicast_18e7b4ad8e69c467.cuh:25",
+  "key": {
+   "codebase": "bug:b5_flashinfer_7428",
+   "reading": "strict",
+   "kind": "handoff",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203",
+   "tgt_family": "tcgen05.commit",
+   "tgt_frame": "cake_device_helpers/cake_elect_commit_cg2_multicast_18e7b4ad8e69c467.cuh:25",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: disjoint fixed shared-memory offsets the analysis cannot separate (the TMEM-address slot)",
+  "reason": "Strict-only hand-offs of every thread's read of the TMEM-address slot (`taddr = tmem_addr_storage[0]` `:203`, at `smem_raw + 240`) at each later release (barrier 7, the mbarrier arrives, tcgen05.commit, the final bar.sync). No async op ever writes that slot: TMA loads write A/B at `+1024`/`+99328`, the SF copies go to TMEM, CLC writes work_response at `+224256`; the mbarriers sit in `[0, 240)`.",
+  "evidence": [
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:112",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:114",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:126",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:134",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:192",
+   "third_party/bugs/b5_flashinfer_7428/after/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 2,
+  "findings": 2,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 2
+  },
+  "source_sites": [
+   "cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu:203"
+  ]
+ },
+ {
+  "key_str": "bug:b6_triton_6405|relaxed|pair|w->async-r|st@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:81|tcgen05@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+  "key": {
+   "codebase": "bug:b6_triton_6405",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:81",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the epilogue barrier with the mainloop's (as main-block A34)",
+  "reason": "Epilogue convert-layout stores through shared (`:81`) after the last tcgen05.mma: the witness goes epilogue bar -> bar 0 hub -> the MMA's barrier. Tutorial 03 is not persistent (one tile per program) and every thread runs the same barrier sequence, so no MMA follows (predicted in the note).",
+  "evidence": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:81",
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+   "corpus/bugs/notes/b6_triton_6405.md:84"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1024,
+  "findings": 8,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 8
+  },
+  "source_sites": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:81"
+  ]
+ },
+ {
+  "key_str": "bug:b6_triton_6405|relaxed|pair|w->async-r|tmem_alloc@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7|tcgen05@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+  "key": {
+   "codebase": "bug:b6_triton_6405",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "tmem_alloc",
+   "src_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub skips the fix's fence after the alloc-slot hand-off",
+  "reason": "tcgen05.alloc slot -> bar.sync -> ... -> the MMA: the 3.4.0 fix fences in every thread before the MMA's bar.sync, so the executed route is fenced; the witness (PTX 46 -> 48 -> [bar 0] -> 1556 -> 1571) skips it through the hub (tag alt-route-fenced). tmem_alloc: tcgen05.alloc writes the TMEM address to its own shared slot, read back after the barrier; the MMA never reads that slot (as main-block A43/A5: the alloc protocol).",
+  "evidence": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7",
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+   "corpus/bugs/notes/b6_triton_6405.md:72",
+   "corpus/out/bugs/b6_triton_6405/after.sm_100a.ptx:1554"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 1,
+  "findings": 1,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 1
+  },
+  "source_sites": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7"
+  ]
+ },
+ {
+  "key_str": "bug:b6_triton_6405|relaxed|pair|w->async-r|tmem_alloc@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7|tcgen05@build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65|one-location-only",
+  "key": {
+   "codebase": "bug:b6_triton_6405",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "tmem_alloc",
+   "src_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7",
+   "tgt_family": "tcgen05",
+   "tgt_frame": "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65",
+   "one_location_only": true
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "one-location",
+  "cause": "one-location",
+  "cause_detail": "one-location-only: the address analysis proves the source and sink regions disjoint",
+  "reason": "one-location-only: the tcgen05.alloc slot vs the MMA operands, through the bar 0 hub.",
+  "evidence": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7",
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:65"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 1,
+  "entries": 1,
+  "pairs": 7,
+  "findings": 7,
+  "file_list": [
+   "after.sm_100a"
+  ],
+  "layers": {
+   "sync": 7
+  },
+  "source_sites": [
+   "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py:7"
+  ]
+ },
+ {
+  "key_str": "bug:h1_torchao_4278|relaxed|pair|r->async-w|ld@mx_block_rearrange_2d_M_groups.cu:106|tma_load@ptx.cuh:82|one-location-only",
+  "key": {
+   "codebase": "bug:h1_torchao_4278",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "mx_block_rearrange_2d_M_groups.cu:106",
+   "tgt_family": "tma_load",
+   "tgt_frame": "ptx.cuh:82",
+   "one_location_only": true
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "one-location",
+  "cause": "one-location",
+  "cause_detail": "one-location-only: the address analysis proves the source and sink regions disjoint",
+  "reason": "one-location-only: find_group's smem_data reads/writes (`:95/:97/:106/:110`), the s_* scalars (`:210-218`) and the simple kernel's (`:694-696`) are separate __shared__ variables from the TMA buffers; the routes also go through the bar 0 hub (alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:95",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:106",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:210",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:694"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 660,
+  "findings": 132,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 44,
+   "sync": 88
+  },
+  "source_sites": [
+   "mx_block_rearrange_2d_M_groups.cu:106",
+   "mx_block_rearrange_2d_M_groups.cu:110",
+   "mx_block_rearrange_2d_M_groups.cu:216",
+   "mx_block_rearrange_2d_M_groups.cu:217",
+   "mx_block_rearrange_2d_M_groups.cu:218"
+  ]
+ },
+ {
+  "key_str": "bug:h1_torchao_4278|relaxed|pair|r->async-w|ld@mx_block_rearrange_2d_M_groups.cu:302|tma_load@ptx.cuh:82",
+  "key": {
+   "codebase": "bug:h1_torchao_4278",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "mx_block_rearrange_2d_M_groups.cu:302",
+   "tgt_family": "tma_load",
+   "tgt_frame": "ptx.cuh:82",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the read's barrier (:304) with load_chunk's (:255) and skips the fence :320",
+  "reason": "WAR on the same buffer (the pipelined kernel scatters in place into the TMA-loaded smem_buffers[buf]): the row read `:302` -> `__syncthreads :304` -> scatter -> fence `:320` (every thread) -> `bar :321` -> ... -> `bar :255` (load_chunk) -> next TMA load. Every executed route passes the fence; the witness pairs in(bar :304) with out(bar :255) through the bar 0 hub (PTX 1038 -> [bar 0] -> 881 -> 914), skipping it (tag alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:302",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:304",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:320",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:321",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:255",
+   "corpus/out/bugs/h1_torchao_4278/after.sm_100a.ptx:1063"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 1376,
+  "findings": 132,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 132
+  },
+  "source_sites": [
+   "mx_block_rearrange_2d_M_groups.cu:302"
+  ]
+ },
+ {
+  "key_str": "bug:h1_torchao_4278|relaxed|pair|w->async-r|st@mx_block_rearrange_2d_M_groups.cu:95|bulk@ptx.cuh:115",
+  "key": {
+   "codebase": "bug:h1_torchao_4278",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "mx_block_rearrange_2d_M_groups.cu:95",
+   "tgt_family": "bulk",
+   "tgt_frame": "ptx.cuh:115",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fenced-on-route",
+  "cause": "bar0-hub",
+  "cause_detail": "the bar 0 hub pairs the bookkeeping barrier with the TMA-store barrier and skips the fence :320/:787",
+  "reason": "The predicted bar 0 hub extra (record Change 'relaxed appears'): thread 0's bookkeeping stores (find_group's smem_data `:95/:97`, the s_input/s_output scalars `:210-212`) -> `__syncthreads` -> ... -> the fence `:320` that thread 0 itself executes -> `bar :321` -> thread 0's TMA store. The witness jumps in(bar :214) -> hub -> out(bar :321) over the fence (PTX 530 -> [bar 0] -> 1064 -> 1122). The scalars are also separate __shared__ variables, never read by the TMA store.",
+  "evidence": [
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:95",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:97",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:210",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:214",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:320",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:321",
+   "corpus/out/bugs/h1_torchao_4278/after.sm_100a.ptx:1064"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 4160,
+  "findings": 160,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 160
+  },
+  "source_sites": [
+   "mx_block_rearrange_2d_M_groups.cu:210",
+   "mx_block_rearrange_2d_M_groups.cu:211",
+   "mx_block_rearrange_2d_M_groups.cu:212",
+   "mx_block_rearrange_2d_M_groups.cu:95",
+   "mx_block_rearrange_2d_M_groups.cu:97"
+  ]
+ },
+ {
+  "key_str": "bug:h1_torchao_4278|relaxed|pair|w->async-r|st@mx_block_rearrange_2d_M_groups.cu:95|bulk@ptx.cuh:115|one-location-only",
+  "key": {
+   "codebase": "bug:h1_torchao_4278",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "mx_block_rearrange_2d_M_groups.cu:95",
+   "tgt_family": "bulk",
+   "tgt_frame": "ptx.cuh:115",
+   "one_location_only": true
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "one-location",
+  "cause": "one-location",
+  "cause_detail": "one-location-only: the address analysis proves the source and sink regions disjoint",
+  "reason": "one-location-only: find_group's smem_data reads/writes (`:95/:97/:106/:110`), the s_* scalars (`:210-218`) and the simple kernel's (`:694-696`) are separate __shared__ variables from the TMA buffers; the routes also go through the bar 0 hub (alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:95",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:106",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:210",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:694"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 26968,
+  "findings": 824,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 824
+  },
+  "source_sites": [
+   "mx_block_rearrange_2d_M_groups.cu:210",
+   "mx_block_rearrange_2d_M_groups.cu:211",
+   "mx_block_rearrange_2d_M_groups.cu:212",
+   "mx_block_rearrange_2d_M_groups.cu:694",
+   "mx_block_rearrange_2d_M_groups.cu:695",
+   "mx_block_rearrange_2d_M_groups.cu:696",
+   "mx_block_rearrange_2d_M_groups.cu:95",
+   "mx_block_rearrange_2d_M_groups.cu:97"
+  ]
+ },
+ {
+  "key_str": "bug:h1_torchao_4278|relaxed|pair|w->async-w|st@mx_block_rearrange_2d_M_groups.cu:95|tma_load@ptx.cuh:82|one-location-only",
+  "key": {
+   "codebase": "bug:h1_torchao_4278",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "mx_block_rearrange_2d_M_groups.cu:95",
+   "tgt_family": "tma_load",
+   "tgt_frame": "ptx.cuh:82",
+   "one_location_only": true
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "one-location",
+  "cause": "one-location",
+  "cause_detail": "one-location-only: the address analysis proves the source and sink regions disjoint",
+  "reason": "one-location-only: find_group's smem_data reads/writes (`:95/:97/:106/:110`), the s_* scalars (`:210-218`) and the simple kernel's (`:694-696`) are separate __shared__ variables from the TMA buffers; the routes also go through the bar 0 hub (alt-route-fenced).",
+  "evidence": [
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:95",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:106",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:210",
+   "third_party/bugs/h1_torchao_4278/after/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu:694"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 4332,
+  "findings": 132,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 44,
+   "sync": 88
+  },
+  "source_sites": [
+   "mx_block_rearrange_2d_M_groups.cu:210",
+   "mx_block_rearrange_2d_M_groups.cu:211",
+   "mx_block_rearrange_2d_M_groups.cu:212",
+   "mx_block_rearrange_2d_M_groups.cu:95",
+   "mx_block_rearrange_2d_M_groups.cu:97"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|r->async-w|ld@csrc/kernels/legacy/internode_ll.cu:1059|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:1059",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "mbar-hub",
+  "cause_detail": "the wildcard [mbar] hub routes the receive phase back into the earlier send phase",
+  "reason": "Receive-phase shared accesses (the producer's cast_info read `:1059`; logfmt_check_amaxmin's log_amax/log_amin/cast_info stores `:660-668`) reach the **send-phase** TMA load (`:827` via `:857/:869`) or TMA store (`:885`/`:900`), which run earlier in the same launch (send phase, then `cg::this_grid().sync()` `:976`, then the receive phase; no loop around both). The witness goes back through the wildcard [mbar] hub (a receive-phase mbarrier joined with the send loop's full_barriers wait `:872`), as the H3 note predicts (corpus/bugs/notes/h3_deepep_642.md:154-157).",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1059",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:660",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:872",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:857",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:885"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 32,
+  "findings": 32,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 32
+  },
+  "source_sites": [
+   "csrc/kernels/legacy/internode_ll.cu:1059"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|r->async-w|ld@csrc/kernels/legacy/internode_ll.cu:580|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:580",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "reg-consumed",
+  "reason": "WAR on the send stage: logfmt_encode reads tma_buffers[stage] (`ld_buffer[k]` `:580`), and the stage is reloaded by the elected lane's TMA load kNumStages iterations later (`:857/:869`, after `tma_store_wait`), or overwritten by the receive phase's TMA load (`:1063`) after the grid sync. The fence `tma_store_fence()` `:629` runs only when the lane group casts; otherwise no proxy fence follows the read. The read's registers are consumed (amax/amin, warp reductions `:580-595`) before any hand-off (tag reg-consumed).",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:580",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:584",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:629",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:857",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:869",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1063"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "PTX-level reg-consumed; SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 466,
+  "findings": 48,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 48
+  },
+  "source_sites": [
+   "csrc/kernels/legacy/internode_ll.cu:1059",
+   "csrc/kernels/legacy/internode_ll.cu:580"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|r->async-w|ld@csrc/kernels/legacy/internode_ll.cu:976|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "r->async-w",
+   "src_family": "ld",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:976",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: a generic pointer to global memory (the grid barrier word) that the analysis cannot place",
+  "reason": "The source is cooperative groups' grid barrier (`cg::this_grid().sync()` `:976`, `atom.add.release.gpu` / acquire polling on the `arrived` word, `cooperative_groups/details/sync.h:126`): a global-memory word reached through a generic pointer (tags generic, maybe), which the analysis cannot place outside shared memory. No shared location is involved.",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 248,
+  "findings": 248,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 128,
+   "sync": 120
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-r|atom@csrc/kernels/legacy/internode_ll.cu:976|bulk@csrc/kernels/legacy/utils.cuh:414",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "atom",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:976",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:414",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: a generic pointer to global memory (the grid barrier word) that the analysis cannot place",
+  "reason": "The source is cooperative groups' grid barrier (`cg::this_grid().sync()` `:976`, `atom.add.release.gpu` / acquire polling on the `arrived` word, `cooperative_groups/details/sync.h:126`): a global-memory word reached through a generic pointer (tags generic, maybe), which the analysis cannot place outside shared memory. No shared location is involved.",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 119,
+  "findings": 119,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 119
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-r|st@csrc/kernels/legacy/internode_ll.cu:599|bulk@csrc/kernels/legacy/utils.cuh:414",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:599",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:414",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "candidate",
+  "reason": "Send phase, LogFMT: the division leader stores amax/amin into meta_buffers (`*shared_amaxmin = ...` `:599`), `__syncwarp` `:600`; the only proxy fence is `tma_store_fence()` `:629`, inside `if (enable_cast)`. After the hidden loop the elected lane TMA-stores meta_buffers (`tma_store_1d(meta_buffers, ...)` `:899-900`). If the writer's remaining divisions do not cast (data-dependent: amax above the threshold), no fence.proxy.async separates the generic store from the async read. The group also holds the :599 -> data TMA store `:885` pairs (tma_buffers, disjoint). Listed by agent C1 as a follow-up (H3 note); untouched by #642. Fix-commit version.",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:599",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:600",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:629",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:899",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:900",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:815"
+  ],
+  "hw_window": "unknown",
+  "hw_note": "SASS not checked",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 32,
+  "findings": 32,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 32
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cuda_bf16.hpp:236"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-r|st@csrc/kernels/legacy/internode_ll.cu:660|bulk@csrc/kernels/legacy/utils.cuh:414",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-r",
+   "src_family": "st",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:660",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:414",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "mbar-hub",
+  "cause_detail": "the wildcard [mbar] hub routes the receive phase back into the earlier send phase",
+  "reason": "Receive-phase shared accesses (the producer's cast_info read `:1059`; logfmt_check_amaxmin's log_amax/log_amin/cast_info stores `:660-668`) reach the **send-phase** TMA load (`:827` via `:857/:869`) or TMA store (`:885`/`:900`), which run earlier in the same launch (send phase, then `cg::this_grid().sync()` `:976`, then the receive phase; no loop around both). The witness goes back through the wildcard [mbar] hub (a receive-phase mbarrier joined with the send loop's full_barriers wait `:872`), as the H3 note predicts (corpus/bugs/notes/h3_deepep_642.md:154-157).",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1059",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:660",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:872",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:857",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:885"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 96,
+  "findings": 32,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 32
+  },
+  "source_sites": [
+   "csrc/kernels/legacy/internode_ll.cu:660",
+   "csrc/kernels/legacy/internode_ll.cu:661",
+   "csrc/kernels/legacy/internode_ll.cu:668"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-w|atom@csrc/kernels/legacy/internode_ll.cu:976|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "atom",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:976",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-disjoint",
+  "cause": "other",
+  "cause_detail": "address: a generic pointer to global memory (the grid barrier word) that the analysis cannot place",
+  "reason": "The source is cooperative groups' grid barrier (`cg::this_grid().sync()` `:976`, `atom.add.release.gpu` / acquire polling on the `arrived` word, `cooperative_groups/details/sync.h:126`): a global-memory word reached through a generic pointer (tags generic, maybe), which the analysis cannot place outside shared memory. No shared location is involved.",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 32,
+  "pairs": 248,
+  "findings": 248,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 128,
+   "sync": 120
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cooperative_groups/details/sync.h:126"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-w|st@csrc/kernels/legacy/internode_ll.cu:599|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:599",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "model-only",
+  "model_only_reason": "other",
+  "reason": "Shared memory reused across the grid sync with no proxy fence: the send phase's meta_buffers store (`:599`, at `smem_buffer + warp_id * stride + kNumStages * (kNumTMABufferBytes + 16)`, `:810/:815`) and the receive phase's TMA load into tma_ld_buffers (`:1063`, re-carved from the same `smem_buffer` at `:997-1003`) are ordered only by `cg::this_grid().sync()` `:976` and the group `bar.sync` `:1027` (WAW, generic -> async). The other pairs are false: :599 -> the send loop's own TMA loads (tma_buffers, a disjoint offset) and the receive producer's log_amax/cast_info stores `:660-668` -> its TMA load (disjoint offsets; or back into the send phase through the [mbar] hub). Text-level only: the stores complete long before the grid sync. Listed by agent C1 as a follow-up (H3 note).",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:599",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:810",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:815",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:997",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1003",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1063"
+  ],
+  "hw_window": "no",
+  "hw_note": "WAW whose generic stores are complete (a grid barrier older than the TMA write); text-level only",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 96,
+  "findings": 48,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "po": 48
+  },
+  "source_sites": [
+   "/opt/cuda/targets/x86_64-linux/include/cuda_bf16.hpp:236",
+   "csrc/kernels/legacy/internode_ll.cu:660",
+   "csrc/kernels/legacy/internode_ll.cu:661",
+   "csrc/kernels/legacy/internode_ll.cu:668"
+  ]
+ },
+ {
+  "key_str": "bug:h3_deepep_642|relaxed|pair|w->async-w|st@csrc/kernels/legacy/internode_ll.cu:660|bulk@csrc/kernels/legacy/utils.cuh:402",
+  "key": {
+   "codebase": "bug:h3_deepep_642",
+   "reading": "relaxed",
+   "kind": "pair",
+   "cls": "w->async-w",
+   "src_family": "st",
+   "src_frame": "csrc/kernels/legacy/internode_ll.cu:660",
+   "tgt_family": "bulk",
+   "tgt_frame": "csrc/kernels/legacy/utils.cuh:402",
+   "one_location_only": false
+  },
+  "block": "after-builds",
+  "label": "fix-commit versions, not current releases",
+  "category": "fp-infeasible",
+  "cause": "mbar-hub",
+  "cause_detail": "the wildcard [mbar] hub routes the receive phase back into the earlier send phase",
+  "reason": "Receive-phase shared accesses (the producer's cast_info read `:1059`; logfmt_check_amaxmin's log_amax/log_amin/cast_info stores `:660-668`) reach the **send-phase** TMA load (`:827` via `:857/:869`) or TMA store (`:885`/`:900`), which run earlier in the same launch (send phase, then `cg::this_grid().sync()` `:976`, then the receive phase; no loop around both). The witness goes back through the wildcard [mbar] hub (a receive-phase mbarrier joined with the send loop's full_barriers wait `:872`), as the H3 note predicts (corpus/bugs/notes/h3_deepep_642.md:154-157).",
+  "evidence": [
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:1059",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:660",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:872",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:976",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:857",
+   "third_party/bugs/h3_deepep_642/after/csrc/kernels/legacy/internode_ll.cu:885"
+  ],
+  "hw_window": "no",
+  "hw_note": "n/a: false positive",
+  "source": "new, P8 after-builds",
+  "checked_by": "P8 agent F (wave 3, 2026-12-06), from source and PTX",
+  "files": 2,
+  "entries": 16,
+  "pairs": 96,
+  "findings": 32,
+  "file_list": [
+   "after.sm_100a",
+   "after.sm_90a"
+  ],
+  "layers": {
+   "sync": 32
+  },
+  "source_sites": [
+   "csrc/kernels/legacy/internode_ll.cu:660",
+   "csrc/kernels/legacy/internode_ll.cu:661",
+   "csrc/kernels/legacy/internode_ll.cu:668"
+  ]
+ }
+]

@@ -1,0 +1,203 @@
+// PTX model of a6_tilelang_3446 (TileLang #3446), version `before`: TileLang 0.1.16's generated
+// FlashAttention forward, corpus/out/tilelang/fa_fwd.sm_90a.cu (example_mha_fwd_bhsd.py, default
+// config: 128 producer + 128 consumer threads, 4 KV tiles). Hand-written (agent D, P8 wave 1a);
+// `.loc` lines are the .cu's own lines. Shape kept: the prologue Q TMA load, the producer's K/V
+// TMA ring (mbarrier[0..3]), the consumer's wgmma QK and PV (one wgmma each instead of 4), and the
+// epilogue: bar.sync 3,128; stmatrix O_shared (one of 4); bar.sync 3,128; the elected thread runs
+// fence.proxy.async, then the TMA store. O_shared aliases Q_shared (both at offset 0).
+.version 9.5
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 1024 .b8 buf_dyn_shmem[];
+.shared .align 16 .b8 mbarrier_mem[40];
+
+.visible .entry main_kernel(
+	.param .u64 main_kernel_param_0,
+	.param .u64 main_kernel_param_1,
+	.param .u64 main_kernel_param_2,
+	.param .u64 main_kernel_param_3
+)
+.maxntid 256, 1, 1
+{
+	.reg .pred 	%p<16>;
+	.reg .b32 	%r<64>;
+	.reg .b64 	%rd<16>;
+	.reg .f32 	%f<9>;
+
+	.loc	1 23 0
+	ld.param.u64 	%rd1, [main_kernel_param_0];
+	ld.param.u64 	%rd2, [main_kernel_param_1];
+	ld.param.u64 	%rd3, [main_kernel_param_2];
+	ld.param.u64 	%rd4, [main_kernel_param_3];
+	mov.u32 	%r1, %tid.x;
+	mov.u32 	%r2, buf_dyn_shmem;
+	add.s32 	%r3, %r2, 8192;
+	add.s32 	%r4, %r2, 16384;
+	mov.u32 	%r5, mbarrier_mem;
+	add.s32 	%r6, %r5, 8;
+	add.s32 	%r7, %r5, 16;
+	add.s32 	%r8, %r5, 24;
+	add.s32 	%r9, %r5, 32;
+	mov.u32 	%r10, 0;
+	setp.eq.s32 	%p1, %r1, 0;
+	.loc	1 45 3
+	@!%p1 bra 	$L__BB0_2;
+	.loc	1 46 5
+	mbarrier.init.shared::cta.b64 	[%r5], 1;
+	mbarrier.init.shared::cta.b64 	[%r6], 1;
+	mbarrier.init.shared::cta.b64 	[%r7], 128;
+	mbarrier.init.shared::cta.b64 	[%r8], 128;
+	mbarrier.init.shared::cta.b64 	[%r9], 1;
+$L__BB0_2:
+	.loc	1 52 3
+	fence.mbarrier_init.release.cluster;
+	.loc	1 53 3
+	bar.sync 	0;
+	.loc	1 54 3
+	@!%p1 bra 	$L__BB0_4;
+	.loc	1 55 5
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd5, [%r9], 8192;
+	.loc	1 56 5
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r2], [%rd3, {%r10, %r10}], [%r9];
+$L__BB0_4:
+	.loc	1 58 3
+	bar.sync 	0;
+	.loc	1 59 3
+	setp.gt.u32 	%p2, %r1, 127;
+	@%p2 bra 	$L__BB0_10;
+	.loc	1 61 5
+	setp.gt.u32 	%p3, %r1, 31;
+	@%p3 bra 	$L__BB0_20;
+	mov.u32 	%r11, 0;
+$L__BB0_6:
+	.loc	1 63 9
+	and.b32 	%r12, %r11, 1;
+	xor.b32 	%r13, %r12, 1;
+$L__BB0_7:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p4, [%r7], %r13;
+	@!%p4 bra 	$L__BB0_7;
+	.loc	1 64 9
+	@!%p1 bra 	$L__BB0_8;
+	.loc	1 65 11
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd6, [%r5], 8192;
+	.loc	1 66 11
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r3], [%rd1, {%r10, %r11}], [%r5];
+$L__BB0_8:
+	.loc	1 68 9
+	mbarrier.try_wait.parity.shared::cta.b64 	%p5, [%r8], %r13;
+	@!%p5 bra 	$L__BB0_8;
+	.loc	1 69 9
+	@!%p1 bra 	$L__BB0_9;
+	.loc	1 70 11
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd7, [%r6], 8192;
+	.loc	1 71 11
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r4], [%rd4, {%r10, %r11}], [%r6];
+$L__BB0_9:
+	.loc	1 62 7
+	add.s32 	%r11, %r11, 1;
+	setp.lt.u32 	%p6, %r11, 4;
+	@%p6 bra 	$L__BB0_6;
+	bra.uni 	$L__BB0_20;
+$L__BB0_10:
+	.loc	1 86 5
+	mov.u32 	%r14, 0;
+	setp.eq.s32 	%p7, %r1, 128;
+$L__BB0_11:
+	.loc	1 92 7
+	setp.ne.s32 	%p8, %r14, 0;
+	@%p8 bra 	$L__BB0_13;
+$L__BB0_12:
+	.loc	1 93 9
+	mbarrier.try_wait.parity.shared::cta.b64 	%p9, [%r9], %r10;
+	@!%p9 bra 	$L__BB0_12;
+$L__BB0_13:
+	.loc	1 95 7
+	and.b32 	%r15, %r14, 1;
+	mbarrier.try_wait.parity.shared::cta.b64 	%p10, [%r5], %r15;
+	@!%p10 bra 	$L__BB0_13;
+	.loc	1 99 9
+	cvt.u64.u32 	%rd8, %r2;
+	cvt.u64.u32 	%rd9, %r3;
+	.loc	1 102 9
+	wgmma.fence.sync.aligned;
+	.loc	1 105 11
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd8, %rd9, %p1, 1, 1, 0, 0;
+	.loc	1 107 9
+	wgmma.commit_group.sync.aligned;
+	.loc	1 108 9
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 111 7
+	mbarrier.arrive.shared::cta.b64 	%rd10, [%r7];
+$L__BB0_14:
+	.loc	1 203 7
+	mbarrier.try_wait.parity.shared::cta.b64 	%p11, [%r6], %r15;
+	@!%p11 bra 	$L__BB0_14;
+	.loc	1 206 9
+	cvt.u64.u32 	%rd11, %r4;
+	.loc	1 209 9
+	wgmma.fence.sync.aligned;
+	.loc	1 212 11
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd8, %rd11, %p1, 1, 1, 0, 0;
+	.loc	1 214 9
+	wgmma.commit_group.sync.aligned;
+	.loc	1 215 9
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 219 7
+	mbarrier.arrive.shared::cta.b64 	%rd12, [%r8];
+	.loc	1 86 5
+	add.s32 	%r14, %r14, 1;
+	setp.lt.u32 	%p12, %r14, 4;
+	@%p12 bra 	$L__BB0_11;
+	.loc	1 230 5
+	mov.u32 	%r16, 3;
+	mov.u32 	%r17, 128;
+	.loc	11 1159 3, function_name $L__info_string0, inlined_at 1 230 5
+	bar.sync 	%r16, %r17;
+	.loc	1 233 7
+	mov.b32 	%r18, 0;
+	.loc	15 89 3, function_name $L__info_string1, inlined_at 1 233 7
+	stmatrix.sync.aligned.x4.m8n8.shared.b16 [%r2], {%r18, %r18, %r18, %r18};
+	.loc	1 235 5
+	.loc	11 1159 3, function_name $L__info_string0, inlined_at 1 235 5
+	bar.sync 	%r16, %r17;
+	.loc	1 236 5
+	@!%p7 bra 	$L__BB0_20;
+	.loc	1 237 7
+	.loc	6 167 3, function_name $L__info_string2, inlined_at 1 237 7
+	fence.proxy.async.shared::cta;
+	.loc	1 238 7
+	mov.u32 	%r19, 8192;
+	.loc	5 419 3, function_name $L__info_string3, inlined_at 1 238 7
+	cp.async.bulk.global.shared::cta.bulk_group [%rd2], [%r2], %r19;
+	.loc	1 239 7
+	.loc	6 186 3, function_name $L__info_string4, inlined_at 1 239 7
+	cp.async.bulk.commit_group;
+	.loc	1 240 7
+	.loc	6 197 5, function_name $L__info_string5, inlined_at 1 240 7
+	cp.async.bulk.wait_group.read 0;
+$L__BB0_20:
+	.loc	1 243 1
+	ret;
+
+}
+	.file	1 "build/bugs/stage/a6_tilelang_3446/fa_fwd.sm_90a.cu"
+	.file	5 "tilelang/src/tl_templates/cuda/copy_sm90.h"
+	.file	6 "tilelang/src/tl_templates/cuda/barrier.h"
+	.file	11 "tilelang/src/tl_templates/cuda/common.h"
+	.file	15 "tilelang/src/tl_templates/cuda/ldsm.h"
+	.section	.debug_str
+	{
+$L__info_string0:
+.b8 95,0
+$L__info_string1:
+.b8 95,0
+$L__info_string2:
+.b8 95,0
+$L__info_string3:
+.b8 95,0
+$L__info_string4:
+.b8 95,0
+$L__info_string5:
+.b8 95,0
+	}

@@ -1,0 +1,1042 @@
+{
+ "cutlass/gemm_sm100_1sm_c1.sm_100a": [
+  {
+   "sha256": "34ea540663196251119a2ccd3d615ac35c107f32545f8df5484e61d55f89d66c",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_1sm_c1.sm_100a/34ea540663196251.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1024x2048x1024",
+    "repair/relaxed@loo:2000x3992x1048",
+    "repair/relaxed@loo:2048x2048x2048",
+    "repair/relaxed@loo:4096x4096x64",
+    "repair/relaxed@single:1024x2048x1024",
+    "repair/relaxed@single:2000x3992x1048",
+    "repair/relaxed@single:2048x2048x2048",
+    "repair/relaxed@union"
+   ]
+  },
+  {
+   "sha256": "acf4659b68926999d4b8b5e534a474216ff71b7aa6cf40822d8695797b3ad391",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_1sm_c1.sm_100a/acf4659b68926999.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@loo:1024x2048x1024",
+    "repair/strict@loo:2000x3992x1048",
+    "repair/strict@loo:2048x2048x2048",
+    "repair/strict@loo:4096x4096x64",
+    "repair/strict@single:1024x2048x1024",
+    "repair/strict@single:2000x3992x1048",
+    "repair/strict@single:2048x2048x2048",
+    "repair/strict@single:4096x4096x64",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "f1b2f9763c03b6c6179b39fe326008fb61688faca8370e58b51085c351885d93",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_1sm_c1.sm_100a/f1b2f9763c03b6c6.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "fcc0e6276e4f5ccaf1a619eacbc08617dc23daa1522e855e9a3bcd4d45d10514",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_1sm_c1.sm_100a/fcc0e6276e4f5cca.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@single:4096x4096x64"
+   ]
+  }
+ ],
+ "cutlass/gemm_sm100_2sm_c2.sm_100a": [
+  {
+   "sha256": "fafabe1eec1e841d7aeab48264ba7dec8d0e778184ceb46d8797db2284626ac4",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_2sm_c2.sm_100a/fafabe1eec1e841d.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist",
+    "optimize/relaxed",
+    "optimize/relaxed@loo:1024x2048x1024",
+    "optimize/relaxed@loo:2000x3992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x64",
+    "optimize/relaxed@single:1024x2048x1024",
+    "optimize/relaxed@single:2000x3992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x64",
+    "optimize/relaxed@union"
+   ]
+  },
+  {
+   "sha256": "a8cccf7165fd2ea1e9ebc5a49f2f2e027ae9671c6441d57282a4c2afa27b9f22",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm100_2sm_c2.sm_100a/a8cccf7165fd2ea1.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/strict",
+    "optimize/strict@loo:1024x2048x1024",
+    "optimize/strict@loo:2000x3992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x64",
+    "optimize/strict@single:1024x2048x1024",
+    "optimize/strict@single:2000x3992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x64",
+    "optimize/strict@union"
+   ]
+  }
+ ],
+ "cutlass/gemm_sm90_coop_c1.sm_90a": [
+  {
+   "sha256": "371a16e7687f1a7f0edece94b30813ff1eb26e53688e40fc631686b79029c9e4",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_coop_c1.sm_90a/371a16e7687f1a7f.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/relaxed"
+   ]
+  },
+  {
+   "sha256": "d856a7b7cdf5c40bc453528681f0d7f3e5ca119333ea516962bd4f38626e0ab6",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_coop_c1.sm_90a/d856a7b7cdf5c40b.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/strict",
+    "optimize/strict@loo:1024x2048x1024",
+    "optimize/strict@loo:2000x3992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x64",
+    "optimize/strict@single:1024x2048x1024",
+    "optimize/strict@single:2000x3992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x64",
+    "optimize/strict@union"
+   ]
+  },
+  {
+   "sha256": "430f9d07c8c07149065425f985a53d7fe36e1350a25de8a4f7923e81490be8b7",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_coop_c1.sm_90a/430f9d07c8c07149.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "10f57049c092e4c7598e6e2d346e5dc3fe3d87b3816727cd3d62af1fbf143f56",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_coop_c1.sm_90a/10f57049c092e4c7.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "optimize/relaxed@loo:1024x2048x1024",
+    "optimize/relaxed@loo:2000x3992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x64",
+    "optimize/relaxed@single:1024x2048x1024",
+    "optimize/relaxed@single:2000x3992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x64",
+    "optimize/relaxed@union"
+   ]
+  }
+ ],
+ "cutlass/gemm_sm90_coop_c2.sm_90a": [
+  {
+   "sha256": "f09b9b8e4c7f6575aa7d07d388589da9a699652dc14be4112c8048509120a111",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_coop_c2.sm_90a/f09b9b8e4c7f6575.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist",
+    "optimize/relaxed",
+    "optimize/relaxed@loo:1024x2048x1024",
+    "optimize/relaxed@loo:2000x3992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x64",
+    "optimize/relaxed@single:1024x2048x1024",
+    "optimize/relaxed@single:2000x3992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x64",
+    "optimize/relaxed@union",
+    "optimize/strict",
+    "optimize/strict@loo:1024x2048x1024",
+    "optimize/strict@loo:2000x3992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x64",
+    "optimize/strict@single:1024x2048x1024",
+    "optimize/strict@single:2000x3992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x64",
+    "optimize/strict@union"
+   ]
+  }
+ ],
+ "cutlass/gemm_sm90_pingpong_c1.sm_90a": [
+  {
+   "sha256": "03f197eb406ed3de2d809cc54b818f09cb8acc60e510ad536670f06286af749b",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_pingpong_c1.sm_90a/03f197eb406ed3de.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/relaxed",
+    "optimize/relaxed@loo:1024x2048x1024",
+    "optimize/relaxed@loo:2000x3992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x64",
+    "optimize/relaxed@single:1024x2048x1024",
+    "optimize/relaxed@single:2000x3992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x64",
+    "optimize/relaxed@union"
+   ]
+  },
+  {
+   "sha256": "5e185de42b76dc65cc21c3cf03fc018dd473fa89297ea60b72217bb87831382f",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_pingpong_c1.sm_90a/5e185de42b76dc65.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/strict",
+    "optimize/strict@loo:1024x2048x1024",
+    "optimize/strict@loo:2000x3992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x64",
+    "optimize/strict@single:1024x2048x1024",
+    "optimize/strict@single:2000x3992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x64",
+    "optimize/strict@union"
+   ]
+  },
+  {
+   "sha256": "893acee5c2ac5ce3d1560edbe6cbf7b0d46e3f8e8ced7c146bd2f9ee64e0fc0a",
+   "ptx": "build/p7/outputs/cutlass/gemm_sm90_pingpong_c1.sm_90a/893acee5c2ac5ce3.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist"
+   ]
+  }
+ ],
+ "synthetic/fig2_none.sm_100a": [
+  {
+   "sha256": "b11a8f0024ad58e22a1e4b6daf6513542e3162aa8bbaf84b6ff7d5670182ae41",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_100a/b11a8f0024ad58e2.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:it64_rare0",
+    "repair/relaxed@single:it63_rare32",
+    "repair/relaxed@single:it64_rare32",
+    "repair/relaxed@single:it64_rare48",
+    "repair/relaxed@single:it64_rare64"
+   ]
+  },
+  {
+   "sha256": "2927e01f58832c9dcc5e05e789fe3588b7ee48aeb28d8b6bcf206ac1542e49cd",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_100a/2927e01f58832c9d.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@single:it64_rare64"
+   ]
+  },
+  {
+   "sha256": "2fa589e95bf68d1469bad90312c05d0b9f03d768517176b319a00f9e26077690",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_100a/2fa589e95bf68d14.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "58a62dae7d019967572c92db43975189bb53470565c6037f6e709427a1fe894a",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_100a/58a62dae7d019967.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@loo:it64_rare16",
+    "repair/relaxed@loo:it64_rare24",
+    "repair/relaxed@loo:it64_rare32",
+    "repair/relaxed@loo:it64_rare4",
+    "repair/relaxed@loo:it64_rare48",
+    "repair/relaxed@loo:it64_rare64",
+    "repair/relaxed@union",
+    "repair/strict@loo:it64_rare0",
+    "repair/strict@loo:it64_rare16",
+    "repair/strict@loo:it64_rare24",
+    "repair/strict@loo:it64_rare32",
+    "repair/strict@loo:it64_rare4",
+    "repair/strict@loo:it64_rare48",
+    "repair/strict@loo:it64_rare64",
+    "repair/strict@single:it63_rare32",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "86722dff7210ac71311801cc47c26bc7414f013d544925a8490c70e1c295f2ec",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_100a/86722dff7210ac71.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@loo:it63_rare32",
+    "repair/relaxed@single:it64_rare0",
+    "repair/relaxed@single:it64_rare16",
+    "repair/relaxed@single:it64_rare24",
+    "repair/relaxed@single:it64_rare4",
+    "repair/strict@loo:it63_rare32",
+    "repair/strict@single:it64_rare0",
+    "repair/strict@single:it64_rare16",
+    "repair/strict@single:it64_rare24",
+    "repair/strict@single:it64_rare32",
+    "repair/strict@single:it64_rare4",
+    "repair/strict@single:it64_rare48"
+   ]
+  }
+ ],
+ "synthetic/fig2_none.sm_90a": [
+  {
+   "sha256": "a354058b1d0f7286d34c656a484c4ba2073d3bc95661e2114c3a25b650ddb032",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_90a/a354058b1d0f7286.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:it64_rare0",
+    "repair/relaxed@single:it63_rare32",
+    "repair/relaxed@single:it64_rare32",
+    "repair/relaxed@single:it64_rare48",
+    "repair/relaxed@single:it64_rare64"
+   ]
+  },
+  {
+   "sha256": "401479aad2ad658a917cde2e5c5959a127ed31a529d909fd4ca7c0cc5ec1eb47",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_90a/401479aad2ad658a.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@single:it64_rare64"
+   ]
+  },
+  {
+   "sha256": "3cb6d732df68abebc7da35b4dd030da2171ac417a720c4ae7a3587e32c1efc5e",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_90a/3cb6d732df68abeb.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "b51100502ad3e2351cd85242b56f3366d1e53b264520c62a0d1e41cf71eed188",
+   "ptx": "build/p7/outputs/synthetic/fig2_none.sm_90a/b51100502ad3e235.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@loo:it63_rare32",
+    "repair/relaxed@loo:it64_rare16",
+    "repair/relaxed@loo:it64_rare24",
+    "repair/relaxed@loo:it64_rare32",
+    "repair/relaxed@loo:it64_rare4",
+    "repair/relaxed@loo:it64_rare48",
+    "repair/relaxed@loo:it64_rare64",
+    "repair/relaxed@single:it64_rare0",
+    "repair/relaxed@single:it64_rare16",
+    "repair/relaxed@single:it64_rare24",
+    "repair/relaxed@single:it64_rare4",
+    "repair/relaxed@union",
+    "repair/strict@loo:it63_rare32",
+    "repair/strict@loo:it64_rare0",
+    "repair/strict@loo:it64_rare16",
+    "repair/strict@loo:it64_rare24",
+    "repair/strict@loo:it64_rare32",
+    "repair/strict@loo:it64_rare4",
+    "repair/strict@loo:it64_rare48",
+    "repair/strict@loo:it64_rare64",
+    "repair/strict@single:it63_rare32",
+    "repair/strict@single:it64_rare0",
+    "repair/strict@single:it64_rare16",
+    "repair/strict@single:it64_rare24",
+    "repair/strict@single:it64_rare32",
+    "repair/strict@single:it64_rare4",
+    "repair/strict@single:it64_rare48",
+    "repair/strict@union"
+   ]
+  }
+ ],
+ "tilelang/fa_fwd.sm_100a": [
+  {
+   "sha256": "a71b3dcbf3fb5bdacdee2bf2783ad128138394a79b3fde371260197630cf4400",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd.sm_100a/a71b3dcbf3fb5bda.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist",
+    "repair/relaxed",
+    "repair/relaxed@union,single:b1h1s256d64"
+   ]
+  },
+  {
+   "sha256": "70beded5e6389c53218276c05512a6fe96bc441e5882d2e29be09b6c870cb311",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd.sm_100a/70beded5e6389c53.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@union,single:b1h1s256d64"
+   ]
+  }
+ ],
+ "tilelang/fa_fwd.sm_90a": [
+  {
+   "sha256": "979dc87462e3e37de1bd33191dcfc553df18e4610a2b6b4e11b7faa7e16f7687",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd.sm_90a/979dc87462e3e37d.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist",
+    "optimize/relaxed",
+    "optimize/relaxed@union,single:b1h1s256d64"
+   ]
+  },
+  {
+   "sha256": "cf5a1e75ae350392bf90ecb9921fe2dc7b3dc38912c3bb3ac6427e9f83d15582",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd.sm_90a/cf5a1e75ae350392.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/strict",
+    "optimize/strict@union,single:b1h1s256d64"
+   ]
+  }
+ ],
+ "tilelang/fa_fwd_causal.sm_100a": [
+  {
+   "sha256": "e74536df353a5c3c650bedfbe0716daab247cabf7ff892776af9d72ba568bb9f",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_causal.sm_100a/e74536df353a5c3c.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@union,single:b1h32s4096d128_causal"
+   ]
+  },
+  {
+   "sha256": "5518f97e436a76be634a04fac74d8b76920f0cd884574d731a28af0f468c9acb",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_causal.sm_100a/5518f97e436a76be.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@union,single:b1h32s4096d128_causal"
+   ]
+  },
+  {
+   "sha256": "31c2a11b45fce9ecf1ae1f44d927709677f682f95519130858b4ca6c95a74edb",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_causal.sm_100a/31c2a11b45fce9ec.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "tilelang/fa_fwd_perf.sm_100a": [
+  {
+   "sha256": "89198370ee73229eebd86b7971c91918b643c34ab4db5d19960306547463eb37",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_perf.sm_100a/89198370ee73229e.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@union,single:b1h32s4096d128"
+   ]
+  },
+  {
+   "sha256": "30b807ae5fd62574c04f12d75078e4c15a49225f1cc5b88bfa58169db4b58e5d",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_perf.sm_100a/30b807ae5fd62574.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@union,single:b1h32s4096d128"
+   ]
+  },
+  {
+   "sha256": "074bc61a12eac3463c088bd1e27fd062071e38eeff6efbe5e7551d348c80e716",
+   "ptx": "build/p7/outputs/tilelang/fa_fwd_perf.sm_100a/074bc61a12eac346.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "tilelang/issue2634_dense.sm_90a": [
+  {
+   "sha256": "7212a5cb016de5ebd63d4447f8089812cbe59c7ca5c5a443b45d80f3bea7805e",
+   "ptx": "build/p7/outputs/tilelang/issue2634_dense.sm_90a/7212a5cb016de5eb.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist",
+    "optimize/relaxed",
+    "optimize/relaxed@union,single:256x256x256"
+   ]
+  },
+  {
+   "sha256": "519ed072c95f4ef16543535caafab8bc24045a00e4b8b0a55e0ae68814e4abb0",
+   "ptx": "build/p7/outputs/tilelang/issue2634_dense.sm_90a/519ed072c95f4ef1.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/strict",
+    "optimize/strict@union,single:256x256x256"
+   ]
+  }
+ ],
+ "triton/attn_fwd.sm_100a": [
+  {
+   "sha256": "f1749a52df61307a607cacc98835c5b59bc4bfd37a9eaba5ba196c5cca205eb2",
+   "ptx": "build/p7/outputs/triton/attn_fwd.sm_100a/f1749a52df61307a.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1x8x1024",
+    "repair/relaxed@loo:2x16x2048",
+    "repair/relaxed@loo:3x5x384",
+    "repair/relaxed@single:1x8x1024",
+    "repair/relaxed@single:2x16x2048",
+    "repair/relaxed@single:3x5x384",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1x8x1024",
+    "repair/strict@loo:2x16x2048",
+    "repair/strict@loo:3x5x384",
+    "repair/strict@single:1x8x1024",
+    "repair/strict@single:2x16x2048",
+    "repair/strict@single:3x5x384",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "020e022fe20274bf2c0a1c749daa91815754a997372c3de38a64b2872b8c91ff",
+   "ptx": "build/p7/outputs/triton/attn_fwd.sm_100a/020e022fe20274bf.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/attn_fwd.sm_90a": [
+  {
+   "sha256": "bbbcc660fb9efff06a830a25bf32b9efee86029dd821438c602d08226a1b577f",
+   "ptx": "build/p7/outputs/triton/attn_fwd.sm_90a/bbbcc660fb9efff0.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1x8x1024",
+    "repair/relaxed@loo:2x16x2048",
+    "repair/relaxed@loo:3x5x384",
+    "repair/relaxed@single:1x8x1024",
+    "repair/relaxed@single:2x16x2048",
+    "repair/relaxed@single:3x5x384",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1x8x1024",
+    "repair/strict@loo:2x16x2048",
+    "repair/strict@loo:3x5x384",
+    "repair/strict@single:1x8x1024",
+    "repair/strict@single:2x16x2048",
+    "repair/strict@single:3x5x384",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "5dc620de8000535d57ecbfd743bdf23ae723117c7f4d50ef8a512bdfd1974e48",
+   "ptx": "build/p7/outputs/triton/attn_fwd.sm_90a/5dc620de8000535d.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/attn_fwd_causal.sm_100a": [
+  {
+   "sha256": "e71a6ccf0e1e981262d24d947519d4e3ba25fea235b985e2fd513e02c01e3670",
+   "ptx": "build/p7/outputs/triton/attn_fwd_causal.sm_100a/e71a6ccf0e1e9812.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1x8x1024",
+    "repair/relaxed@loo:2x16x2048",
+    "repair/relaxed@loo:3x5x384",
+    "repair/relaxed@single:1x8x1024",
+    "repair/relaxed@single:2x16x2048",
+    "repair/relaxed@single:3x5x384",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1x8x1024",
+    "repair/strict@loo:2x16x2048",
+    "repair/strict@loo:3x5x384",
+    "repair/strict@single:1x8x1024",
+    "repair/strict@single:2x16x2048",
+    "repair/strict@single:3x5x384",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "65d0b95a1a350b598a402db512b2a548c799e3308db1a2e6ae0cef3a8dde1f72",
+   "ptx": "build/p7/outputs/triton/attn_fwd_causal.sm_100a/65d0b95a1a350b59.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/attn_fwd_causal.sm_90a": [
+  {
+   "sha256": "1e3f1586e44e4c640825609e929eb20f741d45169c1c5a6136e06632934b1526",
+   "ptx": "build/p7/outputs/triton/attn_fwd_causal.sm_90a/1e3f1586e44e4c64.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1x8x1024",
+    "repair/relaxed@loo:2x16x2048",
+    "repair/relaxed@loo:3x5x384",
+    "repair/relaxed@single:1x8x1024",
+    "repair/relaxed@single:2x16x2048",
+    "repair/relaxed@single:3x5x384",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1x8x1024",
+    "repair/strict@loo:2x16x2048",
+    "repair/strict@loo:3x5x384",
+    "repair/strict@single:1x8x1024",
+    "repair/strict@single:2x16x2048",
+    "repair/strict@single:3x5x384",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "6512d9b54e12cdf5da8cdd6a1379ad96fba567e3a6ff5731d7e1791055ec3117",
+   "ptx": "build/p7/outputs/triton/attn_fwd_causal.sm_90a/6512d9b54e12cdf5.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/attn_fwd_ws.sm_100a": [
+  {
+   "sha256": "1cc3d556ae1aa90edb97737a10f70dfbaa5fea426d50f0da44f4a0ae1f008860",
+   "ptx": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/1cc3d556ae1aa90e.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed"
+   ]
+  },
+  {
+   "sha256": "26a696c2ea918986ef2e212f410c19a1e469dba43f6cf9e12f161e0f9d6aa9c4",
+   "ptx": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/26a696c2ea918986.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict",
+    "repair/strict@loo:1x8x1024",
+    "repair/strict@loo:2x16x2048",
+    "repair/strict@loo:3x5x384",
+    "repair/strict@single:1x8x1024",
+    "repair/strict@single:2x16x2048",
+    "repair/strict@single:3x5x384",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "2ffa814d0985282310da4399d656cfd0c9d062a7bda80f77d2a457c7e37d4bba",
+   "ptx": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/2ffa814d09852823.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "5523c51dc6ec8c61ab53844700799d93999ecae7c8bad2a44a57260e57c137e4",
+   "ptx": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/5523c51dc6ec8c61.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@loo:1x8x1024",
+    "repair/relaxed@loo:2x16x2048",
+    "repair/relaxed@loo:3x5x384",
+    "repair/relaxed@single:1x8x1024",
+    "repair/relaxed@single:2x16x2048",
+    "repair/relaxed@single:3x5x384",
+    "repair/relaxed@union"
+   ]
+  }
+ ],
+ "triton/matmul_persistent.sm_100a": [
+  {
+   "sha256": "0805c7d2f816b646c7aded72e4f6147fc9eed577f1875b049016352928abc9d2",
+   "ptx": "build/p7/outputs/triton/matmul_persistent.sm_100a/0805c7d2f816b646.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1000x1992x1048",
+    "repair/relaxed@loo:2048x2048x2048",
+    "repair/relaxed@loo:4096x4096x512",
+    "repair/relaxed@single:1000x1992x1048",
+    "repair/relaxed@single:2048x2048x2048",
+    "repair/relaxed@single:4096x4096x512",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1000x1992x1048",
+    "repair/strict@loo:2048x2048x2048",
+    "repair/strict@loo:4096x4096x512",
+    "repair/strict@single:1000x1992x1048",
+    "repair/strict@single:2048x2048x2048",
+    "repair/strict@single:4096x4096x512",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "1729019cf8090045203ffbcb1b13eac610ea331a17533d708b2785ecf88d9d04",
+   "ptx": "build/p7/outputs/triton/matmul_persistent.sm_100a/1729019cf8090045.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/matmul_persistent.sm_90a": [
+  {
+   "sha256": "67127907e619996d05eb9304861ddd562e698ea777645c2b1fe4404633d79312",
+   "ptx": "build/p7/outputs/triton/matmul_persistent.sm_90a/67127907e619996d.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/relaxed",
+    "optimize/relaxed@loo:1000x1992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x512",
+    "optimize/relaxed@single:1000x1992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x512",
+    "optimize/relaxed@union",
+    "optimize/strict",
+    "optimize/strict@loo:1000x1992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x512",
+    "optimize/strict@single:1000x1992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x512",
+    "optimize/strict@union"
+   ]
+  },
+  {
+   "sha256": "73cecfada322993a822a135d78bf2a9bc67f782cf711e40a6ed0991d8ce7e764",
+   "ptx": "build/p7/outputs/triton/matmul_persistent.sm_90a/73cecfada322993a.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/matmul_persistent_subtile.sm_100a": [
+  {
+   "sha256": "607da0c76961c58fcea5c7611bddcef7ad84c42ced28efd528b09528a3ae8354",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_subtile.sm_100a/607da0c76961c58f.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed",
+    "repair/relaxed@loo:1000x1992x1048",
+    "repair/relaxed@loo:2048x2048x2048",
+    "repair/relaxed@loo:4096x4096x512",
+    "repair/relaxed@single:1000x1992x1048",
+    "repair/relaxed@single:2048x2048x2048",
+    "repair/relaxed@single:4096x4096x512",
+    "repair/relaxed@union",
+    "repair/strict",
+    "repair/strict@loo:1000x1992x1048",
+    "repair/strict@loo:2048x2048x2048",
+    "repair/strict@loo:4096x4096x512",
+    "repair/strict@single:1000x1992x1048",
+    "repair/strict@single:2048x2048x2048",
+    "repair/strict@single:4096x4096x512",
+    "repair/strict@union"
+   ]
+  },
+  {
+   "sha256": "0bfc627e69f3a3726339c55b15702c6f83a4c32fd6d6bccba0fc99196f4059ca",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_subtile.sm_100a/0bfc627e69f3a372.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  }
+ ],
+ "triton/matmul_persistent_subtile.sm_90a": [
+  {
+   "sha256": "d3a19a626f016ff3f9cc9a104d8704d772a3e9bf7c66907e488003e2f40c2725",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_subtile.sm_90a/d3a19a626f016ff3.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "optimize/at-use",
+    "optimize/at-use+hoist",
+    "optimize/relaxed"
+   ]
+  },
+  {
+   "sha256": "2d787771ea07b9d19b3b3b032dda5543ee35f3b098dc9d86d04d6a7fab910b0c",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_subtile.sm_90a/2d787771ea07b9d1.ptx",
+   "static": true,
+   "profiled": true,
+   "profile_only": false,
+   "same_as_input": true,
+   "labels": [
+    "optimize/relaxed@loo:1000x1992x1048",
+    "optimize/relaxed@loo:2048x2048x2048",
+    "optimize/relaxed@loo:4096x4096x512",
+    "optimize/relaxed@single:1000x1992x1048",
+    "optimize/relaxed@single:2048x2048x2048",
+    "optimize/relaxed@single:4096x4096x512",
+    "optimize/relaxed@union",
+    "optimize/strict",
+    "optimize/strict@loo:1000x1992x1048",
+    "optimize/strict@loo:2048x2048x2048",
+    "optimize/strict@loo:4096x4096x512",
+    "optimize/strict@single:1000x1992x1048",
+    "optimize/strict@single:2048x2048x2048",
+    "optimize/strict@single:4096x4096x512",
+    "optimize/strict@union"
+   ]
+  }
+ ],
+ "triton/matmul_persistent_ws.sm_100a": [
+  {
+   "sha256": "d6353dc917d6efceaa8a3201a15ec17c430ebd5ea19b265380b2ea5d76815bc0",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_ws.sm_100a/d6353dc917d6efce.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed"
+   ]
+  },
+  {
+   "sha256": "27b1cb4cfaa8a62d2eee360ccbaaa15398b725ca5a8425ac7d89b83cc9cf40b8",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_ws.sm_100a/27b1cb4cfaa8a62d.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict"
+   ]
+  },
+  {
+   "sha256": "42cfa9957ad0d333732fc368cf06f11757699904325af9a409f95fbb8c8ddc34",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_ws.sm_100a/42cfa9957ad0d333.ptx",
+   "static": true,
+   "profiled": false,
+   "profile_only": false,
+   "same_as_input": false,
+   "labels": [
+    "repair/at-use",
+    "repair/at-use+hoist"
+   ]
+  },
+  {
+   "sha256": "d5d35dfd492ea992ba25af69656ef0fc8d5ee91b98b094dd178ed60feb2ba600",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_ws.sm_100a/d5d35dfd492ea992.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/relaxed@loo:1000x1992x1048",
+    "repair/relaxed@loo:2048x2048x2048",
+    "repair/relaxed@loo:4096x4096x512",
+    "repair/relaxed@single:1000x1992x1048",
+    "repair/relaxed@single:2048x2048x2048",
+    "repair/relaxed@single:4096x4096x512",
+    "repair/relaxed@union"
+   ]
+  },
+  {
+   "sha256": "8c21d5ad6ba3f9c73485794ffd6c8a95bf87ddefb8622098d2d65a6b570d792d",
+   "ptx": "build/p7/outputs/triton/matmul_persistent_ws.sm_100a/8c21d5ad6ba3f9c7.ptx",
+   "static": false,
+   "profiled": true,
+   "profile_only": true,
+   "same_as_input": false,
+   "labels": [
+    "repair/strict@loo:1000x1992x1048",
+    "repair/strict@loo:2048x2048x2048",
+    "repair/strict@loo:4096x4096x512",
+    "repair/strict@single:1000x1992x1048",
+    "repair/strict@single:2048x2048x2048",
+    "repair/strict@single:4096x4096x512",
+    "repair/strict@union"
+   ]
+  }
+ ]
+}

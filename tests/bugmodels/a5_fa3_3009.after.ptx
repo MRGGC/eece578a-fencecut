@@ -1,0 +1,285 @@
+// PTX model of a5_fa3_3009 (FlashAttention-3 PR #3009), version `after`: the PR's patch on a135446
+// (cute::cp_async_wait<0>() = cp.async.wait_all and fence_view_async_shared() after load_Q, M:844-845;
+// every later line of M moves by 5, or by 8 after the Qv hunk). Otherwise as `before`: flash-attention a135446,
+// hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp (M) + epilogue_fwd.hpp (E), the PackGQA + Varlen kernel
+// (hdim 128, fp16, IntraWGOverlap, MmaPV_is_RS). Hand-written (agent D, P8 wave 1a); `.loc` lines
+// are the upstream files' own lines. Shape kept, inside a persistent tile loop:
+//   producer warp group: load_K (TMA, :815) -> QueryEmpty bar.sync 8 (:836) -> load_Q cp.async
+//     (:840, zero-fill) -> cpasync_barrier_arrive(barrier_Q) (:842) + barrier_Q.arrive (:843) ->
+//     barrier_O.wait (:859) -> loop { load_K (:878), load_V of the previous block (:881) } -> load_V (:892);
+//   consumer warp group: barrier_Q.wait (:1124) -> K wait (:1168) -> QK wgmma (:1169) -> release K ->
+//     loop { K wait (:1205) -> QK wgmma (:1207) -> V wait (:1210) -> PV wgmma (:1212, rs: sV only) ->
+//     release K, V } -> bar.arrive QueryEmpty -> epilogue: stmatrix sO (E:258) -> bar.sync 1 (E:264) ->
+//     ld.shared sO (E:341) -> fence (E:343) -> barrier_O.arrive (E:346) -> generic stores to global.
+// Buffers: sV (2 stages; sO aliases stage 0), sQ, sK (2 stages); one instruction stands for many.
+// Not modelled (background, unchanged by the fix): the tile scheduler's work_info_smem, the
+// warp-scheduler named barriers (dynamic ids 8 + wg), store_O's shuffled global pointer.
+.version 9.5
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 1024 .b8 smem[];
+
+.visible .entry fa3_device_kernel_FlashAttnFwdSm90_PackGQA_Varlen(
+	.param .u64 p_Q,
+	.param .u64 p_O,
+	.param .u64 p_tmapK,
+	.param .u64 p_tmapV,
+	.param .u32 p_nblocks,
+	.param .u32 p_ntiles
+)
+.maxntid 384, 1, 1
+{
+	.reg .pred 	%p<24>;
+	.reg .b32 	%r<80>;
+	.reg .b64 	%rd<32>;
+	.reg .f32 	%f<9>;
+
+	.loc	3 400 5
+	ld.param.u64 	%rd1, [p_Q];
+	ld.param.u64 	%rd2, [p_O];
+	ld.param.u64 	%rd3, [p_tmapK];
+	ld.param.u64 	%rd4, [p_tmapV];
+	ld.param.u32 	%r1, [p_nblocks];
+	ld.param.u32 	%r2, [p_ntiles];
+	mov.u32 	%r3, %tid.x;
+	mov.u32 	%r4, smem;              // sV stage 0 (= sO), stage 1 at +45056
+	add.s32 	%r5, %r4, 91136;        // sQ
+	add.s32 	%r6, %r4, 123904;       // sK, 2 stages
+	add.s32 	%r7, %r4, 215040;       // barrier_Q
+	add.s32 	%r8, %r7, 8;            // barrier_O
+	add.s32 	%r9, %r7, 16;           // K full[2]
+	add.s32 	%r10, %r7, 32;          // K empty[2]
+	add.s32 	%r11, %r7, 48;          // V full[2]
+	add.s32 	%r12, %r7, 64;          // V empty[2]
+	shr.u32 	%r13, %r3, 7;           // warp group
+	setp.eq.s32 	%p1, %r3, 0;
+	@!%p1 bra 	$L__INIT;
+	mbarrier.init.shared::cta.b64 	[%r7], 128;
+	mbarrier.init.shared::cta.b64 	[%r8], 256;
+	mbarrier.init.shared::cta.b64 	[%r9], 1;
+	mbarrier.init.shared::cta.b64 	[%r10], 256;
+	mbarrier.init.shared::cta.b64 	[%r11], 1;
+	mbarrier.init.shared::cta.b64 	[%r12], 256;
+$L__INIT:
+	fence.mbarrier_init.release.cluster;
+	bar.sync 	0;
+	mov.u32 	%r14, 0;                // work_idx
+	mov.u32 	%r15, 0;                // phase
+	setp.ne.s32 	%p2, %r13, 0;
+	@%p2 bra 	$L__CONSUMER;
+
+	// ---------------- producer warp group: CollectiveMainloopFwdSm90::load
+	setp.eq.s32 	%p3, %r3, 0;            // should_load_KV: warp 0, elect_one
+$L__PTILE:
+	.loc	1 815 17
+	@!%p3 bra 	$L__Q;
+	.loc	1 750 13, function_name $L__info_string0, inlined_at 1 815 17
+$L__PKE0:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p4, [%r10], %r15;
+	@!%p4 bra 	$L__PKE0;
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd5, [%r9], 32768;
+	.loc	1 753 17, function_name $L__info_string0, inlined_at 1 815 17
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r6], [%rd3, {%r14, %r14}], [%r9];
+$L__Q:
+	.loc	1 836 13
+	mov.u32 	%r16, 8;
+	mov.u32 	%r17, 384;
+	bar.sync 	%r16, %r17;
+	.loc	1 840 13
+	mul.lo.s32 	%r18, %r3, 16;
+	add.s32 	%r19, %r5, %r18;
+	.loc	4 118 13, function_name $L__info_string1, inlined_at 1 840 13
+	cp.async.cg.shared.global [%r19], [%rd1], 16, %r18;
+	.loc	1 844 13
+	.loc	8 181 5, function_name $L__info_string8, inlined_at 1 844 13
+	cp.async.wait_all;
+	.loc	1 845 13
+	.loc	5 732 5, function_name $L__info_string7, inlined_at 1 845 13
+	fence.proxy.async.shared::cta;
+	.loc	1 847 13
+	.loc	5 748 5, function_name $L__info_string2, inlined_at 1 847 13
+	cp.async.mbarrier.arrive.shared::cta.b64 	[%r7];
+	.loc	1 848 13
+	.loc	5 513 7, function_name $L__info_string3, inlined_at 1 848 13
+	mbarrier.arrive.shared::cta.b64 	%rd6, [%r7];
+	.loc	1 867 9
+	xor.b32 	%r20, %r14, 1;
+	and.b32 	%r20, %r20, 1;
+$L__PWO:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p5, [%r8], %r20;
+	@!%p5 bra 	$L__PWO;
+	mov.u32 	%r21, 1;
+	.loc	1 876 9
+	setp.ge.s32 	%p6, %r21, %r1;
+	@%p6 bra 	$L__PLAST;
+$L__PLOOP:
+	.loc	1 886 21
+	@!%p3 bra 	$L__PNEXT;
+	.loc	1 750 13, function_name $L__info_string0, inlined_at 1 886 21
+$L__PKE:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p7, [%r10], %r15;
+	@!%p7 bra 	$L__PKE;
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd7, [%r9], 32768;
+	.loc	1 753 17, function_name $L__info_string0, inlined_at 1 886 21
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r6], [%rd3, {%r21, %r14}], [%r9];
+	.loc	1 889 25
+	.loc	1 764 13, function_name $L__info_string4, inlined_at 1 889 25
+$L__PVE:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p8, [%r12], %r15;
+	@!%p8 bra 	$L__PVE;
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd8, [%r11], 32768;
+	.loc	1 767 17, function_name $L__info_string4, inlined_at 1 889 25
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r4], [%rd4, {%r21, %r14}], [%r11];
+$L__PNEXT:
+	.loc	1 876 9
+	add.s32 	%r21, %r21, 1;
+	setp.lt.s32 	%p9, %r21, %r1;
+	@%p9 bra 	$L__PLOOP;
+$L__PLAST:
+	.loc	1 900 33
+	@!%p3 bra 	$L__PTEND;
+	.loc	1 764 13, function_name $L__info_string4, inlined_at 1 900 33
+$L__PVE1:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p10, [%r12], %r15;
+	@!%p10 bra 	$L__PVE1;
+	mbarrier.arrive.expect_tx.shared::cta.b64 	%rd9, [%r11], 32768;
+	.loc	1 767 17, function_name $L__info_string4, inlined_at 1 900 33
+	cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r4], [%rd4, {%r21, %r14}], [%r11];
+$L__PTEND:
+	.loc	1 905 9
+	add.s32 	%r14, %r14, 1;
+	xor.b32 	%r15, %r15, 1;
+	setp.lt.s32 	%p11, %r14, %r2;
+	@%p11 bra 	$L__PTILE;
+	bra.uni 	$L__EXIT;
+
+	// ---------------- consumer warp group: CollectiveMainloopFwdSm90::mma + CollectiveEpilogueFwd::store
+$L__CONSUMER:
+	cvt.u64.u32 	%rd10, %r5;             // descriptor sQ
+	cvt.u64.u32 	%rd11, %r6;             // descriptor sK
+	cvt.u64.u32 	%rd12, %r4;             // descriptor sV
+$L__CTILE:
+	.loc	1 1132 13
+	and.b32 	%r30, %r14, 1;
+$L__CWQ:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p12, [%r7], %r30;
+	@!%p12 bra 	$L__CWQ;
+	.loc	1 1176 13
+$L__CWK0:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p13, [%r9], %r15;
+	@!%p13 bra 	$L__CWK0;
+	.loc	1 1177 13
+	wgmma.fence.sync.aligned;
+	.loc	6 75 3, function_name $L__info_string5, inlined_at 1 1177 13
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd10, %rd11, %p1, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	.loc	1 1178 13
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 1179 13
+	mbarrier.arrive.shared::cta.b64 	%rd13, [%r10];
+	mov.u32 	%r31, 1;
+	setp.ge.s32 	%p14, %r31, %r1;
+	@%p14 bra 	$L__CLAST;
+$L__CLOOP:
+	.loc	1 1213 17
+$L__CWK:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p15, [%r9], %r15;
+	@!%p15 bra 	$L__CWK;
+	.loc	1 1215 17
+	wgmma.fence.sync.aligned;
+	.loc	6 75 3, function_name $L__info_string5, inlined_at 1 1215 17
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd10, %rd11, %p1, 1, 1, 0, 0;
+	wgmma.commit_group.sync.aligned;
+	.loc	1 1218 21
+$L__CWV:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p16, [%r11], %r15;
+	@!%p16 bra 	$L__CWV;
+	.loc	1 1220 17
+	wgmma.fence.sync.aligned;
+	.loc	6 75 3, function_name $L__info_string5, inlined_at 1 1220 17
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, {%r40, %r41, %r42, %r43}, %rd12, %p1, 1, 1, 1;
+	wgmma.commit_group.sync.aligned;
+	.loc	1 1222 17
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 1223 17
+	mbarrier.arrive.shared::cta.b64 	%rd14, [%r10];
+	.loc	1 1226 21
+	mbarrier.arrive.shared::cta.b64 	%rd15, [%r12];
+	add.s32 	%r31, %r31, 1;
+	setp.lt.s32 	%p17, %r31, %r1;
+	@%p17 bra 	$L__CLOOP;
+$L__CLAST:
+	.loc	1 1275 13
+	mov.u32 	%r32, 8;
+	mov.u32 	%r33, 384;
+	bar.arrive 	%r32, %r33;
+	.loc	1 1277 13
+$L__CWV1:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p18, [%r11], %r15;
+	@!%p18 bra 	$L__CWV1;
+	.loc	1 1278 13
+	wgmma.fence.sync.aligned;
+	.loc	6 75 3, function_name $L__info_string5, inlined_at 1 1278 13
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, {%r40, %r41, %r42, %r43}, %rd12, %p1, 1, 1, 1;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 1287 13
+	mbarrier.arrive.shared::cta.b64 	%rd16, [%r12];
+	// epilogue (E): O -> sO -> registers -> global
+	.loc	2 258 13
+	mov.b32 	%r34, %f1;
+	.loc	7 108 3, function_name $L__info_string6, inlined_at 2 258 13
+	stmatrix.sync.aligned.x4.m8n8.shared.b16 [%r4], {%r34, %r34, %r34, %r34};
+	.loc	2 264 17
+	mov.u32 	%r35, 1;
+	mov.u32 	%r36, 256;
+	bar.sync 	%r35, %r36;
+	.loc	2 341 17
+	ld.shared.v4.u32 	{%r50, %r51, %r52, %r53}, [%r4];
+	.loc	2 343 21
+	.loc	5 732 5, function_name $L__info_string7, inlined_at 2 343 21
+	fence.proxy.async.shared::cta;
+	.loc	2 346 25
+	.loc	5 513 7, function_name $L__info_string3, inlined_at 2 346 25
+	mbarrier.arrive.shared::cta.b64 	%rd17, [%r8];
+	.loc	2 362 17
+	st.global.v4.u32 	[%rd2], {%r50, %r51, %r52, %r53};
+	.loc	3 460 13
+	add.s32 	%r14, %r14, 1;
+	xor.b32 	%r15, %r15, 1;
+	setp.lt.s32 	%p19, %r14, %r2;
+	@%p19 bra 	$L__CTILE;
+$L__EXIT:
+	ret;
+
+}
+	.file	1 "hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp"
+	.file	2 "hopper/epilogue_fwd.hpp"
+	.file	3 "hopper/flash_fwd_kernel_sm90.h"
+	.file	4 "hopper/pack_gqa.h"
+	.file	5 "csrc/cutlass/include/cutlass/arch/barrier.h"
+	.file	6 "hopper/utils.h"
+	.file	7 "csrc/cutlass/include/cute/arch/copy_sm90.hpp"
+	.file	8 "csrc/cutlass/include/cute/arch/copy_sm80.hpp"
+	.section	.debug_str
+	{
+$L__info_string0:
+.b8 95,0
+$L__info_string1:
+.b8 95,0
+$L__info_string2:
+.b8 95,0
+$L__info_string3:
+.b8 95,0
+$L__info_string4:
+.b8 95,0
+$L__info_string5:
+.b8 95,0
+$L__info_string6:
+.b8 95,0
+$L__info_string7:
+.b8 95,0
+$L__info_string8:
+.b8 95,0
+	}

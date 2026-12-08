@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "mode": "at_fences",
+ "file": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/5523c51dc6ec8c61.ptx",
+ "sha256": "5523c51dc6ec8c61ab53844700799d93999ecae7c8bad2a44a57260e57c137e4",
+ "symbol": "__fencecut_prof",
+ "declared": "added",
+ "capacity": 13,
+ "counters": [
+  {
+   "i": 0,
+   "entry": "_attn_fwd",
+   "stmt": 61,
+   "line": 127,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 61,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 1,
+   "entry": "_attn_fwd",
+   "stmt": 906,
+   "line": 1125,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 906,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 2,
+   "entry": "_attn_fwd",
+   "stmt": 910,
+   "line": 1130,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 910,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 3,
+   "entry": "_attn_fwd",
+   "stmt": 1280,
+   "line": 1635,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1280,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 4,
+   "entry": "_attn_fwd",
+   "stmt": 1290,
+   "line": 1646,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1290,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 5,
+   "entry": "_attn_fwd",
+   "stmt": 1317,
+   "line": 1684,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1317,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 6,
+   "entry": "_attn_fwd",
+   "stmt": 1355,
+   "line": 1736,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1355,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 7,
+   "entry": "_attn_fwd",
+   "stmt": 1380,
+   "line": 1772,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 1380,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 8,
+   "entry": "_attn_fwd",
+   "stmt": 1415,
+   "line": 1815,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1415,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 9,
+   "entry": "_attn_fwd",
+   "stmt": 1430,
+   "line": 1832,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1430,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 10,
+   "entry": "_attn_fwd",
+   "stmt": 1522,
+   "line": 1965,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1522,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 11,
+   "entry": "_attn_fwd",
+   "stmt": 1690,
+   "line": 2192,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1690,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 12,
+   "entry": "_attn_fwd",
+   "stmt": 1746,
+   "line": 2275,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 1746,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  }
+ ],
+ "entries": {
+  "_attn_fwd": {
+   "counters": 13
+  }
+ }
+}

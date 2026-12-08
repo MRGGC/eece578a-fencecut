@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "map_sha256": "bf681e5c2106175e9e26ff7c4f09e409385e9573b90f78e8b3097aa30f5e4587",
+ "file": "corpus/out/triton/matmul_persistent_ws.sm_100a.ptx",
+ "arch": "sm_100a",
+ "gpu": "NVIDIA B200",
+ "gpu_uuid": "GPU-ad4c921a-89f3-3d69-ab12-643554625ed1",
+ "shape": {
+  "name": "4096x4096x512",
+  "args": {
+   "M": 4096,
+   "N": 4096,
+   "K": 512
+  }
+ },
+ "tiles": 512,
+ "launches": 3,
+ "counts": [
+  1776,
+  148,
+  1184,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  592,
+  148,
+  1184,
+  1184,
+  148,
+  0,
+  148,
+  4096,
+  3948,
+  148,
+  4096,
+  4096,
+  0,
+  4096,
+  4096,
+  4096,
+  3584,
+  512,
+  512,
+  512,
+  296,
+  0,
+  296,
+  8192,
+  8192,
+  4096,
+  4096,
+  4096,
+  7896,
+  296,
+  8192,
+  7168,
+  1024,
+  148,
+  148,
+  296,
+  0,
+  592,
+  1184,
+  1184,
+  1184,
+  32768,
+  31584,
+  32768,
+  28672,
+  4096,
+  4096,
+  512,
+  1024,
+  1024,
+  1184,
+  0,
+  1184,
+  1184,
+  148,
+  1184,
+  1776
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.1531,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "56cbcde09711a88eff83291f35c0310ce4eb36507aea746430bd18d13d48dbe5",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.1492,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "56cbcde09711a88eff83291f35c0310ce4eb36507aea746430bd18d13d48dbe5",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.151,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "c6ec705753d70836796d48865ee7045abf0642a7749ea578b80cf26b9759d91d",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "matmul_persistent_ws.sm_100a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    148,
+    1,
+    1
+   ],
+   "block": 384,
+   "smem": 180324
+  },
+  "part": "triton_b200"
+ }
+}

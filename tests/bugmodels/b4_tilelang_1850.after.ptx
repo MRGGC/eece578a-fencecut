@@ -1,0 +1,143 @@
+// PTX model of b4_tilelang_1850 (TileLang PR #1850), version `after`: TileLang 0.1.9 compiling the
+// same kernel with the same settings. 0.1.9 has no gemm v1 (TILELANG_USE_GEMM_V1 is ignored), so
+// T.gemm lowers to TileLang's own wgmma intrinsics (initialize_wgmma_descriptor, warpgroup_arrive,
+// wgmma_ss). Hand-written (agent B, P8 wave 1a); `.loc` lines are the 0.1.9 gemm.sm_90a.cu's:
+// cp.async 24-37 (prologue) and 44/48 (loop), commit 30/39/50, cp.async.wait_group 51/73 and wait_all 93,
+// __syncthreads 41/52/74/94, warpgroup_arrive 59/81/101, the fence 60, wgmma 65/86/106.
+// 0.1.9's InjectFenceProxy (state-based rewrite; PR #1850 removed cp.async from the async list) sees
+// the cp.async issue as a generic event and inserts one fence before the loop's wgmma, after the
+// bar.sync. The loop ends in the async state, so the epilogue wgmmas get no fence, although stages
+// 30 and 31 complete at the epilogue waits. The epilogue's first wait is wait_group 2 in 0.1.9
+// (wait_group 1 in 0.1.8), kept as generated.
+.version 8.7
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 1024 .b8 buf_dyn_shmem[];
+
+.visible .entry gemm_kernel(
+	.param .u64 gemm_kernel_param_0,
+	.param .u64 gemm_kernel_param_1,
+	.param .u64 gemm_kernel_param_2
+)
+.maxntid 128, 1, 1
+{
+	.reg .pred 	%p<8>;
+	.reg .b16 	%rs<8>;
+	.reg .b32 	%r<64>;
+	.reg .b64 	%rd<24>;
+	.reg .f32 	%f<9>;
+
+	.loc	1 19 0
+	ld.param.u64 	%rd1, [gemm_kernel_param_0];
+	ld.param.u64 	%rd2, [gemm_kernel_param_1];
+	ld.param.u64 	%rd3, [gemm_kernel_param_2];
+	mov.u32 	%r1, %tid.x;
+	mov.u32 	%r2, buf_dyn_shmem;
+	shl.b32 	%r3, %r1, 4;
+	and.b32 	%r4, %r3, 2032;
+	add.s32 	%r5, %r2, %r4;
+	mul.wide.u32 	%rd4, %r1, 16;
+	add.s64 	%rd5, %rd1, %rd4;
+	add.s64 	%rd6, %rd2, %rd4;
+	setp.ne.s32 	%p1, %r1, 1024;
+	// ---- prologue: stages 0 and 1
+	.loc	1 24 5
+	cp.async.cg.shared.global 	[%r5], [%rd5], 16;
+	.loc	1 28 5
+	cp.async.cg.shared.global 	[%r5+24576], [%rd6], 16;
+	.loc	1 30 3
+	cp.async.commit_group;
+	.loc	1 33 5
+	cp.async.cg.shared.global 	[%r5+8192], [%rd5], 16;
+	.loc	1 37 5
+	cp.async.cg.shared.global 	[%r5+32768], [%rd6], 16;
+	.loc	1 39 3
+	cp.async.commit_group;
+	mov.u32 	%r10, 0;
+$L__LOOP:
+	.loc	1 41 5
+	bar.sync 	0;
+	add.s32 	%r11, %r10, 2;
+	rem.u32 	%r12, %r11, 3;
+	shl.b32 	%r13, %r12, 13;
+	add.s32 	%r14, %r5, %r13;
+	.loc	1 44 7
+	cp.async.cg.shared.global 	[%r14], [%rd5], 16;
+	.loc	1 48 7
+	cp.async.cg.shared.global 	[%r14+24576], [%rd6], 16;
+	.loc	1 50 5
+	cp.async.commit_group;
+	.loc	1 51 5
+	cp.async.wait_group 	2;
+	.loc	1 52 5
+	bar.sync 	0;
+	.loc	1 56 7
+	rem.u32 	%r15, %r10, 3;
+	shl.b32 	%r16, %r15, 13;
+	add.s32 	%r17, %r2, %r16;
+	shr.u32 	%r18, %r17, 4;
+	and.b32 	%r19, %r18, 16383;
+	mov.u32 	%r20, 1073741888;
+	mov.b64 	%rd10, {%r19, %r20};
+	add.s32 	%r21, %r17, 24576;
+	shr.u32 	%r22, %r21, 4;
+	and.b32 	%r23, %r22, 16383;
+	mov.b64 	%rd11, {%r23, %r20};
+	.loc	1 59 7
+	wgmma.fence.sync.aligned;
+	.loc	1 60 7
+	fence.proxy.async.shared::cta;
+	.loc	1 65 11
+	wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16 {%f1, %f2, %f3, %f4}, %rd10, %rd11, %p1, 1, 1, 0, 1;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 40 3
+	add.s32 	%r10, %r10, 1;
+	setp.lt.s32 	%p2, %r10, 30;
+	@%p2 bra 	$L__LOOP;
+	// ---- epilogue: stages 30 (buffer 0) and 31 (buffer 1)
+	.loc	1 73 3
+	cp.async.wait_group 	2;
+	.loc	1 74 3
+	bar.sync 	0;
+	.loc	1 78 5
+	shr.u32 	%r30, %r2, 4;
+	and.b32 	%r31, %r30, 16383;
+	mov.b64 	%rd12, {%r31, %r20};
+	add.s32 	%r32, %r2, 24576;
+	shr.u32 	%r33, %r32, 4;
+	and.b32 	%r34, %r33, 16383;
+	mov.b64 	%rd13, {%r34, %r20};
+	.loc	1 81 5
+	wgmma.fence.sync.aligned;
+	.loc	1 86 9
+	wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16 {%f1, %f2, %f3, %f4}, %rd12, %rd13, %p1, 1, 1, 0, 1;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 93 3
+	cp.async.wait_all;
+	.loc	1 94 3
+	bar.sync 	0;
+	.loc	1 98 5
+	add.s32 	%r35, %r2, 8192;
+	shr.u32 	%r36, %r35, 4;
+	and.b32 	%r37, %r36, 16383;
+	mov.b64 	%rd14, {%r37, %r20};
+	add.s32 	%r38, %r2, 32768;
+	shr.u32 	%r39, %r38, 4;
+	and.b32 	%r40, %r39, 16383;
+	mov.b64 	%rd15, {%r40, %r20};
+	.loc	1 101 5
+	wgmma.fence.sync.aligned;
+	.loc	1 106 9
+	wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16 {%f1, %f2, %f3, %f4}, %rd14, %rd15, %p1, 1, 1, 0, 1;
+	wgmma.commit_group.sync.aligned;
+	wgmma.wait_group.sync.aligned 0;
+	.loc	1 110 5
+	add.s64 	%rd16, %rd3, %rd4;
+	st.global.v4.f32 	[%rd16], {%f1, %f2, %f3, %f4};
+	.loc	1 121 1
+	ret;
+}
+	.file	1 "build/bugs/stage/b4_tilelang_1850/gemm.sm_90a.cu"

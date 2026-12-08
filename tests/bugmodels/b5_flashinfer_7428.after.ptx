@@ -1,0 +1,372 @@
+// fencecut P8 bug model b5_flashinfer_7428 (after): FlashInfer #7428, Cake StepFun MoE
+// kernel_cake_stepfun_moe_c16c727913eac39c7f25 (cluster 4, CTA pairs, 640 threads). Roles kept:
+// setup, epilogue (warps 0-3), load_sfb (warps 12-15) and copy_sfab_mma (warp 18, leader CTA of
+// each pair); load_a/load_b/load_sfa/work_id (TMA and CLC only) are left out. Loops over K and tiles
+// keep one back edge each; .loc lines are the real kernel .cu lines of this version (the statement's
+// first line).
+.version 9.0
+.target sm_100a
+.address_size 64
+
+.extern .shared .align 1024 .b8 smem_raw[];
+
+.visible .entry kernel_cake_stepfun_moe_c16c727913eac39c7f25(
+	.param .u64 p_sfb,
+	.param .u64 p_c,
+	.param .u32 p_ktiles,
+	.param .u32 p_tiles
+)
+.reqnctapercluster 4, 1, 1
+.maxntid 640, 1, 1
+{
+	.reg .pred %p<40>;
+	.reg .b16 %rs<4>;
+	.reg .b32 %r<120>;
+	.reg .f32 %f<8>;
+	.reg .b64 %rd<32>;
+	.reg .b128 %q<4>;
+	ld.param.u64 %rd1, [p_sfb];
+	ld.param.u64 %rd2, [p_c];
+	ld.param.u32 %r90, [p_ktiles];
+	ld.param.u32 %r91, [p_tiles];
+	mov.u32 %r1, %tid.x;
+	shr.u32 %r2, %r1, 5;
+	and.b32 %r3, %r1, 31;
+	mov.u32 %r10, smem_raw;
+	add.u32 %r11, %r10, 72;
+	add.u32 %r12, %r10, 96;
+	add.u32 %r13, %r10, 120;
+	add.u32 %r14, %r10, 128;
+	add.u32 %r15, %r10, 136;
+	add.u32 %r16, %r10, 160;
+	add.u32 %r17, %r10, 240;
+	add.u32 %r18, %r10, 218112;
+	add.u32 %r19, %r10, 215040;
+	add.u32 %r20, %r10, 214016;
+	add.u32 %r21, %r10, 197632;
+	add.u32 %r22, %r10, 224256;
+	add.u32 %r23, %r10, 48;
+	.loc	1 109 5
+	mov.u32 %r24, %cluster_ctarank;
+	.loc	1 136 5
+	setp.ne.u32 %p1, %r2, 0;
+	@%p1 bra $L__initdone;
+	elect.sync _|%p2, -1;
+	@!%p2 bra $L__initdone;
+	.loc	1 149 13
+	mbarrier.init.shared::cta.b64 [%r23], 2;
+	mbarrier.init.shared::cta.b64 [%r11], 256;
+	mbarrier.init.shared::cta.b64 [%r12], 2;
+	mbarrier.init.shared::cta.b64 [%r13], 1;
+	mbarrier.init.shared::cta.b64 [%r14], 256;
+	mbarrier.init.shared::cta.b64 [%r15], 1;
+	mbarrier.init.shared::cta.b64 [%r16], 2400;
+	.loc	1 183 13
+	fence.mbarrier_init.release.cluster;
+$L__initdone:
+	.loc	1 187 5
+	bar.warp.sync -1;
+	.loc	1 188 5
+	barrier.cluster.arrive.release.aligned;
+	.loc	1 189 5
+	barrier.cluster.wait.acquire.aligned;
+	@%p1 bra $L__allocdone;
+	.loc	1 195 9
+	tcgen05.alloc.cta_group::2.sync.aligned.shared::cta.b32 [%r17], 512;
+	.loc	1 196 9
+	bar.warp.sync -1;
+	.loc	1 197 9
+	tcgen05.relinquish_alloc_permit.cta_group::2.sync.aligned;
+$L__allocdone:
+	.loc	1 200 5
+	bar.sync 0;
+	.loc	1 201 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 203 5
+	ld.volatile.shared.u32 %r30, [%r17];
+	add.u32 %r31, %r30, 448;
+	add.u32 %r32, %r30, 456;
+	setp.le.u32 %p3, %r2, 3;
+	@%p3 bra $L__epi;
+	setp.lt.u32 %p4, %r2, 12;
+	@%p4 bra $L__exit;
+	setp.le.u32 %p5, %r2, 15;
+	@%p5 bra $L__sfb;
+	setp.eq.u32 %p6, %r2, 18;
+	@%p6 bra $L__mma;
+	bra.uni $L__exit;
+
+// ---- Role: epilogue (warps 0-3) ----
+$L__epi:
+	mov.u32 %r40, 0;
+	mov.u32 %r43, 0;
+	mov.u32 %r44, 0;
+	mad.lo.u32 %r45, %r2, 256, %r20;
+	xor.b32 %r46, %r2, 1;
+	mad.lo.u32 %r46, %r46, 256, %r20;
+	mad.lo.u32 %r47, %r1, 2, %r21;
+	mov.f32 %f1, 0f00000000;
+$L__epi_tile:
+	.loc	1 242 17
+$L__ew:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p7, [%r13], %r40;
+	@!%p7 bra $L__ew;
+	xor.b32 %r40, %r40, 1;
+	.loc	1 244 9
+	tcgen05.fence::after_thread_sync;
+	mov.u32 %r41, 0;
+$L__chunk:
+	.loc	1 252 9
+	tcgen05.ld.sync.aligned.16x256b.x1.b32 {%r50, %r51, %r52, %r53}, [%r30];
+	.loc	1 257 9
+	tcgen05.wait::ld.sync.aligned;
+	setp.ne.u32 %p8, %r41, 0;
+	@%p8 bra $L__nofree;
+	.loc	1 266 13
+	tcgen05.fence::before_thread_sync;
+	.loc	1 267 13
+	and.b32 %r42, %r14, -16777217;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r42];
+$L__nofree:
+	.loc	1 271 9
+	cp.async.bulk.wait_group.read 0;
+	.loc	1 272 9
+	tcgen05.fence::before_thread_sync;
+	.loc	1 273 9
+	barrier.sync 7, 128;
+	.loc	1 376 13
+	st.shared.f32 [%r45], %f1;
+	.loc	1 380 9
+	barrier.sync 7, 128;
+	.loc	1 384 13
+	ld.shared.f32 %f2, [%r46];
+	.loc	1 440 13
+	st.shared.u16 [%r47], %rs1;
+	.loc	1 443 9
+	fence.proxy.async.shared::cta;
+	.loc	1 444 9
+	barrier.sync 7, 128;
+	setp.ne.u32 %p9, %r2, 0;
+	@%p9 bra $L__nostore;
+	elect.sync _|%p10, -1;
+	@!%p10 bra $L__nostore;
+	.loc	1 448 13
+	cp.async.bulk.tensor.4d.global.shared::cta.tile.bulk_group [%rd2, {%r50, %r51, %r52, %r53}], [%r21];
+$L__nostore:
+	.loc	1 451 9
+	cp.async.bulk.commit_group;
+	.loc	1 452 9
+	barrier.sync 7, 128;
+	.loc	1 453 9
+	tcgen05.fence::after_thread_sync;
+	add.u32 %r41, %r41, 1;
+	setp.lt.u32 %p11, %r41, 4;
+	@%p11 bra $L__chunk;
+	.loc	1 456 9
+$L__ewf:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p12, [%r15], %r43;
+	@!%p12 bra $L__ewf;
+	xor.b32 %r43, %r43, 1;
+	.loc	1 462 9
+	ld.shared.b128 %q1, [%r22];
+	clusterlaunchcontrol.query_cancel.is_canceled.pred.b128 %p13, %q1;
+	.loc	1 501 9
+	fence.proxy.async.shared::cta;
+	.loc	1 505 9
+	mapa.shared::cluster.u32 %r48, %r16, 0;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r48];
+	add.u32 %r44, %r44, 1;
+	setp.lt.u32 %p14, %r44, %r91;
+	and.pred %p14, %p14, %p13;
+	@%p14 bra $L__epi_tile;
+	bra.uni $L__exit;
+
+// ---- Role: load_sfb (warps 12-15, every CTA) ----
+$L__sfb:
+	.loc	1 640 13
+	griddepcontrol.wait;
+	sub.u32 %r60, %r1, 384;
+	shr.u32 %r61, %r60, 1;
+	mad.lo.u32 %r62, %r61, 16, %r18;
+	mov.u32 %r63, 0;
+	mov.u32 %r64, 0;
+	mov.u32 %r65, 1;
+	mov.u32 %r66, 0;
+	mov.u32 %r67, 0;
+	mov.u32 %r68, 0;
+$L__sfb_tile:
+	mov.u32 %r69, 0;
+$L__sfb_k:
+	.loc	1 665 21
+	mad.lo.u32 %r70, %r63, 8, %r12;
+$L__lkd:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p15, [%r70], %r65;
+	@!%p15 bra $L__lkd;
+	mad.lo.u32 %r71, %r63, 2048, %r62;
+	setp.lt.u32 %p16, %r61, 200;
+	.loc	1 667 21
+	@%p16 cp.async.ca.shared::cta.global [%r71], [%rd1], 4;
+	.loc	1 675 21
+	@%p16 cp.async.ca.shared::cta.global [%r71+4], [%rd1+4], 4;
+	.loc	1 683 21
+	@%p16 cp.async.ca.shared::cta.global [%r71+1024], [%rd1+8], 4;
+	.loc	1 691 21
+	@%p16 cp.async.ca.shared::cta.global [%r71+1028], [%rd1+12], 4;
+	.loc	1 698 21
+	cp.async.commit_group;
+	setp.eq.u32 %p17, %r69, 0;
+	@%p17 bra $L__first;
+	.loc	1 700 25
+	cp.async.wait_group 1;
+	.loc	1 701 25
+	fence.proxy.async.shared::cta;
+	.loc	1 702 25
+	mad.lo.u32 %r72, %r64, 8, %r11;
+	and.b32 %r73, %r72, -16777217;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r73];
+$L__first:
+	mov.u32 %r64, %r63;
+	add.u32 %r63, %r63, 1;
+	setp.eq.u32 %p18, %r63, 3;
+	selp.u32 %r63, 0, %r63, %p18;
+	xor.b32 %r74, %r65, 1;
+	selp.u32 %r65, %r74, %r65, %p18;
+	add.u32 %r69, %r69, 1;
+	setp.lt.u32 %p19, %r69, %r90;
+	@%p19 bra $L__sfb_k;
+	.loc	1 710 17
+	cp.async.wait_group 0;
+	.loc	1 711 17
+	fence.proxy.async.shared::cta;
+	.loc	1 712 17
+	mad.lo.u32 %r75, %r64, 8, %r11;
+	and.b32 %r76, %r75, -16777217;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r76];
+	.loc	1 715 17
+$L__lwf:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p20, [%r15], %r66;
+	@!%p20 bra $L__lwf;
+	xor.b32 %r66, %r66, 1;
+	.loc	1 721 17
+	ld.shared.b128 %q2, [%r22];
+	clusterlaunchcontrol.query_cancel.is_canceled.pred.b128 %p21, %q2;
+	.loc	1 760 17
+	fence.proxy.async.shared::cta;
+	.loc	1 764 17
+	mapa.shared::cluster.u32 %r77, %r16, 0;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r77];
+	add.u32 %r68, %r68, 1;
+	setp.lt.u32 %p22, %r68, %r91;
+	and.pred %p22, %p22, %p21;
+	@%p22 bra $L__sfb_tile;
+	.loc	1 779 13
+	griddepcontrol.launch_dependents;
+	bra.uni $L__exit;
+
+// ---- Role: copy_sfab_mma (warp 18, the leader CTA of each pair) ----
+$L__mma:
+	.loc	1 1048 13
+	and.b32 %r80, %r24, 1;
+	setp.ne.u32 %p23, %r80, 0;
+	@%p23 bra $L__exit;
+	mov.u32 %r81, 1;
+	mov.u32 %r82, 0;
+	mov.u32 %r83, 0;
+	mov.u32 %r84, 0;
+	mov.u32 %r88, 0;
+	mov.u32 %r89, 0;
+	cvt.u64.u32 %rd10, %r19;
+	shr.u64 %rd10, %rd10, 4;
+	cvt.u64.u32 %rd11, %r18;
+	shr.u64 %rd11, %rd11, 4;
+	mov.u32 %r87, 136314896;
+$L__mma_tile:
+	.loc	1 1059 21
+$L__mf:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p24, [%r14], %r81;
+	@!%p24 bra $L__mf;
+	xor.b32 %r81, %r81, 1;
+	mov.u32 %r85, 0;
+$L__mma_k:
+	mad.lo.u32 %r86, %r83, 8, %r23;
+	.loc	1 1065 25
+$L__msa:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p25, [%r86], %r82;
+	@!%p25 bra $L__msa;
+	mad.lo.u32 %r86, %r83, 8, %r11;
+	.loc	1 1066 25
+$L__msb:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p26, [%r86], %r82;
+	@!%p26 bra $L__msb;
+	.loc	1 1067 25
+	tcgen05.fence::after_thread_sync;
+	.loc	1 1068 25
+	elect.sync _|%p27, -1;
+	.loc	1 1074 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r31], %rd10;
+	.loc	1 1085 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r31+4], %rd10;
+	.loc	1 1096 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r32], %rd11;
+	.loc	1 1107 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r32+4], %rd11;
+	.loc	1 1118 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r32+8], %rd11;
+	.loc	1 1129 29
+	@%p27 tcgen05.cp.cta_group::2.32x128b.warpx4 [%r32+12], %rd11;
+	.loc	1 1141 29
+	elect.sync _|%p28, -1;
+	setp.ne.u32 %p29, %r85, 0;
+	@%p28 tcgen05.mma.cta_group::2.kind::mxf8f6f4.block_scale [%r30], %rd10, %rd11, %r87, [%r31], [%r32], %p29;
+	.loc	1 1165 25
+	elect.sync _|%p30, -1;
+	mad.lo.u32 %r86, %r83, 8, %r12;
+	mov.u16 %rs2, 15;
+	@%p30 tcgen05.commit.cta_group::2.mbarrier::arrive::one.shared::cluster.multicast::cluster.b64 [%r86], %rs2;
+	add.u32 %r83, %r83, 1;
+	setp.eq.u32 %p31, %r83, 3;
+	selp.u32 %r83, 0, %r83, %p31;
+	xor.b32 %r84, %r82, 1;
+	selp.u32 %r82, %r84, %r82, %p31;
+	add.u32 %r85, %r85, 1;
+	setp.lt.u32 %p32, %r85, %r90;
+	@%p32 bra $L__mma_k;
+	.loc	1 1169 21
+	elect.sync _|%p33, -1;
+	mov.u16 %rs3, 3;
+	@%p33 tcgen05.commit.cta_group::2.mbarrier::arrive::one.shared::cluster.multicast::cluster.b64 [%r13], %rs3;
+	.loc	1 1171 21
+$L__mwf:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p34, [%r15], %r88;
+	@!%p34 bra $L__mwf;
+	xor.b32 %r88, %r88, 1;
+	.loc	1 1177 21
+	ld.shared.b128 %q3, [%r22];
+	clusterlaunchcontrol.query_cancel.is_canceled.pred.b128 %p35, %q3;
+	.loc	1 1216 21
+	fence.proxy.async.shared::cta;
+	.loc	1 1220 21
+	tcgen05.fence::before_thread_sync;
+	.loc	1 1221 21
+	mapa.shared::cluster.u32 %r78, %r16, 0;
+	mbarrier.arrive.release.cta.shared::cluster.b64 _, [%r78];
+	add.u32 %r89, %r89, 1;
+	setp.lt.u32 %p36, %r89, %r91;
+	and.pred %p36, %p36, %p35;
+	@%p36 bra $L__mma_tile;
+$L__exit:
+	.loc	1 1416 5
+	tcgen05.fence::before_thread_sync;
+	.loc	1 1417 5
+	barrier.cluster.arrive.release.aligned;
+	.loc	1 1418 5
+	barrier.cluster.wait.acquire.aligned;
+	setp.ne.u32 %p37, %r2, 0;
+	@%p37 bra $L__ret;
+	.loc	1 1421 9
+	ld.volatile.shared.u32 %r100, [%r17];
+	tcgen05.dealloc.cta_group::2.sync.aligned.b32 %r100, 512;
+$L__ret:
+	ret;
+}
+	.file	1 "build/bugs/stage/b5_flashinfer_7428/flashinfer/experimental/cake_stepfun_moe/csrc/cake_stepfun_moe/cake_stepfun_moe_c16c727913eac39c7f25_kernel.cu"

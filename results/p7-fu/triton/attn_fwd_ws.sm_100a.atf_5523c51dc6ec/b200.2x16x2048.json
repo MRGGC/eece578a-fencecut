@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "map_sha256": "ac8488494bfad3cb25a8fd70930fc015158361317a379fe50dfd6f047d76928b",
+ "file": "build/p7/outputs/triton/attn_fwd_ws.sm_100a/5523c51dc6ec8c61.ptx",
+ "arch": "sm_100a",
+ "gpu": "NVIDIA B200",
+ "gpu_uuid": "GPU-ad4c921a-89f3-3d69-ab12-643554625ed1",
+ "shape": {
+  "name": "2x16x2048",
+  "args": {
+   "Z": 2,
+   "H": 16,
+   "N_CTX": 2048
+  }
+ },
+ "tiles": 512,
+ "launches": 3,
+ "counts": [
+  1024,
+  2048,
+  1024,
+  1024,
+  1024,
+  1024,
+  32768,
+  30720,
+  512,
+  512,
+  512,
+  16384,
+  15360
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.132,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "3c7783931ae474998203a295019633d624dbc7944cc2a7e35b25b2c16004eb12",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0351,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.1307,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "3c7783931ae474998203a295019633d624dbc7944cc2a7e35b25b2c16004eb12",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0351,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.1303,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "4c427d052862d14b145bdeb24109f1439c61a9d443ac96e39f7399e32e11e07f",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0439,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "attn_fwd_ws.sm_100a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    16,
+    32,
+    1
+   ],
+   "block": 384,
+   "smem": 99920
+  },
+  "part": "triton_fu_b200",
+  "build": "atf_5523c51dc6ec",
+  "kind": "at_fences",
+  "cubin_sha256": "d3082ce22eb4b3bc0e19f60bd2a3806276a9380e534b789e2d70cc86f372b894",
+  "require_bitwise": true
+ }
+}

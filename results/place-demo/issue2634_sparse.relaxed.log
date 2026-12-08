@@ -1,0 +1,5 @@
+[heavy.sh] slot 1: scripts/capped.sh -m 4G .venv/bin/fencecut repair corpus/out/tilelang/issue2634_sparse.sm_90a.ptx -o results/place-demo/issue2634_sparse.relaxed.ptx --mode relaxed --verify --ptxas --sass
+== main_kernel: 1 added; cost 40 static units, lower bound 40 (exact); seq:relaxed.A,relaxed.B
+  fence before 1472
+wrote results/place-demo/issue2634_sparse.relaxed.ptx: 1 fence(s) added
+verify main_kernel: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [240, 240]; sass ok

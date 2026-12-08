@@ -1,0 +1,13 @@
+== fig2: 10 added; cost 100 static units, lower bound 100 (exact); single
+  fence before 136
+  fence before 173
+  fence before 216
+  fence before 253
+  fence before 296
+  fence before 333
+  fence before 376
+  fence before 413
+  fence before 477
+  fence before 514
+wrote results/worked/fig2_none.sm_100a.relaxed.ptx: 10 fence(s) added
+verify fig2: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [20, 20]; sass ok

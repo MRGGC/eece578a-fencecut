@@ -1,0 +1,710 @@
+//
+// PTX model of DeepEP PR #642, AFTER_FIRST, the PR's first commit 1185547 as a patch of 723716f, hand-written (plan p8 Part 2).
+// File csrc/kernels/legacy/internode_ll.cu (.file 1) and csrc/kernels/legacy/utils.cuh (.file 2).
+// First-commit fix: fence_view_async_shared() (utils.cuh:385-393, new) at :1063 in the TMA-load warp's
+// elected lane, after the empty wait and before tma_load_1d. .cu lines >= 1063 move by +1, utils.cuh
+// lines > 384 by +9.
+// One entry: combine<kUseLogFMT = true, kHidden = 7168, 11, 4> (the LogFMT instantiations have every
+// shared access of the BF16 ones plus the LogFMT metadata). Send phase (:772-940), then the receive
+// phase LOW_LATENCY_COMBINE_RECV (:943-1137). One loop iteration of each warp role is modelled as a
+// loop; warp roles are separate branches on warp-uniform predicates, as in the source.
+//
+// Send phase (one warp per expert slot, 3 stages): lane < 3 mbarrier.init full (:820); __syncwarp
+// (:823); per token: elected lane TMA-loads stage 0 (:857 -> :827/:828), __syncwarp (:858); per
+// iteration: elected lane wait_group 1 (:867) and TMA-loads the next stage (:869), __syncwarp (:871),
+// wait full (:875), logfmt_encode (:879: ld.shared :580, leader lane st.shared meta :599, __syncwarp
+// :600, if cast: st.shared :625-630 in place, fence :632, __syncwarp :633), elected TMA store (:885),
+// __syncwarp (:893); after the loop the elected lane TMA-stores the meta buffer (:900), wait_group 0
+// (:904), __syncwarp (:905); IBGDA put (:911, global WQE writes, atomics, fences); named barrier
+// bar.sync (group+1, n) (:917); flag lane (:918-930); mbarrier.inval (:936). Then grid sync (:976).
+//
+// Receive phase: producer = TMA-load warp (decode_warp_idx == num_decode_warps), lane < 3 init full
+// and empty (:1026/:1027); named barrier (:1029). Producer per (token, topk): wait empty[stage]
+// (:1045), logfmt_check_amaxmin (:1049: st.shared log_amax :660, log_amin :661, cast_info :668,
+// __syncwarp :669), elected lane: ld.shared cast_info (:1059), TMA load into tma_ld_buffers[stage]
+// (:1063), arrive.expect_tx full (:1065); __syncwarp (:1067).
+// Reduction warps per (token, topk): wait full[stage] (:1090), ld.shared cast_info (:1092),
+// decode_and_accumulate (:1098) reads tma_ld_buffers[stage] (ld.shared :689-695 cast, :707 bf16)
+// and log_amax/log_amin (:1102/:1103), elected lane arrives on empty[stage] (:1118); per token:
+// wait_group 0 (:1121), st.shared tma_st_buffers (:1126), fence (:1128), elected TMA store (:1130),
+// __syncwarp (:1134).
+//
+.version 8.5
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 16 .b8 smem_buffer[];
+
+.visible .entry _ZN7deep_ep6legacy12internode_ll7combineILb1ELi7168ELi11ELi4EEEvPvS3_PiS3_PKvPKlPKfPKiPKlS4_PlS4_iS4_iiiiiiiiiib(
+	.param .u64 c_combined_x,
+	.param .u64 c_rdma_recv_x,
+	.param .u64 c_rdma_recv_flag,
+	.param .u64 c_rdma_send_x,
+	.param .u64 c_x,
+	.param .u64 c_topk_idx,
+	.param .u64 c_mask,
+	.param .u64 c_clean_flag,
+	.param .u32 c_num_tokens,
+	.param .u32 c_num_topk,
+	.param .u32 c_phases
+)
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<160>;
+	.reg .b64 %rd<64>;
+	.reg .f32 %f<16>;
+
+	ld.param.u64 %rd1, [c_combined_x];
+	ld.param.u64 %rd2, [c_rdma_recv_x];
+	ld.param.u64 %rd3, [c_rdma_recv_flag];
+	ld.param.u64 %rd4, [c_rdma_send_x];
+	ld.param.u64 %rd5, [c_x];
+	ld.param.u64 %rd6, [c_topk_idx];
+	ld.param.u64 %rd7, [c_mask];
+	ld.param.u64 %rd8, [c_clean_flag];
+	ld.param.u32 %r1, [c_num_tokens];
+	ld.param.u32 %r2, [c_num_topk];
+	ld.param.u32 %r3, [c_phases];
+	mov.u32 %r4, %tid.x;
+	shr.u32 %r5, %r4, 5;                  // warp_id
+	.loc	1 744 81
+	.loc	2 314 5, function_name $L__info_string1, inlined_at 1 744 81
+	mov.s32 %r6, %laneid;
+	mov.u32 %r7, smem_buffer;
+	mov.u32 %r8, %ctaid.x;
+	// ================================================================ send phase
+	.loc	1 773 5
+	and.b32 %r9, %r3, 1;
+	setp.eq.s32 %p1, %r9, 0;
+	@%p1 bra $L_RECV;
+	.loc	1 789 5
+	setp.ge.s32 %p2, %r8, %r1;            // responsible_expert_idx >= num_experts
+	@%p2 bra $L_RECV;
+	mul.lo.s32 %r10, %r5, 6416;           // warp_id * (3 * (2048 + 16) + 224)
+	add.s32 %r11, %r7, %r10;              // smem_ptr = tma_buffers[0]
+	add.s32 %r12, %r11, 2048;             // full_barriers[0]
+	add.s32 %r13, %r11, 6192;             // meta_buffers
+	.loc	1 819 13
+	setp.ge.s32 %p3, %r6, 3;
+	@%p3 bra $L_S_INITDONE;
+	mul.lo.s32 %r14, %r6, 2064;
+	add.s32 %r15, %r12, %r14;
+	.loc	1 820 13
+	.loc	2 345 5, function_name $L__info_string2, inlined_at 1 820 13
+	mbarrier.init.shared::cta.b64 [%r15], 1;
+	.loc	1 821 13
+	.loc	2 340 5, function_name $L__info_string3, inlined_at 1 821 13
+	fence.mbarrier_init.release.cluster;
+$L_S_INITDONE:
+	.loc	1 823 9
+	bar.warp.sync -1;
+	mov.u32 %r16, 0;                      // tma_phase
+	mov.u32 %r17, 0;                      // token
+$L_S_TOKEN:
+	.loc	1 836 13
+	setp.ge.s32 %p4, %r17, %r1;
+	@%p4 bra $L_S_FLAG;
+	mul.wide.s32 %rd10, %r17, 14448;
+	add.s64 %rd11, %rd5, %rd10;           // cpy_src_int4_ptr
+	add.s64 %rd12, %rd4, %rd10;           // cpy_dst_int4_ptr (the send buffer)
+	// prefetch: elected lane TMA-loads stage 0
+	.loc	1 856 25
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 856 25
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r18, 1;
+	}
+	.loc	1 856 25
+	setp.eq.s32 %p5, %r18, 0;
+	@%p5 bra $L_S_PREDONE;
+	mov.u64 %rd13, 1310720;
+	.loc	1 857 25
+	.loc	1 827 13, function_name $L__info_string19, inlined_at 1 857 25
+	.loc	2 402 5, function_name $L__info_string5, inlined_at 1 827 13
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes.L2::cache_hint [%r11], [%rd11], 2048, [%r12], %rd13;
+	.loc	1 857 25
+	.loc	1 828 13, function_name $L__info_string19, inlined_at 1 857 25
+	.loc	2 373 5, function_name $L__info_string6, inlined_at 1 828 13
+	mbarrier.arrive.expect_tx.shared::cta.b64 _, [%r12], 2048;
+$L_S_PREDONE:
+	.loc	1 858 21
+	bar.warp.sync -1;
+	mov.u32 %r19, 0;                      // iter_idx
+	mov.u32 %r20, 224;                    // tma_offset_bytes = kNumMetaBytes
+$L_S_ITER:
+	rem.u32 %r21, %r19, 3;                // stage_idx
+	mul.lo.s32 %r22, %r21, 2064;
+	add.s32 %r23, %r11, %r22;             // tma_buffers[stage_idx]
+	add.s32 %r24, %r23, 2048;             // full_barriers[stage_idx]
+	add.s32 %r25, %r19, 1;
+	rem.u32 %r26, %r25, 3;
+	mul.lo.s32 %r27, %r26, 2064;
+	add.s32 %r28, %r11, %r27;             // tma_buffers[next_stage_idx]
+	add.s32 %r29, %r28, 2048;
+	.loc	1 866 25
+	setp.ge.s32 %p6, %r25, 7;             // iter_idx + 1 >= kNumIters
+	@%p6 bra $L_S_NEXTDONE;
+	.loc	1 866 53
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 866 53
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r30, 1;
+	}
+	.loc	1 866 53
+	setp.eq.s32 %p7, %r30, 0;
+	@%p7 bra $L_S_NEXTDONE;
+	.loc	1 867 29
+	.loc	2 424 5, function_name $L__info_string7, inlined_at 1 867 29
+	cp.async.bulk.wait_group 1;
+	.loc	1 869 29
+	.loc	1 827 14, function_name $L__info_string19, inlined_at 1 869 29
+	.loc	2 402 5, function_name $L__info_string5, inlined_at 1 827 14
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes.L2::cache_hint [%r28], [%rd11], 2048, [%r29], %rd13;
+	.loc	1 869 29
+	.loc	1 828 14, function_name $L__info_string19, inlined_at 1 869 29
+	.loc	2 373 5, function_name $L__info_string6, inlined_at 1 828 14
+	mbarrier.arrive.expect_tx.shared::cta.b64 _, [%r29], 2048;
+$L_S_NEXTDONE:
+	.loc	1 871 25
+	bar.warp.sync -1;
+	shr.u32 %r31, %r16, %r21;
+	and.b32 %r32, %r31, 1;
+	.loc	1 875 25
+	.loc	2 357 5, function_name $L__info_string8, inlined_at 1 875 25
+	{
+	.reg .pred       P1;
+	LAB_WAIT:
+	mbarrier.try_wait.parity.shared::cta.b64 P1, [%r24], %r32, 10000000;
+	@P1 bra DONE;
+	bra     LAB_WAIT;
+	DONE:
+	}
+	shl.b32 %r33, 1, %r21;
+	xor.b32 %r16, %r16, %r33;
+	// logfmt_encode<4>(tma_buffers[stage_idx], meta, lane_id), inlined at :879
+	shl.b32 %r34, %r6, 6;
+	add.s32 %r35, %r23, %r34;             // ld_buffer
+	.loc	1 879 47
+	.loc	1 580 9, function_name $L__info_string9, inlined_at 1 879 47
+	ld.shared.v4.u32 {%r36, %r37, %r38, %r39}, [%r35];
+	ld.shared.v4.u32 {%r40, %r41, %r42, %r43}, [%r35+16];
+	.loc	1 879 47
+	.loc	1 594 12, function_name $L__info_string9, inlined_at 1 879 47
+	shfl.sync.bfly.b32 %r44, %r36, 1, 31, -1;
+	.loc	1 879 47
+	.loc	1 598 5, function_name $L__info_string9, inlined_at 1 879 47
+	and.b32 %r45, %r6, 3;
+	setp.ne.s32 %p8, %r45, 0;
+	@%p8 bra $L_S_NOMETA;
+	add.s32 %r46, %r13, %r34;
+	.loc	1 879 47
+	.loc	1 599 9, function_name $L__info_string9, inlined_at 1 879 47
+	st.shared.u32 [%r46], %r44;
+$L_S_NOMETA:
+	.loc	1 879 47
+	.loc	1 600 5, function_name $L__info_string9, inlined_at 1 879 47
+	bar.warp.sync -1;
+	.loc	1 879 47
+	.loc	1 605 30, function_name $L__info_string9, inlined_at 1 879 47
+	shfl.sync.bfly.b32 %r47, %r44, 2, 31, -1;
+	setp.lt.s32 %p9, %r47, 0;
+	@%p9 bra $L_S_NOCAST;
+	mul.lo.s32 %r48, %r6, 40;
+	add.s32 %r49, %r23, %r48;             // st_buffer
+	.loc	1 879 47
+	.loc	1 625 13, function_name $L__info_string9, inlined_at 1 879 47
+	st.shared.u32 [%r49], %r36;
+	.loc	1 879 47
+	.loc	1 630 13, function_name $L__info_string9, inlined_at 1 879 47
+	st.shared.u32 [%r49+16], %r37;
+	.loc	1 879 47
+	.loc	1 632 9, function_name $L__info_string9, inlined_at 1 879 47
+	.loc	2 382 5, function_name $L__info_string10, inlined_at 1 632 9
+	fence.proxy.async.shared::cta;
+	.loc	1 879 47
+	.loc	1 633 9, function_name $L__info_string9, inlined_at 1 879 47
+	bar.warp.sync -1;
+$L_S_NOCAST:
+	.loc	1 884 33
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 884 33
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r50, 1;
+	}
+	.loc	1 884 33
+	setp.eq.s32 %p10, %r50, 0;
+	@%p10 bra $L_S_STDONE;
+	cvt.u64.u32 %rd14, %r20;
+	add.s64 %rd15, %rd12, %rd14;
+	.loc	1 885 33
+	.loc	2 414 5, function_name $L__info_string11, inlined_at 1 885 33
+	cp.async.bulk.global.shared::cta.bulk_group.L2::cache_hint [%rd15], [%r23], 1280, %rd13;
+	.loc	1 885 33
+	.loc	2 419 5, function_name $L__info_string11, inlined_at 1 885 33
+	cp.async.bulk.commit_group;
+$L_S_STDONE:
+	add.s32 %r20, %r20, 1280;
+	.loc	1 893 25
+	bar.warp.sync -1;
+	add.s32 %r19, %r19, 1;
+	setp.lt.s32 %p11, %r19, 7;
+	@%p11 bra $L_S_ITER;
+	// LogFMT metadata store
+	.loc	1 899 29
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 899 29
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r51, 1;
+	}
+	.loc	1 899 29
+	setp.eq.s32 %p12, %r51, 0;
+	@%p12 bra $L_S_METADONE;
+	.loc	1 900 29
+	.loc	2 414 5, function_name $L__info_string11, inlined_at 1 900 29
+	cp.async.bulk.global.shared::cta.bulk_group.L2::cache_hint [%rd12], [%r13], 224, %rd13;
+	.loc	1 900 29
+	.loc	2 419 5, function_name $L__info_string11, inlined_at 1 900 29
+	cp.async.bulk.commit_group;
+$L_S_METADONE:
+	.loc	1 904 21
+	.loc	2 424 5, function_name $L__info_string7, inlined_at 1 904 21
+	cp.async.bulk.wait_group 0;
+	.loc	1 905 21
+	bar.warp.sync -1;
+	// IBGDA put (:911, ibgda_device.cuh): reserve WQEs, write them, fence, ring the doorbell
+	.loc	1 910 17
+	setp.ne.s64 %p13, %rd12, 0;
+	@%p13 bra $L_S_NOPUT;
+	.loc	1 911 21
+	atom.global.add.u64 %rd16, [%rd8], 1;
+	st.global.v4.u32 [%rd16], {%r36, %r37, %r38, %r39};
+	membar.gl;
+	st.release.gpu.global.u64 [%rd8], %rd16;
+$L_S_NOPUT:
+	add.s32 %r17, %r17, 1;
+	bra.uni $L_S_TOKEN;
+$L_S_FLAG:
+	// the finishing flag
+	add.s32 %r52, %r5, 1;
+	.loc	1 917 9
+	bar.sync %r52, 1024;
+	.loc	1 918 9
+	setp.ne.s32 %p14, %r4, 32;
+	@%p14 bra $L_S_FLAGDONE;
+$L_S_SPIN:
+	.loc	1 919 20
+	.loc	2 107 5, function_name $L__info_string12, inlined_at 1 919 20
+	ld.acquire.gpu.global.s32 %r53, [%rd8];
+	setp.eq.s32 %p15, %r53, 0;
+	@%p15 bra $L_S_SPIN;
+	.loc	1 927 21
+	st.release.sys.global.s32 [%rd3], 1;
+	.loc	1 930 13
+	.loc	2 119 5, function_name $L__info_string13, inlined_at 1 930 13
+	atom.add.release.gpu.global.s32 %r54, [%rd8], -1;
+$L_S_FLAGDONE:
+	.loc	1 932 9
+	bar.warp.sync -1;
+	.loc	1 935 13
+	setp.ge.s32 %p16, %r6, 3;
+	@%p16 bra $L_S_INVALDONE;
+	mul.lo.s32 %r55, %r6, 2064;
+	add.s32 %r56, %r12, %r55;
+	.loc	1 936 13
+	.loc	2 350 5, function_name $L__info_string14, inlined_at 1 936 13
+	mbarrier.inval.shared::cta.b64 [%r56];
+	.loc	1 937 13
+	.loc	2 340 5, function_name $L__info_string3, inlined_at 1 937 13
+	fence.mbarrier_init.release.cluster;
+$L_S_INVALDONE:
+	.loc	1 939 9
+	bar.warp.sync -1;
+	// ================================================================ receive phase
+$L_RECV:
+	.loc	1 944 5
+	and.b32 %r57, %r3, 2;
+	setp.eq.s32 %p17, %r57, 0;
+	@%p17 bra $L_EXIT;
+	// cg::this_grid().sync() (:976): __syncthreads, thread 0 arrives on the grid counter, __syncthreads
+	.loc	1 976 5
+	bar.sync 0;
+	setp.ne.s32 %p18, %r4, 0;
+	@%p18 bra $L_GRID_DONE;
+	atom.add.release.gpu.global.u32 %r58, [%rd8+8], 1;
+$L_GRID_SPIN:
+	ld.acquire.gpu.global.u32 %r59, [%rd8+8];
+	setp.lt.u32 %p19, %r59, %r1;
+	@%p19 bra $L_GRID_SPIN;
+$L_GRID_DONE:
+	bar.sync 0;
+	// warp roles: 28 decode warps + 1 TMA-load warp per group (kHidden 7168)
+	.loc	1 982 5
+	rem.u32 %r60, %r5, 29;                // decode_warp_idx
+	div.u32 %r61, %r5, 29;                // group_idx
+	setp.ge.s32 %p20, %r61, 2;
+	@%p20 bra $L_EXIT;
+	mul.lo.s32 %r62, %r61, 59072;         // kNumBytesPerGroup * group_idx
+	add.s32 %r63, %r7, %r62;              // smem_group_buffer: full[0]; empty[0] = +8; ld_buf[0] = +16
+	add.s32 %r64, %r63, 43104;            // tma_st_buffers[0]
+	add.s32 %r65, %r63, 57440;            // log_amax_buffers[0]
+	add.s32 %r66, %r63, 58112;            // cast_info_buffers[0]
+	setp.eq.s32 %p21, %r60, 28;           // the TMA-load warp
+	mov.u32 %r67, 0;                      // tma_phase
+	@%p21 mov.u32 %r67, 7;
+	.loc	1 1025 9
+	not.pred %p22, %p21;
+	setp.ge.or.s32 %p23, %r6, 3, %p22;
+	@%p23 bra $L_R_INITDONE;
+	mul.lo.s32 %r68, %r6, 14368;
+	add.s32 %r69, %r63, %r68;
+	.loc	1 1026 13
+	.loc	2 345 5, function_name $L__info_string2, inlined_at 1 1026 13
+	mbarrier.init.shared::cta.b64 [%r69], 1;
+	.loc	1 1027 13
+	.loc	2 345 5, function_name $L__info_string2, inlined_at 1 1027 13
+	mbarrier.init.shared::cta.b64 [%r69+8], 28;
+$L_R_INITDONE:
+	add.s32 %r70, %r61, 1;
+	.loc	1 1029 9
+	bar.sync %r70, 928;
+	mov.u32 %r71, 0;                      // stage_idx
+	mov.u32 %r72, %r8;                    // token_idx
+	@!%p21 bra $L_R_RED_TOKEN;
+	// ---------------------------------------------------------------- TMA-load warp
+$L_R_P_TOKEN:
+	.loc	1 1035 13
+	setp.ge.s32 %p24, %r72, %r1;
+	@%p24 bra $L_EXIT;
+	mov.u32 %r73, 0;                      // i (topk)
+$L_R_P_TOPK:
+	.loc	1 1038 17
+	setp.ge.s32 %p25, %r73, %r2;
+	@%p25 bra $L_R_P_TOKEN_NEXT;
+	.loc	1 1039 39
+	shfl.sync.idx.b32 %r74, %r73, %r73, 31, -1;
+	.loc	1 1040 21
+	setp.lt.s32 %p26, %r74, 0;
+	@%p26 bra $L_R_P_TOPK_NEXT;
+	.loc	1 1042 25
+	.loc	1 17 16, function_name $L__info_string18, inlined_at 1 1042 25
+	.loc	2 107 5, function_name $L__info_string12, inlined_at 1 17 16
+	ld.acquire.gpu.global.s32 %r75, [%rd7];
+	.loc	1 1042 21
+	setp.ne.s32 %p27, %r75, 0;
+	@%p27 bra $L_R_P_TOPK_NEXT;
+	mul.lo.s32 %r76, %r71, 14368;
+	add.s32 %r77, %r63, %r76;             // full_barriers[stage_idx]
+	add.s32 %r78, %r77, 8;                // empty_barriers[stage_idx]
+	add.s32 %r79, %r77, 16;               // tma_ld_buffers[stage_idx]
+	shr.u32 %r80, %r67, %r71;
+	and.b32 %r81, %r80, 1;
+	.loc	1 1045 21
+	.loc	2 357 5, function_name $L__info_string8, inlined_at 1 1045 21
+	{
+	.reg .pred       P1;
+	LAB_WAIT:
+	mbarrier.try_wait.parity.shared::cta.b64 P1, [%r78], %r81, 10000000;
+	@P1 bra DONE;
+	bra     LAB_WAIT;
+	DONE:
+	}
+	shl.b32 %r82, 1, %r71;
+	xor.b32 %r67, %r67, %r82;
+	mul.wide.s32 %rd17, %r74, 14448;
+	add.s64 %rd18, %rd2, %rd17;           // buffer (the receive slot, global)
+	// logfmt_check_amaxmin (:640-670), inlined at :1049
+	mul.lo.s32 %r83, %r71, 224;
+	add.s32 %r84, %r65, %r83;             // log_amax_buffers[stage_idx]
+	add.s32 %r85, %r84, 672;              // log_amin_buffers[stage_idx]
+	add.s32 %r86, %r84, 1344;             // cast_info_buffers[stage_idx]
+	.loc	1 1049 25
+	.loc	1 647 5, function_name $L__info_string15, inlined_at 1 1049 25
+	setp.ge.s32 %p28, %r6, 28;
+	@%p28 bra $L_R_P_NOAMAX;
+	.loc	1 1049 25
+	.loc	1 649 25, function_name $L__info_string15, inlined_at 1 1049 25
+	ld.global.u64 %rd19, [%rd18];
+	cvt.u32.u64 %r87, %rd19;
+	shl.b32 %r88, %r6, 3;
+	add.s32 %r89, %r84, %r88;
+	add.s32 %r90, %r85, %r88;
+	.loc	1 1049 25
+	.loc	1 660 9, function_name $L__info_string15, inlined_at 1 1049 25
+	st.shared.v2.u32 [%r89], {%r87, %r87};
+	.loc	1 1049 25
+	.loc	1 661 9, function_name $L__info_string15, inlined_at 1 1049 25
+	st.shared.v2.u32 [%r90], {%r87, %r87};
+$L_R_P_NOAMAX:
+	.loc	1 1049 25
+	.loc	1 665 34, function_name $L__info_string15, inlined_at 1 1049 25
+	shfl.sync.bfly.b32 %r91, %r87, 1, 31, -1;
+	.loc	1 1049 25
+	.loc	1 667 5, function_name $L__info_string15, inlined_at 1 1049 25
+	and.b32 %r92, %r6, 1;
+	setp.ne.s32 %p29, %r92, 0;
+	@%p29 bra $L_R_P_NOINFO;
+	shl.b32 %r93, %r6, 1;
+	add.s32 %r94, %r86, %r93;
+	.loc	1 1049 25
+	.loc	1 668 9, function_name $L__info_string15, inlined_at 1 1049 25
+	st.shared.u32 [%r94], %r91;
+$L_R_P_NOINFO:
+	.loc	1 1049 25
+	.loc	1 669 5, function_name $L__info_string15, inlined_at 1 1049 25
+	bar.warp.sync -1;
+	.loc	1 1056 25
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 1056 25
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r95, 1;
+	}
+	.loc	1 1056 25
+	setp.eq.s32 %p30, %r95, 0;
+	@%p30 bra $L_R_P_ISSUED;
+	.loc	1 1059 47
+	ld.shared.u32 %r96, [%r86+108];       // cast_info_buffers[stage_idx][num_decode_warps - 1]
+	shr.u32 %r97, %r96, 1;
+	and.b32 %r98, %r96, 1;
+	add.s32 %r99, %r97, %r98;             // num_casted
+	.loc	1 1062 25
+	mul.lo.s32 %r100, %r99, 320;
+	sub.s32 %r101, 28, %r99;
+	mad.lo.s32 %r102, %r101, 512, %r100;  // num_tma_bytes
+	add.s64 %rd20, %rd18, 224;
+	.loc	1 1063 25
+	.loc	2 386 5, function_name $L__info_string20, inlined_at 1 1063 25
+	{
+	fence.proxy.async.shared::cta; 
+	}
+	.loc	1 1064 25
+	.loc	2 402 5, function_name $L__info_string5, inlined_at 1 1064 25
+	cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes.L2::cache_hint [%r79], [%rd20], %r102, [%r77], %rd13;
+	.loc	1 1066 25
+	.loc	2 373 5, function_name $L__info_string6, inlined_at 1 1066 25
+	mbarrier.arrive.expect_tx.shared::cta.b64 _, [%r77], %r102;
+$L_R_P_ISSUED:
+	.loc	1 1068 21
+	bar.warp.sync -1;
+	.loc	1 1069 21
+	add.s32 %r103, %r71, 1;
+	rem.u32 %r71, %r103, 3;
+$L_R_P_TOPK_NEXT:
+	add.s32 %r73, %r73, 1;
+	bra.uni $L_R_P_TOPK;
+$L_R_P_TOKEN_NEXT:
+	add.s32 %r72, %r72, 264;
+	bra.uni $L_R_P_TOKEN;
+	// ---------------------------------------------------------------- reduction warps
+$L_R_RED_TOKEN:
+	.loc	1 1075 13
+	setp.ge.s32 %p31, %r72, %r1;
+	@%p31 bra $L_EXIT;
+	.loc	1 1080 17
+	bar.warp.sync -1;
+	mov.f32 %f1, 0f00000000;              // combined_values (one register stands for 16)
+	mov.u32 %r104, 0;
+$L_R_R_TOPK:
+	.loc	1 1083 17
+	setp.ge.s32 %p32, %r104, %r2;
+	@%p32 bra $L_R_R_EPI;
+	.loc	1 1084 39
+	shfl.sync.idx.b32 %r105, %r104, %r104, 31, -1;
+	.loc	1 1085 21
+	setp.lt.s32 %p33, %r105, 0;
+	@%p33 bra $L_R_R_TOPK_NEXT;
+	.loc	1 1087 25
+	.loc	1 17 17, function_name $L__info_string18, inlined_at 1 1087 25
+	.loc	2 107 5, function_name $L__info_string12, inlined_at 1 17 17
+	ld.acquire.gpu.global.s32 %r106, [%rd7];
+	.loc	1 1087 21
+	setp.ne.s32 %p34, %r106, 0;
+	@%p34 bra $L_R_R_TOPK_NEXT;
+	mul.lo.s32 %r107, %r71, 14368;
+	add.s32 %r108, %r63, %r107;           // full_barriers[stage_idx]
+	add.s32 %r109, %r108, 8;              // empty_barriers[stage_idx]
+	add.s32 %r110, %r108, 16;             // tma_ld_buffers[stage_idx]
+	shr.u32 %r111, %r67, %r71;
+	and.b32 %r112, %r111, 1;
+	.loc	1 1091 21
+	.loc	2 357 5, function_name $L__info_string8, inlined_at 1 1091 21
+	{
+	.reg .pred       P1;
+	LAB_WAIT:
+	mbarrier.try_wait.parity.shared::cta.b64 P1, [%r108], %r112, 10000000;
+	@P1 bra DONE;
+	bra     LAB_WAIT;
+	DONE:
+	}
+	shl.b32 %r113, 1, %r71;
+	xor.b32 %r67, %r67, %r113;
+	mul.lo.s32 %r114, %r71, 224;
+	add.s32 %r115, %r65, %r114;           // log_amax_buffers[stage_idx]
+	add.s32 %r116, %r115, 1344;           // cast_info_buffers[stage_idx]
+	shl.b32 %r117, %r60, 2;
+	add.s32 %r118, %r116, %r117;
+	.loc	1 1093 41
+	ld.shared.u32 %r119, [%r118];         // info
+	and.b32 %r120, %r119, 1;              // enable_cast
+	shr.u32 %r121, %r119, 1;              // num_casted_prefix
+	shl.b32 %r122, %r6, 2;
+	add.s32 %r123, %r115, %r122;
+	.loc	1 1103 29
+	ld.shared.f32 %f2, [%r123];           // log_amax_buffers[stage_idx][division_idx]
+	.loc	1 1104 29
+	ld.shared.f32 %f3, [%r123+672];       // log_amin_buffers[stage_idx][division_idx]
+	.loc	1 1096 25
+	mul.lo.s32 %r124, %r121, 320;
+	sub.s32 %r125, %r60, %r121;
+	mad.lo.s32 %r126, %r125, 512, %r124;  // tma_offset
+	add.s32 %r127, %r110, %r126;
+	setp.eq.s32 %p35, %r120, 0;
+	selp.b32 %r128, 16, 10, %p35;
+	mad.lo.s32 %r129, %r6, %r128, %r127;  // ld_buffer
+	// decode_and_accumulate<2> (:673-712), inlined at :1098
+	.loc	1 1099 25
+	.loc	1 675 9, function_name $L__info_string16, inlined_at 1 1099 25
+	@%p35 bra $L_R_R_BF16;
+	.loc	1 1099 25
+	.loc	1 689 25, function_name $L__info_string16, inlined_at 1 1099 25
+	ld.shared.u32 %r130, [%r129];
+	.loc	1 1099 25
+	.loc	1 692 32, function_name $L__info_string16, inlined_at 1 1099 25
+	ld.shared.u32 %r131, [%r129+4];
+	ld.shared.u32 %r132, [%r129+8];
+	.loc	1 1099 25
+	.loc	1 695 46, function_name $L__info_string16, inlined_at 1 1099 25
+	ld.shared.u32 %r133, [%r129+16];
+	.loc	1 1099 25
+	.loc	1 698 21, function_name $L__info_string16, inlined_at 1 1099 25
+	cvt.rn.f32.u32 %f4, %r130;
+	fma.rn.f32 %f1, %f4, %f2, %f1;
+	bra.uni $L_R_R_DECODED;
+$L_R_R_BF16:
+	.loc	1 1099 25
+	.loc	1 707 30, function_name $L__info_string16, inlined_at 1 1099 25
+	ld.shared.v4.u32 {%r134, %r135, %r136, %r137}, [%r129];
+	ld.shared.v4.u32 {%r138, %r139, %r140, %r141}, [%r129+16];
+	.loc	1 1099 25
+	.loc	1 708 13, function_name $L__info_string16, inlined_at 1 1099 25
+	cvt.rn.f32.u32 %f5, %r134;
+	fma.rn.f32 %f1, %f5, %f3, %f1;
+$L_R_R_DECODED:
+	.loc	1 1118 25
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 1118 25
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r142, 1;
+	}
+	.loc	1 1118 25
+	setp.eq.s32 %p36, %r142, 0;
+	@%p36 bra $L_R_R_ARRIVED;
+	.loc	1 1119 25
+	.loc	2 378 5, function_name $L__info_string17, inlined_at 1 1119 25
+	mbarrier.arrive.shared::cta.b64 _, [%r109];
+$L_R_R_ARRIVED:
+	.loc	1 1120 21
+	add.s32 %r143, %r71, 1;
+	rem.u32 %r71, %r143, 3;
+$L_R_R_TOPK_NEXT:
+	add.s32 %r104, %r104, 1;
+	bra.uni $L_R_R_TOPK;
+$L_R_R_EPI:
+	.loc	1 1122 17
+	.loc	2 424 5, function_name $L__info_string7, inlined_at 1 1122 17
+	cp.async.bulk.wait_group 0;
+	shl.b32 %r144, %r60, 10;
+	add.s32 %r145, %r64, %r144;           // tma_st_buffers[decode_warp_idx]
+	shl.b32 %r146, %r6, 5;
+	add.s32 %r147, %r145, %r146;
+	mov.b32 %r148, %f1;
+	.loc	1 1127 21
+	st.shared.u32 [%r147], %r148;
+	st.shared.u32 [%r147+4], %r148;
+	.loc	1 1129 17
+	.loc	2 382 5, function_name $L__info_string10, inlined_at 1 1129 17
+	fence.proxy.async.shared::cta;
+	.loc	1 1130 21
+	.loc	2 321 5, function_name $L__info_string4, inlined_at 1 1130 21
+	{
+	.reg .b32 %rx;
+	.reg .pred %px;
+	elect.sync %rx|%px, -1;
+	@%px mov.s32 %r149, 1;
+	}
+	.loc	1 1130 21
+	setp.eq.s32 %p37, %r149, 0;
+	@%p37 bra $L_R_R_STORED;
+	mul.wide.s32 %rd21, %r72, 14336;
+	add.s64 %rd22, %rd1, %rd21;
+	.loc	1 1131 21
+	.loc	2 414 5, function_name $L__info_string11, inlined_at 1 1131 21
+	cp.async.bulk.global.shared::cta.bulk_group.L2::cache_hint [%rd22], [%r145], 1024, %rd13;
+	.loc	1 1131 21
+	.loc	2 419 5, function_name $L__info_string11, inlined_at 1 1131 21
+	cp.async.bulk.commit_group;
+$L_R_R_STORED:
+	.loc	1 1135 17
+	bar.warp.sync -1;
+	add.s32 %r72, %r72, 264;
+	bra.uni $L_R_RED_TOKEN;
+$L_EXIT:
+	.loc	1 1139 1
+	ret;
+}
+	.file	1 "/model/DeepEP/csrc/kernels/legacy/internode_ll.cu"
+	.file	2 "/model/DeepEP/csrc/kernels/legacy/utils.cuh"
+	.section	.debug_str
+	{
+$L__info_string1:
+.b8 102,49,0
+$L__info_string2:
+.b8 102,50,0
+$L__info_string3:
+.b8 102,51,0
+$L__info_string4:
+.b8 102,52,0
+$L__info_string5:
+.b8 102,53,0
+$L__info_string6:
+.b8 102,54,0
+$L__info_string7:
+.b8 102,55,0
+$L__info_string8:
+.b8 102,56,0
+$L__info_string9:
+.b8 102,57,0
+$L__info_string10:
+.b8 102,49,48,0
+$L__info_string11:
+.b8 102,49,49,0
+$L__info_string12:
+.b8 102,49,50,0
+$L__info_string13:
+.b8 102,49,51,0
+$L__info_string14:
+.b8 102,49,52,0
+$L__info_string15:
+.b8 102,49,53,0
+$L__info_string16:
+.b8 102,49,54,0
+$L__info_string17:
+.b8 102,49,55,0
+$L__info_string18:
+.b8 102,49,56,0
+$L__info_string19:
+.b8 102,49,57,0
+$L__info_string20:
+.b8 102,50,48,0
+	}

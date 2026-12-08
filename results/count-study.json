@@ -1,0 +1,2727 @@
+{
+ "inputs": {
+  "rows": "results/place.jsonl",
+  "checker": "results/checker.jsonl"
+ },
+ "real_entries": 186,
+ "real_files": 34,
+ "dedupe_dropped_entries": {
+  "litmus": 42
+ },
+ "unmapped_files": [],
+ "populations": {
+  "findings": {
+   "entries": 80,
+   "files": 23,
+   "families": 13,
+   "cluster_skipped_entries": 6,
+   "cluster_skipped": 38,
+   "by_suite": {
+    "cutlass": 62,
+    "triton": 8,
+    "tilelang": 4,
+    "bughunt": 6
+   }
+  },
+  "residue-only": {
+   "entries": 0,
+   "files": 0,
+   "families": 0,
+   "cluster_skipped_entries": 0,
+   "cluster_skipped": 0,
+   "by_suite": {
+    "cutlass": 0,
+    "triton": 0,
+    "tilelang": 0,
+    "bughunt": 0
+   }
+  },
+  "clean+owned": {
+   "entries": 31,
+   "files": 8,
+   "families": 4,
+   "cluster_skipped_entries": 0,
+   "cluster_skipped": 0,
+   "by_suite": {
+    "cutlass": 26,
+    "triton": 2,
+    "tilelang": 3,
+    "bughunt": 0
+   }
+  },
+  "clean, pinned only": {
+   "entries": 9,
+   "files": 5,
+   "families": 5,
+   "cluster_skipped_entries": 8,
+   "cluster_skipped": 32,
+   "by_suite": {
+    "cutlass": 8,
+    "triton": 0,
+    "tilelang": 1,
+    "bughunt": 0
+   }
+  },
+  "clean, no fence": {
+   "entries": 66,
+   "files": 11,
+   "families": 8,
+   "cluster_skipped_entries": 7,
+   "cluster_skipped": 19,
+   "by_suite": {
+    "cutlass": 66,
+    "triton": 0,
+    "tilelang": 0,
+    "bughunt": 0
+   }
+  }
+ },
+ "study_a": {
+  "population": "clean+owned",
+  "operation": "optimize",
+  "baseline": "shipped",
+  "by_mode": {
+   "relaxed": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 24,
+    "equal": 7,
+    "dearer": 0,
+    "cost": 1568,
+    "baseline_cost": 3279,
+    "fences": 100,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 30,
+    "guarded": 10,
+    "exact": 31,
+    "with_bound": 31,
+    "accessor": 184,
+    "issuer": 1384,
+    "same-thread": 0,
+    "other": 0
+   },
+   "strict": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 0,
+    "equal": 28,
+    "dearer": 3,
+    "cost": 3296,
+    "baseline_cost": 3279,
+    "fences": 93,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 31,
+    "guarded": 0,
+    "exact": 31,
+    "with_bound": 31,
+    "accessor": 3296,
+    "issuer": 0,
+    "same-thread": 0,
+    "other": 0
+   },
+   "defensive": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 0,
+    "equal": 0,
+    "dearer": 31,
+    "cost": 28366,
+    "baseline_cost": 3279,
+    "fences": 410,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 0,
+    "guarded": 18,
+    "exact": 31,
+    "with_bound": 31,
+    "accessor": 3296,
+    "issuer": 25070,
+    "same-thread": 0,
+    "other": 0
+   },
+   "unweighted": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 0,
+    "equal": 31,
+    "dearer": 0,
+    "cost": 3279,
+    "baseline_cost": 3279,
+    "fences": 93,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 31,
+    "guarded": 0,
+    "exact": 31,
+    "with_bound": 31,
+    "accessor": 3276,
+    "issuer": 3,
+    "same-thread": 0,
+    "other": 0
+   },
+   "at-use": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 7,
+    "equal": 3,
+    "dearer": 21,
+    "cost": 26318,
+    "baseline_cost": 3279,
+    "fences": 413,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 9,
+    "guarded": 18,
+    "exact": 0,
+    "with_bound": 0,
+    "accessor": 0,
+    "issuer": 26318,
+    "same-thread": 0,
+    "other": 0
+   },
+   "at-use+hoist": {
+    "entries": 31,
+    "families": 4,
+    "cheaper": 7,
+    "equal": 3,
+    "dearer": 21,
+    "cost": 26318,
+    "baseline_cost": 3279,
+    "fences": 413,
+    "baseline_fences": 93,
+    "fences_equal_baseline": 9,
+    "guarded": 18,
+    "exact": 0,
+    "with_bound": 0,
+    "accessor": 0,
+    "issuer": 26318,
+    "same-thread": 0,
+    "other": 0
+   }
+  },
+  "by_family": {
+   "CUTLASS Hopper FMHA (ex88)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex88.sm_90a"
+    ],
+    "entries": 24,
+    "baseline_cost": 1836,
+    "baseline_fences": 72,
+    "modes": {
+     "relaxed": {
+      "cost": 891,
+      "fences": 72,
+      "guarded": 0,
+      "cheaper": 21,
+      "equal": 3,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 1836,
+      "fences": 72,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 24,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 24375,
+      "fences": 348,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 24
+     },
+     "unweighted": {
+      "cost": 1836,
+      "fences": 72,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 24,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 23547,
+      "fences": 366,
+      "guarded": 0,
+      "cheaper": 6,
+      "equal": 0,
+      "dearer": 18
+     },
+     "at-use+hoist": {
+      "cost": 23547,
+      "fences": 366,
+      "guarded": 0,
+      "cheaper": 6,
+      "equal": 0,
+      "dearer": 18
+     }
+    }
+   },
+   "CUTLASS Hopper TMA-store GEMM (ours)": {
+    "suite": "cutlass",
+    "files": [
+     "gemm_sm90_coop_c1.sm_90a",
+     "gemm_sm90_pingpong_c1.sm_90a"
+    ],
+    "entries": 2,
+    "baseline_cost": 960,
+    "baseline_fences": 12,
+    "modes": {
+     "relaxed": {
+      "cost": 330,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 2,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 960,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 3120,
+      "fences": 30,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 2
+     },
+     "unweighted": {
+      "cost": 960,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 2400,
+      "fences": 24,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 2
+     },
+     "at-use+hoist": {
+      "cost": 2400,
+      "fences": 24,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 2
+     }
+    }
+   },
+   "Triton persistent matmul": {
+    "suite": "triton",
+    "files": [
+     "matmul_persistent.sm_90a",
+     "matmul_persistent_subtile.sm_90a"
+    ],
+    "entries": 2,
+    "baseline_cost": 480,
+    "baseline_fences": 6,
+    "modes": {
+     "relaxed": {
+      "cost": 344,
+      "fences": 13,
+      "guarded": 10,
+      "cheaper": 1,
+      "equal": 1,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 480,
+      "fences": 6,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 848,
+      "fences": 26,
+      "guarded": 18,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 2
+     },
+     "unweighted": {
+      "cost": 480,
+      "fences": 6,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 368,
+      "fences": 20,
+      "guarded": 18,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 1
+     },
+     "at-use+hoist": {
+      "cost": 368,
+      "fences": 20,
+      "guarded": 18,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 1
+     }
+    }
+   },
+   "TileLang FlashAttention": {
+    "suite": "tilelang",
+    "files": [
+     "fa_fwd.sm_90a",
+     "fa_fwd_causal.sm_90a",
+     "fa_fwd_perf.sm_90a"
+    ],
+    "entries": 3,
+    "baseline_cost": 3,
+    "baseline_fences": 3,
+    "modes": {
+     "relaxed": {
+      "cost": 3,
+      "fences": 3,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 20,
+      "fences": 3,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "defensive": {
+      "cost": 23,
+      "fences": 6,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "unweighted": {
+      "cost": 3,
+      "fences": 3,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 3,
+      "fences": 3,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 3,
+      "fences": 3,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     }
+    }
+   }
+  },
+  "strict_vs_shipped": {
+   "entries": 31,
+   "strict_equal_shipped": 28,
+   "of_them_candidate_extra_shipped": 28,
+   "of_them_cost_equals_lower_bound": 28,
+   "of_them_exact": 28,
+   "strict_dearer": [
+    "fa_fwd.sm_90a main_kernel",
+    "fa_fwd_causal.sm_90a main_kernel",
+    "fa_fwd_perf.sm_90a main_kernel"
+   ],
+   "unweighted_equal_shipped": 31
+  },
+  "one_idiom": {
+   "site": "sm90_epilogue_tma_warpspecialized.hpp:736",
+   "families": {
+    "CUTLASS Hopper FMHA (ex88)": {
+     "wins": 21,
+     "entries": 24,
+     "shipped_fences": 69,
+     "ptx_fences": 69,
+     "at_site": 69,
+     "calls": {
+      "sm90_epilogue_tma_warpspecialized.hpp:864": 48,
+      "sm90_epilogue_tma_warpspecialized.hpp:915": 21
+     },
+     "other_sites": {}
+    },
+    "CUTLASS Hopper TMA-store GEMM (ours)": {
+     "wins": 2,
+     "entries": 2,
+     "shipped_fences": 12,
+     "ptx_fences": 12,
+     "at_site": 12,
+     "calls": {
+      "sm90_epilogue_tma_warpspecialized.hpp:864": 10,
+      "sm90_epilogue_tma_warpspecialized.hpp:915": 2
+     },
+     "other_sites": {}
+    }
+   },
+   "files": {
+    "corpus/out/cutlass/cutlass_ex88.sm_90a.ptx": {
+     "fences": 162,
+     "at_site": 132,
+     "by_site_and_population": {
+      "fmha_collective_bwd_tma_warpspecialized.hpp:776 | findings": 15,
+      "fmha_collective_bwd_tma_warpspecialized.hpp:820 | findings": 15,
+      "sm90_epilogue_tma_warpspecialized.hpp:736 | clean+owned": 72,
+      "sm90_epilogue_tma_warpspecialized.hpp:736 | findings": 60
+     }
+    },
+    "corpus/out/cutlass/gemm_sm90_coop_c1.sm_90a.ptx": {
+     "fences": 4,
+     "at_site": 4,
+     "by_site_and_population": {
+      "sm90_epilogue_tma_warpspecialized.hpp:736 | clean+owned": 4
+     }
+    },
+    "corpus/out/cutlass/gemm_sm90_pingpong_c1.sm_90a.ptx": {
+     "fences": 8,
+     "at_site": 8,
+     "by_site_and_population": {
+      "sm90_epilogue_tma_warpspecialized.hpp:736 | clean+owned": 8
+     }
+    }
+   },
+   "missing_ptx": []
+  },
+  "triton_wins": [
+   {
+    "entry": "matmul_persistent_subtile.sm_90a",
+    "shipped_cost": 320,
+    "shipped_fences": 4,
+    "relaxed_cost": 184,
+    "relaxed_fences": 11,
+    "relaxed_guarded": 10,
+    "at-use_cost": 184,
+    "at-use_fences": 11
+   }
+  ]
+ },
+ "study_b": {
+  "population": "findings",
+  "operation": "repair",
+  "baseline": "at-use",
+  "by_mode": {
+   "relaxed": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 72,
+    "equal": 8,
+    "dearer": 0,
+    "cost": 17512,
+    "baseline_cost": 1495766,
+    "fences": 367,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 8,
+    "guarded": 18,
+    "exact": 80,
+    "with_bound": 80,
+    "accessor": 6933,
+    "issuer": 9741,
+    "same-thread": 0,
+    "other": 838
+   },
+   "strict": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 52,
+    "equal": 0,
+    "dearer": 28,
+    "cost": 36657,
+    "baseline_cost": 1495766,
+    "fences": 223,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 1,
+    "guarded": 6,
+    "exact": 80,
+    "with_bound": 80,
+    "accessor": 31303,
+    "issuer": 5354,
+    "same-thread": 0,
+    "other": 0
+   },
+   "defensive": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 49,
+    "equal": 0,
+    "dearer": 31,
+    "cost": 416764,
+    "baseline_cost": 1495766,
+    "fences": 1577,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 1,
+    "guarded": 76,
+    "exact": 80,
+    "with_bound": 80,
+    "accessor": 36343,
+    "issuer": 380421,
+    "same-thread": 0,
+    "other": 0
+   },
+   "unweighted": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 53,
+    "equal": 7,
+    "dearer": 20,
+    "cost": 28710,
+    "baseline_cost": 1495766,
+    "fences": 169,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 7,
+    "guarded": 0,
+    "exact": 80,
+    "with_bound": 80,
+    "accessor": 22836,
+    "issuer": 5794,
+    "same-thread": 0,
+    "other": 80
+   },
+   "at-use": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 0,
+    "equal": 80,
+    "dearer": 0,
+    "cost": 1495766,
+    "baseline_cost": 1495766,
+    "fences": 4443,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 80,
+    "guarded": 214,
+    "exact": 0,
+    "with_bound": 0,
+    "accessor": 6600,
+    "issuer": 1489166,
+    "same-thread": 0,
+    "other": 0
+   },
+   "at-use+hoist": {
+    "entries": 80,
+    "families": 13,
+    "cheaper": 2,
+    "equal": 78,
+    "dearer": 0,
+    "cost": 1402166,
+    "baseline_cost": 1495766,
+    "fences": 4425,
+    "baseline_fences": 4443,
+    "fences_equal_baseline": 78,
+    "guarded": 214,
+    "exact": 0,
+    "with_bound": 0,
+    "accessor": 6600,
+    "issuer": 1395566,
+    "same-thread": 0,
+    "other": 0
+   }
+  },
+  "by_family": {
+   "CUTLASS Blackwell FMHA (ex77)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex77.sm_100a"
+    ],
+    "entries": 32,
+    "baseline_cost": 1345792,
+    "baseline_fences": 3616,
+    "modes": {
+     "relaxed": {
+      "cost": 5632,
+      "fences": 64,
+      "guarded": 0,
+      "cheaper": 32,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 5632,
+      "fences": 64,
+      "guarded": 0,
+      "cheaper": 32,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 364032,
+      "fences": 864,
+      "guarded": 0,
+      "cheaper": 32,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 5632,
+      "fences": 64,
+      "guarded": 0,
+      "cheaper": 32,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 1345792,
+      "fences": 3616,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 32,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 1345792,
+      "fences": 3616,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 32,
+      "dearer": 0
+     }
+    }
+   },
+   "CUTLASS Blackwell GEMM (ours)": {
+    "suite": "cutlass",
+    "files": [
+     "gemm_sm100_1sm_c1.sm_100a"
+    ],
+    "entries": 1,
+    "baseline_cost": 800,
+    "baseline_fences": 8,
+    "modes": {
+     "relaxed": {
+      "cost": 40,
+      "fences": 1,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 41,
+      "fences": 2,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 381,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 40,
+      "fences": 1,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 800,
+      "fences": 8,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 800,
+      "fences": 8,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     }
+    }
+   },
+   "CUTLASS Blackwell collective-builder GEMMs (ex71)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex71.sm_100a"
+    ],
+    "entries": 5,
+    "baseline_cost": 2400,
+    "baseline_fences": 40,
+    "modes": {
+     "relaxed": {
+      "cost": 200,
+      "fences": 5,
+      "guarded": 0,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 205,
+      "fences": 10,
+      "guarded": 0,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 1805,
+      "fences": 52,
+      "guarded": 0,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 200,
+      "fences": 5,
+      "guarded": 0,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 2400,
+      "fences": 40,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 5,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 2400,
+      "fences": 40,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 5,
+      "dearer": 0
+     }
+    }
+   },
+   "CUTLASS Hopper FMHA (ex88)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex88.sm_90a"
+    ],
+    "entries": 15,
+    "baseline_cost": 798,
+    "baseline_fences": 204,
+    "modes": {
+     "relaxed": {
+      "cost": 390,
+      "fences": 120,
+      "guarded": 0,
+      "cheaper": 15,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 1200,
+      "fences": 15,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 15
+     },
+     "defensive": {
+      "cost": 5470,
+      "fences": 265,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 15
+     },
+     "unweighted": {
+      "cost": 1200,
+      "fences": 15,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 15
+     },
+     "at-use": {
+      "cost": 798,
+      "fences": 204,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 15,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 798,
+      "fences": 204,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 15,
+      "dearer": 0
+     }
+    }
+   },
+   "CUTLASS cp.async mainloop (ex52, #3721)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex52.sm_90a"
+    ],
+    "entries": 6,
+    "baseline_cost": 264,
+    "baseline_fences": 12,
+    "modes": {
+     "relaxed": {
+      "cost": 264,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 6,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 312,
+      "fences": 18,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 6
+     },
+     "defensive": {
+      "cost": 312,
+      "fences": 18,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 6
+     },
+     "unweighted": {
+      "cost": 264,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 6,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 264,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 6,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 264,
+      "fences": 12,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 6,
+      "dearer": 0
+     }
+    }
+   },
+   "CUTLASS mixed-input rs mainloop (ex55)": {
+    "suite": "cutlass",
+    "files": [
+     "cutlass_ex55.sm_90a"
+    ],
+    "entries": 3,
+    "baseline_cost": 1140,
+    "baseline_fences": 33,
+    "modes": {
+     "relaxed": {
+      "cost": 420,
+      "fences": 15,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 2880,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "defensive": {
+      "cost": 8460,
+      "fences": 45,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "unweighted": {
+      "cost": 2880,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "at-use": {
+      "cost": 1140,
+      "fences": 33,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 1140,
+      "fences": 33,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     }
+    }
+   },
+   "Triton fused attention": {
+    "suite": "triton",
+    "files": [
+     "attn_fwd.sm_100a",
+     "attn_fwd.sm_90a",
+     "attn_fwd_causal.sm_100a",
+     "attn_fwd_causal.sm_90a",
+     "attn_fwd_ws.sm_100a"
+    ],
+    "entries": 5,
+    "baseline_cost": 11314,
+    "baseline_fences": 169,
+    "modes": {
+     "relaxed": {
+      "cost": 773,
+      "fences": 22,
+      "guarded": 15,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 1807,
+      "fences": 17,
+      "guarded": 3,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 5274,
+      "fences": 88,
+      "guarded": 44,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 2
+     },
+     "unweighted": {
+      "cost": 1824,
+      "fences": 17,
+      "guarded": 0,
+      "cheaper": 5,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 11314,
+      "fences": 169,
+      "guarded": 163,
+      "cheaper": 0,
+      "equal": 5,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 11314,
+      "fences": 169,
+      "guarded": 163,
+      "cheaper": 0,
+      "equal": 5,
+      "dearer": 0
+     }
+    }
+   },
+   "Triton persistent matmul": {
+    "suite": "triton",
+    "files": [
+     "matmul_persistent.sm_100a",
+     "matmul_persistent_subtile.sm_100a",
+     "matmul_persistent_ws.sm_100a"
+    ],
+    "entries": 3,
+    "baseline_cost": 1364,
+    "baseline_fences": 51,
+    "modes": {
+     "relaxed": {
+      "cost": 131,
+      "fences": 11,
+      "guarded": 3,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 167,
+      "fences": 11,
+      "guarded": 3,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 1123,
+      "fences": 47,
+      "guarded": 32,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 460,
+      "fences": 8,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 1364,
+      "fences": 51,
+      "guarded": 51,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 1364,
+      "fences": 51,
+      "guarded": 51,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     }
+    }
+   },
+   "TileLang #2634 reproducer": {
+    "suite": "tilelang",
+    "files": [
+     "issue2634_sparse.sm_90a"
+    ],
+    "entries": 1,
+    "baseline_cost": 88,
+    "baseline_fences": 13,
+    "modes": {
+     "relaxed": {
+      "cost": 40,
+      "fences": 1,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 400,
+      "fences": 10,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 1
+     },
+     "defensive": {
+      "cost": 432,
+      "fences": 18,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 1
+     },
+     "unweighted": {
+      "cost": 40,
+      "fences": 1,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 88,
+      "fences": 13,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 88,
+      "fences": 13,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     }
+    }
+   },
+   "TileLang FlashAttention": {
+    "suite": "tilelang",
+    "files": [
+     "fa_fwd.sm_100a",
+     "fa_fwd_causal.sm_100a",
+     "fa_fwd_perf.sm_100a"
+    ],
+    "entries": 3,
+    "baseline_cost": 336,
+    "baseline_fences": 156,
+    "modes": {
+     "relaxed": {
+      "cost": 172,
+      "fences": 82,
+      "guarded": 0,
+      "cheaper": 2,
+      "equal": 1,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 420,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 2
+     },
+     "defensive": {
+      "cost": 592,
+      "fences": 91,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 0,
+      "dearer": 3
+     },
+     "unweighted": {
+      "cost": 400,
+      "fences": 6,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 2
+     },
+     "at-use": {
+      "cost": 336,
+      "fences": 156,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 336,
+      "fences": 156,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     }
+    }
+   },
+   "DeepGEMM": {
+    "suite": "bughunt",
+    "files": [
+     "deepgemm_sm90_fp8_1d2d.sm_90a"
+    ],
+    "entries": 1,
+    "baseline_cost": 8810,
+    "baseline_fences": 33,
+    "modes": {
+     "relaxed": {
+      "cost": 880,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 6480,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 7290,
+      "fences": 18,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 6400,
+      "fences": 8,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 8810,
+      "fences": 33,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 8810,
+      "fences": 33,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 1,
+      "dearer": 0
+     }
+    }
+   },
+   "FlashAttention-3": {
+    "suite": "bughunt",
+    "files": [
+     "fa3_fwd_sm90_packgqa_varlen.sm_90a",
+     "fa3_fwd_sm90_pagedkv_varlen.sm_90a"
+    ],
+    "entries": 2,
+    "baseline_cost": 6980,
+    "baseline_fences": 24,
+    "modes": {
+     "relaxed": {
+      "cost": 5250,
+      "fences": 16,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 1,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 5713,
+      "fences": 28,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 1
+     },
+     "defensive": {
+      "cost": 5713,
+      "fences": 28,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 0,
+      "dearer": 1
+     },
+     "unweighted": {
+      "cost": 5250,
+      "fences": 16,
+      "guarded": 0,
+      "cheaper": 1,
+      "equal": 1,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 6980,
+      "fences": 24,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 6980,
+      "fences": 24,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 2,
+      "dearer": 0
+     }
+    }
+   },
+   "ThunderKittens": {
+    "suite": "bughunt",
+    "files": [
+     "tk_mamba2.sm_90a",
+     "tk_rotary.sm_90a"
+    ],
+    "entries": 3,
+    "baseline_cost": 115680,
+    "baseline_fences": 84,
+    "modes": {
+     "relaxed": {
+      "cost": 3320,
+      "fences": 9,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "strict": {
+      "cost": 11400,
+      "fences": 21,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "defensive": {
+      "cost": 15880,
+      "fences": 34,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "unweighted": {
+      "cost": 4120,
+      "fences": 7,
+      "guarded": 0,
+      "cheaper": 3,
+      "equal": 0,
+      "dearer": 0
+     },
+     "at-use": {
+      "cost": 115680,
+      "fences": 84,
+      "guarded": 0,
+      "cheaper": 0,
+      "equal": 3,
+      "dearer": 0
+     },
+     "at-use+hoist": {
+      "cost": 22080,
+      "fences": 66,
+      "guarded": 0,
+      "cheaper": 2,
+      "equal": 1,
+      "dearer": 0
+     }
+    }
+   }
+  },
+  "fence_gap": {
+   "fences": {
+    "unweighted": 169,
+    "strict": 223,
+    "relaxed": 367,
+    "at-use": 4443
+   },
+   "units": {
+    "unweighted": 28710,
+    "strict": 36657,
+    "relaxed": 17512,
+    "at-use": 1495766
+   },
+   "cheapest_units": "relaxed",
+   "ex77": {
+    "fences": {
+     "unweighted": 64,
+     "strict": 64,
+     "relaxed": 64
+    },
+    "units": {
+     "unweighted": 5632,
+     "strict": 5632,
+     "relaxed": 5632
+    },
+    "equal": true
+   }
+  },
+  "without_ex77": {
+   "relaxed": {
+    "entries": 48,
+    "cheaper": 40,
+    "equal": 8,
+    "dearer": 0
+   },
+   "strict": {
+    "entries": 48,
+    "cheaper": 20,
+    "equal": 0,
+    "dearer": 28
+   },
+   "defensive": {
+    "entries": 48,
+    "cheaper": 17,
+    "equal": 0,
+    "dearer": 31
+   },
+   "unweighted": {
+    "entries": 48,
+    "cheaper": 21,
+    "equal": 7,
+    "dearer": 20
+   },
+   "at-use": {
+    "entries": 48,
+    "cheaper": 0,
+    "equal": 48,
+    "dearer": 0
+   },
+   "at-use+hoist": {
+    "entries": 48,
+    "cheaper": 2,
+    "equal": 46,
+    "dearer": 0
+   }
+  },
+  "address_filter": {
+   "by_family": {
+    "CUTLASS Blackwell FMHA (ex77)": {
+     "entries": 32,
+     "at-use_fences": 3616,
+     "relaxed_fences": 64,
+     "checker_targets": 3616,
+     "address_filtered_targets": 3616,
+     "missing_checker_rows": 0
+    },
+    "CUTLASS Blackwell GEMM (ours)": {
+     "entries": 1,
+     "at-use_fences": 8,
+     "relaxed_fences": 1,
+     "checker_targets": 9,
+     "address_filtered_targets": 9,
+     "missing_checker_rows": 0
+    },
+    "CUTLASS Blackwell collective-builder GEMMs (ex71)": {
+     "entries": 5,
+     "at-use_fences": 40,
+     "relaxed_fences": 5,
+     "checker_targets": 65,
+     "address_filtered_targets": 65,
+     "missing_checker_rows": 0
+    },
+    "CUTLASS Hopper FMHA (ex88)": {
+     "entries": 15,
+     "at-use_fences": 204,
+     "relaxed_fences": 120,
+     "checker_targets": 204,
+     "address_filtered_targets": 204,
+     "missing_checker_rows": 0
+    },
+    "CUTLASS cp.async mainloop (ex52, #3721)": {
+     "entries": 6,
+     "at-use_fences": 12,
+     "relaxed_fences": 12,
+     "checker_targets": 96,
+     "address_filtered_targets": 96,
+     "missing_checker_rows": 0
+    },
+    "CUTLASS mixed-input rs mainloop (ex55)": {
+     "entries": 3,
+     "at-use_fences": 33,
+     "relaxed_fences": 15,
+     "checker_targets": 33,
+     "address_filtered_targets": 33,
+     "missing_checker_rows": 0
+    },
+    "Triton fused attention": {
+     "entries": 5,
+     "at-use_fences": 169,
+     "relaxed_fences": 22,
+     "checker_targets": 235,
+     "address_filtered_targets": 62,
+     "missing_checker_rows": 0
+    },
+    "Triton persistent matmul": {
+     "entries": 3,
+     "at-use_fences": 51,
+     "relaxed_fences": 11,
+     "checker_targets": 51,
+     "address_filtered_targets": 27,
+     "missing_checker_rows": 0
+    },
+    "TileLang #2634 reproducer": {
+     "entries": 1,
+     "at-use_fences": 13,
+     "relaxed_fences": 1,
+     "checker_targets": 16,
+     "address_filtered_targets": 16,
+     "missing_checker_rows": 0
+    },
+    "TileLang FlashAttention": {
+     "entries": 3,
+     "at-use_fences": 156,
+     "relaxed_fences": 82,
+     "checker_targets": 156,
+     "address_filtered_targets": 156,
+     "missing_checker_rows": 0
+    },
+    "DeepGEMM": {
+     "entries": 1,
+     "at-use_fences": 33,
+     "relaxed_fences": 9,
+     "checker_targets": 57,
+     "address_filtered_targets": 57,
+     "missing_checker_rows": 0
+    },
+    "FlashAttention-3": {
+     "entries": 2,
+     "at-use_fences": 24,
+     "relaxed_fences": 16,
+     "checker_targets": 86,
+     "address_filtered_targets": 86,
+     "missing_checker_rows": 0
+    },
+    "ThunderKittens": {
+     "entries": 3,
+     "at-use_fences": 84,
+     "relaxed_fences": 9,
+     "checker_targets": 84,
+     "address_filtered_targets": 84,
+     "missing_checker_rows": 0
+    }
+   },
+   "total": {
+    "entries": 80,
+    "at-use_fences": 4443,
+    "relaxed_fences": 367,
+    "checker_targets": 4708,
+    "address_filtered_targets": 4511,
+    "missing_checker_rows": 0
+   },
+   "one_location_only_by_suite": {
+    "bughunt": {
+     "findings": 681,
+     "one_location_only": 0
+    },
+    "cutlass": {
+     "findings": 7744,
+     "one_location_only": 0
+    },
+    "litmus": {
+     "findings": 679,
+     "one_location_only": 28
+    },
+    "synthetic": {
+     "findings": 67,
+     "one_location_only": 31
+    },
+    "tilelang": {
+     "findings": 344,
+     "one_location_only": 160
+    },
+    "triton": {
+     "findings": 393,
+     "one_location_only": 262
+    }
+   }
+  },
+  "bughunt_subset": [
+   {
+    "finding": "CUTLASS ex52 zero-fill -> wgmma (#3721)",
+    "triage": "known-issue, A9",
+    "entries": 6,
+    "files": [
+     "cutlass_ex52.sm_90a"
+    ],
+    "at-use": {
+     "cost": 264,
+     "fences": 12
+    },
+    "relaxed": {
+     "cost": 264,
+     "fences": 12
+    },
+    "strict": {
+     "cost": 312,
+     "fences": 18
+    },
+    "relaxed_vs_at-use": {
+     "entries": 6,
+     "cheaper": 0,
+     "equal": 6,
+     "dearer": 0
+    },
+    "keys": [
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel10GemmGatherIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJSB_llEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE1ELSP_1ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNSA_ILi256EEENSA_ILi8EEEEEENS5_IJS17_SB_EEEEENS5_IJSF_NSA_ILi16EEEEEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJSG_S17_EEENS5_IJSB_SG_EEEEEEEvNS4_8identityES1D_S1M_vS1N_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1Q_21EpilogueGatherScatterINS5_IJlSB_lEEES1U_NS1P_6thread17LinearCombinationISI_Li1EffLNS1V_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEN7example8NoGatherES23_EEEEvNS22_13IndexedGatherIiEES27_EEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel10GemmGatherIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJlSB_lEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE0ELSP_0ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNS5_IJNSA_ILi8EEENSA_ILi32EEEEEES16_EEENS5_IJNS5_IJNSA_ILi256EEESB_EEES17_EEEEENS5_IJS17_SG_EEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJS16_SG_EEENS5_IJSG_SB_EEEEEEEvNS4_8identityES1F_S1O_vS1P_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1S_21EpilogueGatherScatterINS5_IJSB_llEEES1W_NS1R_6thread17LinearCombinationISI_Li1EffLNS1X_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEN7example13IndexedGatherIiEES26_EEEEvNS24_8NoGatherES26_EEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel10GemmGatherIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJlSB_lEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE0ELSP_0ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNS5_IJNSA_ILi8EEENSA_ILi32EEEEEES16_EEENS5_IJNS5_IJNSA_ILi256EEESB_EEES17_EEEEENS5_IJS17_SG_EEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJS16_SG_EEENS5_IJSG_SB_EEEEEEEvNS4_8identityES1F_S1O_vS1P_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1S_21EpilogueGatherScatterISJ_SJ_NS1R_6thread17LinearCombinationISI_Li1EffLNS1W_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEN7example13IndexedGatherIiEES25_EEEEvS25_NS23_8NoGatherEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJSB_llEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE1ELSP_1ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNSA_ILi256EEENSA_ILi8EEEEEENS5_IJS17_SB_EEEEENS5_IJSF_NSA_ILi16EEEEEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJSG_S17_EEENS5_IJSB_SG_EEEEEEEvNS4_8identityES1D_S1M_vS1N_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1Q_15DefaultEpilogueISI_NS5_IJlSB_lEEES1U_NS1P_6thread17LinearCombinationISI_Li1EffLNS1V_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEEEEEvvEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJlSB_lEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE0ELSP_0ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNS5_IJNSA_ILi8EEENSA_ILi32EEEEEES16_EEENS5_IJNS5_IJNSA_ILi256EEESB_EEES17_EEEEENS5_IJS17_SG_EEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJS16_SG_EEENS5_IJSG_SB_EEEEEEEvNS4_8identityES1F_S1O_vS1P_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1S_15DefaultEpilogueISI_NS5_IJSB_llEEES1W_NS1R_6thread17LinearCombinationISI_Li1EffLNS1X_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEEEEEvvEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex52.sm_90a.ptx",
+      "_ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiiiiEEENS1_10collective13CollectiveMmaINS1_38MainloopSm90CpAsyncGmmaWarpSpecializedILi7ENS5_IJNS4_1CILi1EEESB_SB_EEENS1_28KernelCpAsyncWarpSpecializedEEENS5_IJNSA_ILi128EEESF_NSA_ILi64EEEEEENS_6half_tENS5_IJlSB_lEEESI_SJ_NS4_8TiledMMAINS4_8MMA_AtomIJNS4_4SM904GMMA26MMA_64x128x16_F32F16F16_SSILNSN_5MajorE0ELSP_0ELNSN_7ScaleInE1ELSQ_1EEEEEENS4_6LayoutISC_NS5_IJNSA_ILi0EEESU_SU_EEEEENS5_IJNS4_10UnderscoreESX_SX_EEEEENS4_9TiledCopyINS4_9Copy_AtomIJNS4_31SM80_CP_ASYNC_CACHEALWAYS_ZFILLINS_9uint128_tES13_EESI_EEENST_INS5_IJNS5_IJNSA_ILi8EEENSA_ILi32EEEEEES16_EEENS5_IJNS5_IJNSA_ILi256EEESB_EEES17_EEEEENS5_IJS17_SG_EEEEENS4_14ComposedLayoutINS4_7SwizzleILi3ELi4ELi3EEENS4_18smem_ptr_flag_bitsILi16EEENST_INS5_IJS16_SG_EEENS5_IJSG_SB_EEEEEEEvNS4_8identityES1F_S1O_vS1P_EENS_8epilogue10collective6detail29Sm90TmaWarpSpecializedAdapterINS1S_15DefaultEpilogueISI_SJ_SJ_NS1R_6thread17LinearCombinationISI_Li1EffLNS1W_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESI_EENS1_15EpilogueDefaultEEEEEvvEEEEvNT_6ParamsE"
+     ]
+    ]
+   },
+   {
+    "finding": "TileLang #2634 sparse reproducer",
+    "triage": "known-issue, A28/A29",
+    "entries": 1,
+    "files": [
+     "issue2634_sparse.sm_90a"
+    ],
+    "at-use": {
+     "cost": 88,
+     "fences": 13
+    },
+    "relaxed": {
+     "cost": 40,
+     "fences": 1
+    },
+    "strict": {
+     "cost": 400,
+     "fences": 10
+    },
+    "relaxed_vs_at-use": {
+     "entries": 1,
+     "cheaper": 1,
+     "equal": 0,
+     "dearer": 0
+    },
+    "keys": [
+     [
+      "corpus/out/tilelang/issue2634_sparse.sm_90a.ptx",
+      "main_kernel"
+     ]
+    ]
+   },
+   {
+    "finding": "CUTLASS ex77 correction_empty -> TMA store",
+    "triage": "candidate, A2",
+    "entries": 32,
+    "files": [
+     "cutlass_ex77.sm_100a"
+    ],
+    "at-use": {
+     "cost": 1345792,
+     "fences": 3616
+    },
+    "relaxed": {
+     "cost": 5632,
+     "fences": 64
+    },
+    "strict": {
+     "cost": 5632,
+     "fences": 64
+    },
+    "relaxed_vs_at-use": {
+     "entries": 32,
+     "cheaper": 32,
+     "equal": 0,
+     "dearer": 0
+    },
+    "keys": [
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_10CausalMaskILb0EEENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESS_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_10CausalMaskILb0EEENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESS_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_10CausalMaskILb1EEENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESS_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_10CausalMaskILb1EEENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESS_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_12ResidualMaskENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_12ResidualMaskENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_6NoMaskENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEENSD_ILi64EEEEEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSI_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESN_NS6_6NoMaskENS5_IJNSD_ILi2EEESI_SI_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SG_SF_EEESJ_NS5_IJSI_S9_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_10CausalMaskILb0EEENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_10CausalMaskILb0EEENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_10CausalMaskILb1EEENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_10CausalMaskILb1EEENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_12ResidualMaskENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_12ResidualMaskENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_6NoMaskENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJNS1_10collective14VariableLengthES7_iNS5_IJNS5_IJiiEEEiEEEEEENS6_38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSD_ILi128EEESF_EEENS5_IJiNSD_ILi1EEES9_EEENS5_IJiSH_NS5_IJNS5_IJNSD_ILi0EEEiEEEiEEEEEESM_NS6_6NoMaskENS5_IJNSD_ILi2EEESH_SH_EEENSD_ILb0EEEEENS6_38Sm100FmhaFwdEpilogueTmaWarpspecializedISC_fNS5_IJSF_SF_SF_EEESI_NS5_IJSH_S9_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_10CausalMaskILb1EEENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESR_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_10CausalMaskILb1EEENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESR_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_12ResidualMaskENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_12ResidualMaskENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_6NoMaskENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEENSC_ILi64EEEEEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSH_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESM_NS9_6NoMaskENS5_IJNSC_ILi2EEESH_SH_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SF_SE_EEESI_NS5_IJSH_S7_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb0EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb1EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_10CausalMaskILb1EEENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESQ_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_12ResidualMaskENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESP_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_12ResidualMaskENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESP_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_6NoMaskENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESP_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ],
+     [
+      "corpus/out/cutlass/cutlass_ex77.sm_100a.ptx",
+      "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_6NoMaskENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESP_EENS2_23PersistentTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE"
+     ]
+    ]
+   },
+   {
+    "finding": "TileLang FA sm_100a ldmatrix -> TMA reload",
+    "triage": "candidate, A23/A25",
+    "entries": 3,
+    "files": [
+     "fa_fwd.sm_100a",
+     "fa_fwd_causal.sm_100a",
+     "fa_fwd_perf.sm_100a"
+    ],
+    "at-use": {
+     "cost": 336,
+     "fences": 156
+    },
+    "relaxed": {
+     "cost": 172,
+     "fences": 82
+    },
+    "strict": {
+     "cost": 420,
+     "fences": 9
+    },
+    "relaxed_vs_at-use": {
+     "entries": 3,
+     "cheaper": 2,
+     "equal": 1,
+     "dearer": 0
+    },
+    "keys": [
+     [
+      "corpus/out/tilelang/fa_fwd.sm_100a.ptx",
+      "main_kernel"
+     ],
+     [
+      "corpus/out/tilelang/fa_fwd_causal.sm_100a.ptx",
+      "main_kernel"
+     ],
+     [
+      "corpus/out/tilelang/fa_fwd_perf.sm_100a.ptx",
+      "main_kernel"
+     ]
+    ]
+   },
+   {
+    "finding": "ThunderKittens rotary ldmatrix -> TMA reload",
+    "triage": "candidate, bughunt.md",
+    "entries": 2,
+    "files": [
+     "tk_rotary.sm_90a"
+    ],
+    "at-use": {
+     "cost": 103200,
+     "fences": 42
+    },
+    "relaxed": {
+     "cost": 2400,
+     "fences": 6
+    },
+    "strict": {
+     "cost": 3200,
+     "fences": 4
+    },
+    "relaxed_vs_at-use": {
+     "entries": 2,
+     "cheaper": 2,
+     "equal": 0,
+     "dearer": 0
+    },
+    "keys": [
+     [
+      "corpus/out/bughunt/tk_rotary.sm_90a.ptx",
+      "_ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi128EEEEvNT_6layout7globalsE"
+     ],
+     [
+      "corpus/out/bughunt/tk_rotary.sm_90a.ptx",
+      "_ZN7kittens9prototype4lcsf6kernelI15rotary_templateILi64EEEEvNT_6layout7globalsE"
+     ]
+    ]
+   }
+  ]
+ },
+ "run_time": {
+  "rows": 10464,
+  "time_s_median": 0.0035,
+  "time_s_max": 3.2144,
+  "time_s_max_row": {
+   "key": "cutlass/cutlass_ex77.sm_100a",
+   "entry": "_ZN7cutlass13device_kernelINS_4fmha6kernel36Sm100FmhaFwdKernelTmaWarpspecializedIN4cute5tupleIJiiiNS5_IJNS5_IJiiEEEiEEEEEENS1_10collective38Sm100FmhaFwdMainloopTmaWarpspecializedINS_6half_tEffNS5_IJNS4_1CILi256EEENSC_ILi128EEESE_EEENS5_IJiNSC_ILi1EEES7_EEENS5_IJiSG_NS5_IJNS5_IJNSC_ILi0EEEiEEEiEEEEEESL_NS9_6NoMaskENS5_IJNSC_ILi2EEESG_SG_EEENSC_ILb0EEEEENS9_38Sm100FmhaFwdEpilogueTmaWarpspecializedISB_fNS5_IJSE_SE_SE_EEESH_NS5_IJSG_S7_EEESP_EENS2_23IndividualTileSchedulerENS2_41Sm100FmhaCtxKernelWarpspecializedScheduleEEEEEvNT_6ParamsE",
+   "operation": "optimize",
+   "mode": "defensive"
+  },
+  "slowest_file": {
+   "key": "cutlass/cutlass_ex77.sm_100a",
+   "entries": 45,
+   "seconds": 1606.47,
+   "peak_rss_mb": 3294.1,
+   "ptxas_s": 1285.11,
+   "ptxas_share": 0.8
+  },
+  "gate": {
+   "files": 84,
+   "rows": 10464,
+   "seconds": 2942.5,
+   "peak_rss_mb": 3294.1,
+   "ptxas_runs": 472
+  }
+ },
+ "constructed": {
+  "litmus": {
+   "repair": {
+    "entries": 636,
+    "with_new_fence": 387,
+    "shipped": 0,
+    "modes": {
+     "relaxed": {
+      "cost": 94689,
+      "fences": 455
+     },
+     "strict": {
+      "cost": 159504,
+      "fences": 682
+     },
+     "defensive": {
+      "cost": 244128,
+      "fences": 1393
+     },
+     "unweighted": {
+      "cost": 97953,
+      "fences": 431
+     },
+     "at-use": {
+      "cost": 97953,
+      "fences": 431
+     },
+     "at-use+hoist": {
+      "cost": 97953,
+      "fences": 431
+     }
+    }
+   },
+   "optimize": {
+    "entries": 636,
+    "with_new_fence": 421,
+    "shipped": 39325,
+    "modes": {
+     "relaxed": {
+      "cost": 116227,
+      "fences": 864
+     },
+     "strict": {
+      "cost": 189924,
+      "fences": 1139
+     },
+     "defensive": {
+      "cost": 279081,
+      "fences": 1878
+     },
+     "unweighted": {
+      "cost": 117150,
+      "fences": 862
+     },
+     "at-use": {
+      "cost": 1093189,
+      "fences": 864
+     },
+     "at-use+hoist": {
+      "cost": 130117,
+      "fences": 864
+     }
+    }
+   }
+  },
+  "synthetic": {
+   "repair": {
+    "entries": 8,
+    "with_new_fence": 4,
+    "shipped": 0,
+    "modes": {
+     "relaxed": {
+      "cost": 180,
+      "fences": 18
+     },
+     "strict": {
+      "cost": 496,
+      "fences": 16
+     },
+     "defensive": {
+      "cost": 916,
+      "fences": 58
+     },
+     "unweighted": {
+      "cost": 284,
+      "fences": 14
+     },
+     "at-use": {
+      "cost": 240,
+      "fences": 24
+     },
+     "at-use+hoist": {
+      "cost": 240,
+      "fences": 24
+     }
+    }
+   },
+   "optimize": {
+    "entries": 8,
+    "with_new_fence": 8,
+    "shipped": 556,
+    "modes": {
+     "relaxed": {
+      "cost": 480,
+      "fences": 48
+     },
+     "strict": {
+      "cost": 992,
+      "fences": 32
+     },
+     "defensive": {
+      "cost": 1472,
+      "fences": 80
+     },
+     "unweighted": {
+      "cost": 944,
+      "fences": 32
+     },
+     "at-use": {
+      "cost": 720,
+      "fences": 72
+     },
+     "at-use+hoist": {
+      "cost": 720,
+      "fences": 72
+     }
+    }
+   }
+  }
+ },
+ "consistency": {
+  "totals": {
+   "bughunt": {
+    "repair": {
+     "relaxed": {
+      "entries": 6,
+      "cost": 9450,
+      "shipped": 0,
+      "fences": 34,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "strict": {
+      "entries": 6,
+      "cost": 23593,
+      "shipped": 0,
+      "fences": 58,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "defensive": {
+      "entries": 6,
+      "cost": 28883,
+      "shipped": 0,
+      "fences": 80,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "unweighted": {
+      "entries": 6,
+      "cost": 15770,
+      "shipped": 0,
+      "fences": 31,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "at-use": {
+      "entries": 6,
+      "cost": 131470,
+      "shipped": 0,
+      "fences": 141,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "at-use+hoist": {
+      "entries": 6,
+      "cost": 37870,
+      "shipped": 0,
+      "fences": 123,
+      "guarded": 0,
+      "entries_with_fence": 6
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 6,
+      "cost": 10260,
+      "shipped": 35520,
+      "fences": 33,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "strict": {
+      "entries": 6,
+      "cost": 23913,
+      "shipped": 35520,
+      "fences": 62,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "defensive": {
+      "entries": 6,
+      "cost": 30403,
+      "shipped": 35520,
+      "fences": 87,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "unweighted": {
+      "entries": 6,
+      "cost": 15850,
+      "shipped": 35520,
+      "fences": 32,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "at-use": {
+      "entries": 6,
+      "cost": 166670,
+      "shipped": 35520,
+      "fences": 157,
+      "guarded": 0,
+      "entries_with_fence": 6
+     },
+     "at-use+hoist": {
+      "entries": 6,
+      "cost": 41870,
+      "shipped": 35520,
+      "fences": 133,
+      "guarded": 0,
+      "entries_with_fence": 6
+     }
+    }
+   },
+   "cutlass": {
+    "repair": {
+     "relaxed": {
+      "entries": 162,
+      "cost": 6946,
+      "shipped": 0,
+      "fences": 217,
+      "guarded": 0,
+      "entries_with_fence": 62
+     },
+     "strict": {
+      "entries": 162,
+      "cost": 10313,
+      "shipped": 0,
+      "fences": 122,
+      "guarded": 0,
+      "entries_with_fence": 65
+     },
+     "defensive": {
+      "entries": 162,
+      "cost": 409842,
+      "shipped": 0,
+      "fences": 1605,
+      "guarded": 0,
+      "entries_with_fence": 95
+     },
+     "unweighted": {
+      "entries": 162,
+      "cost": 10216,
+      "shipped": 0,
+      "fences": 106,
+      "guarded": 0,
+      "entries_with_fence": 62
+     },
+     "at-use": {
+      "entries": 162,
+      "cost": 1351194,
+      "shipped": 0,
+      "fences": 3913,
+      "guarded": 0,
+      "entries_with_fence": 62
+     },
+     "at-use+hoist": {
+      "entries": 162,
+      "cost": 1351194,
+      "shipped": 0,
+      "fences": 3913,
+      "guarded": 0,
+      "entries_with_fence": 62
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 162,
+      "cost": 20185,
+      "shipped": 17900,
+      "fences": 499,
+      "guarded": 0,
+      "entries_with_fence": 85
+     },
+     "strict": {
+      "entries": 162,
+      "cost": 25397,
+      "shipped": 17900,
+      "fences": 404,
+      "guarded": 0,
+      "entries_with_fence": 65
+     },
+     "defensive": {
+      "entries": 162,
+      "cost": 424926,
+      "shipped": 17900,
+      "fences": 1887,
+      "guarded": 0,
+      "entries_with_fence": 95
+     },
+     "unweighted": {
+      "entries": 162,
+      "cost": 25300,
+      "shipped": 17900,
+      "fences": 388,
+      "guarded": 0,
+      "entries_with_fence": 62
+     },
+     "at-use": {
+      "entries": 162,
+      "cost": 1398845,
+      "shipped": 17900,
+      "fences": 4923,
+      "guarded": 0,
+      "entries_with_fence": 88
+     },
+     "at-use+hoist": {
+      "entries": 162,
+      "cost": 1398845,
+      "shipped": 17900,
+      "fences": 4923,
+      "guarded": 0,
+      "entries_with_fence": 88
+     }
+    }
+   },
+   "litmus": {
+    "repair": {
+     "relaxed": {
+      "entries": 678,
+      "cost": 94689,
+      "shipped": 0,
+      "fences": 455,
+      "guarded": 0,
+      "entries_with_fence": 387
+     },
+     "strict": {
+      "entries": 678,
+      "cost": 159504,
+      "shipped": 0,
+      "fences": 682,
+      "guarded": 0,
+      "entries_with_fence": 425
+     },
+     "defensive": {
+      "entries": 678,
+      "cost": 244128,
+      "shipped": 0,
+      "fences": 1393,
+      "guarded": 0,
+      "entries_with_fence": 520
+     },
+     "unweighted": {
+      "entries": 678,
+      "cost": 97953,
+      "shipped": 0,
+      "fences": 431,
+      "guarded": 0,
+      "entries_with_fence": 387
+     },
+     "at-use": {
+      "entries": 678,
+      "cost": 97953,
+      "shipped": 0,
+      "fences": 431,
+      "guarded": 0,
+      "entries_with_fence": 387
+     },
+     "at-use+hoist": {
+      "entries": 678,
+      "cost": 97953,
+      "shipped": 0,
+      "fences": 431,
+      "guarded": 0,
+      "entries_with_fence": 387
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 678,
+      "cost": 116227,
+      "shipped": 39325,
+      "fences": 864,
+      "guarded": 0,
+      "entries_with_fence": 421
+     },
+     "strict": {
+      "entries": 678,
+      "cost": 189924,
+      "shipped": 39325,
+      "fences": 1139,
+      "guarded": 0,
+      "entries_with_fence": 425
+     },
+     "defensive": {
+      "entries": 678,
+      "cost": 279081,
+      "shipped": 39325,
+      "fences": 1878,
+      "guarded": 0,
+      "entries_with_fence": 520
+     },
+     "unweighted": {
+      "entries": 678,
+      "cost": 117150,
+      "shipped": 39325,
+      "fences": 862,
+      "guarded": 0,
+      "entries_with_fence": 391
+     },
+     "at-use": {
+      "entries": 678,
+      "cost": 1093189,
+      "shipped": 39325,
+      "fences": 864,
+      "guarded": 0,
+      "entries_with_fence": 493
+     },
+     "at-use+hoist": {
+      "entries": 678,
+      "cost": 130117,
+      "shipped": 39325,
+      "fences": 864,
+      "guarded": 0,
+      "entries_with_fence": 493
+     }
+    }
+   },
+   "synthetic": {
+    "repair": {
+     "relaxed": {
+      "entries": 8,
+      "cost": 180,
+      "shipped": 0,
+      "fences": 18,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "strict": {
+      "entries": 8,
+      "cost": 496,
+      "shipped": 0,
+      "fences": 16,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "defensive": {
+      "entries": 8,
+      "cost": 916,
+      "shipped": 0,
+      "fences": 58,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "unweighted": {
+      "entries": 8,
+      "cost": 284,
+      "shipped": 0,
+      "fences": 14,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use": {
+      "entries": 8,
+      "cost": 240,
+      "shipped": 0,
+      "fences": 24,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use+hoist": {
+      "entries": 8,
+      "cost": 240,
+      "shipped": 0,
+      "fences": 24,
+      "guarded": 0,
+      "entries_with_fence": 4
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 8,
+      "cost": 480,
+      "shipped": 556,
+      "fences": 48,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "strict": {
+      "entries": 8,
+      "cost": 992,
+      "shipped": 556,
+      "fences": 32,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "defensive": {
+      "entries": 8,
+      "cost": 1472,
+      "shipped": 556,
+      "fences": 80,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "unweighted": {
+      "entries": 8,
+      "cost": 944,
+      "shipped": 556,
+      "fences": 32,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use": {
+      "entries": 8,
+      "cost": 720,
+      "shipped": 556,
+      "fences": 72,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "at-use+hoist": {
+      "entries": 8,
+      "cost": 720,
+      "shipped": 556,
+      "fences": 72,
+      "guarded": 0,
+      "entries_with_fence": 8
+     }
+    }
+   },
+   "tilelang": {
+    "repair": {
+     "relaxed": {
+      "entries": 8,
+      "cost": 212,
+      "shipped": 0,
+      "fences": 83,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "strict": {
+      "entries": 8,
+      "cost": 1160,
+      "shipped": 0,
+      "fences": 30,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "defensive": {
+      "entries": 8,
+      "cost": 1396,
+      "shipped": 0,
+      "fences": 128,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "unweighted": {
+      "entries": 8,
+      "cost": 440,
+      "shipped": 0,
+      "fences": 7,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use": {
+      "entries": 8,
+      "cost": 424,
+      "shipped": 0,
+      "fences": 169,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use+hoist": {
+      "entries": 8,
+      "cost": 424,
+      "shipped": 0,
+      "fences": 169,
+      "guarded": 0,
+      "entries_with_fence": 4
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 8,
+      "cost": 218,
+      "shipped": 6,
+      "fences": 89,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "strict": {
+      "entries": 8,
+      "cost": 1160,
+      "shipped": 6,
+      "fences": 30,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "defensive": {
+      "entries": 8,
+      "cost": 1402,
+      "shipped": 6,
+      "fences": 134,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "unweighted": {
+      "entries": 8,
+      "cost": 446,
+      "shipped": 6,
+      "fences": 13,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use": {
+      "entries": 8,
+      "cost": 430,
+      "shipped": 6,
+      "fences": 175,
+      "guarded": 0,
+      "entries_with_fence": 4
+     },
+     "at-use+hoist": {
+      "entries": 8,
+      "cost": 430,
+      "shipped": 6,
+      "fences": 175,
+      "guarded": 0,
+      "entries_with_fence": 4
+     }
+    }
+   },
+   "triton": {
+    "repair": {
+     "relaxed": {
+      "entries": 10,
+      "cost": 904,
+      "shipped": 0,
+      "fences": 33,
+      "guarded": 18,
+      "entries_with_fence": 8
+     },
+     "strict": {
+      "entries": 10,
+      "cost": 1974,
+      "shipped": 0,
+      "fences": 28,
+      "guarded": 6,
+      "entries_with_fence": 8
+     },
+     "defensive": {
+      "entries": 10,
+      "cost": 6765,
+      "shipped": 0,
+      "fences": 155,
+      "guarded": 94,
+      "entries_with_fence": 10
+     },
+     "unweighted": {
+      "entries": 10,
+      "cost": 2284,
+      "shipped": 0,
+      "fences": 25,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "at-use": {
+      "entries": 10,
+      "cost": 12678,
+      "shipped": 0,
+      "fences": 220,
+      "guarded": 214,
+      "entries_with_fence": 8
+     },
+     "at-use+hoist": {
+      "entries": 10,
+      "cost": 12678,
+      "shipped": 0,
+      "fences": 220,
+      "guarded": 214,
+      "entries_with_fence": 8
+     }
+    },
+    "optimize": {
+     "relaxed": {
+      "entries": 10,
+      "cost": 1836,
+      "shipped": 1500,
+      "fences": 79,
+      "guarded": 50,
+      "entries_with_fence": 9
+     },
+     "strict": {
+      "entries": 10,
+      "cost": 3298,
+      "shipped": 1500,
+      "fences": 52,
+      "guarded": 6,
+      "entries_with_fence": 8
+     },
+     "defensive": {
+      "entries": 10,
+      "cost": 8089,
+      "shipped": 1500,
+      "fences": 179,
+      "guarded": 94,
+      "entries_with_fence": 10
+     },
+     "unweighted": {
+      "entries": 10,
+      "cost": 3680,
+      "shipped": 1500,
+      "fences": 47,
+      "guarded": 0,
+      "entries_with_fence": 8
+     },
+     "at-use": {
+      "entries": 10,
+      "cost": 13046,
+      "shipped": 1500,
+      "fences": 240,
+      "guarded": 232,
+      "entries_with_fence": 10
+     },
+     "at-use+hoist": {
+      "entries": 10,
+      "cost": 13046,
+      "shipped": 1500,
+      "fences": 240,
+      "guarded": 232,
+      "entries_with_fence": 10
+     }
+    }
+   }
+  },
+  "summary_found": true,
+  "compared": 432,
+  "equal": true,
+  "mismatches": []
+ }
+}

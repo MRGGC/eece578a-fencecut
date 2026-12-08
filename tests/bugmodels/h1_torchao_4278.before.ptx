@@ -1,0 +1,505 @@
+//
+// PTX model of torchao PR #4278, BEFORE (parent 00ef369), hand-written (plan p8 Part 2).
+// File torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu (.file 1) and its ptx.cuh
+// (.file 2). Two entries, one per kernel; `.loc` lines are the parent commit's lines.
+//
+// Simple kernel (:645-817): thread 0 bookkeeping (st :95/:97 in find_group, inlined at :675)
+// -> bar :100 -> all read (:106/:110); early exit (:686); thread 0 st :695-697 -> bar :700 -> all
+// read (:701-703); every thread st.shared :783 -> __syncthreads :788 -> fence :789 (every thread)
+// -> thread 0 TMA store (ptx.cuh:116 inlined at :806) -> commit :812 -> wait_group :816.
+//
+// Pipelined kernel (:160-394), the CHUNKS_PER_TB > 1 shape: find_group (inlined at :190), thread 0
+// st :210-212 -> bar :215; initialize_barriers (:232: mbarrier.init, fence, bar); loop over chunks:
+// load_chunk (:378; for chunk >= 2: wait_group.read :254, bar :255; thread 0 TMA load + expect_tx,
+// others mbarrier.arrive, :267) then process_chunk(chunk-1) (:381); after the loop
+// process_chunk(last) (:387); wait_group :390; destroy_barriers :393. process_chunk: mbarrier wait
+// :287, fence :291, ld.shared :301 (the TMA-loaded tile), bar :304, st.shared :314 (scatter),
+// bar :319, fence :322, thread 0 TMA stores (ptx.cuh:116 inlined at :352), commit :358.
+// process_chunk is inlined twice in the real code (:381 in the loop, :387 after it); the model has
+// one copy, entered from the loop and once more after it with a flag (%p17) that exits to the tail.
+// The merged copy adds only paths that exist anyway (process -> next load_chunk) or that pass no
+// sink (process -> tail). Frames inside the lambdas are given as plain .cu lines (the real PTX
+// adds one more inlined_at level, :381/:387 or :378); the matchers match any frame.
+// Thread 0 is the only issuer (TMA load, expect_tx, TMA stores, mbarrier.init/inval); the model
+// keeps the real predicates (tid == 0, row/col validity, rows_remaining) as separate branches.
+//
+.version 8.5
+.target sm_90a
+.address_size 64
+
+.shared .align 4 .b8 smem_group_data_s[256];
+.shared .align 128 .b8 smem_chunk_buffer[8192];
+.shared .align 4 .u32 s_in_start_s;
+.shared .align 4 .u32 s_in_end_s;
+.shared .align 4 .u32 s_out_start_s;
+
+.shared .align 4 .b8 smem_group_data_p[256];
+.shared .align 128 .b8 smem_buffers[16384];
+.shared .align 4 .u32 s_in_start_p;
+.shared .align 4 .u32 s_in_end_p;
+.shared .align 4 .u32 s_out_start_p;
+.shared .align 8 .b64 mbar[2];
+
+.visible .entry _Z34mx_blocked_layout_2d_simple_kernelILi64EEvPKhiiPKiPhii(
+	.param .u64 s_in,
+	.param .u32 s_rows,
+	.param .u32 s_cols,
+	.param .u64 s_offs,
+	.param .u64 s_out,
+	.param .u32 s_stride,
+	.param .u32 s_ngroups
+)
+{
+	.reg .pred %p<16>;
+	.reg .b32 %r<64>;
+	.reg .b64 %rd<16>;
+
+	ld.param.u64 %rd1, [s_in];
+	ld.param.u64 %rd2, [s_offs];
+	ld.param.u64 %rd3, [s_out];
+	ld.param.u32 %r1, [s_ngroups];
+	ld.param.u32 %r2, [s_cols];
+	cvta.to.global.u64 %rd4, %rd2;
+	mov.u32 %r3, %tid.x;
+	setp.ne.s32 %p1, %r3, 0;
+	mov.u32 %r4, smem_group_data_s;
+	mov.u32 %r5, smem_chunk_buffer;
+	mov.u32 %r6, %ctaid.y;
+	.loc	1 675 5
+	.loc	1 87 5, function_name $L__info_string1, inlined_at 1 675 5
+	@%p1 bra $L_S_SYNC100;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u64 %rd5, %rd4;
+$L_S_G:
+	.loc	1 675 5
+	.loc	1 92 9, function_name $L__info_string1, inlined_at 1 675 5
+	ld.global.u32 %r12, [%rd5];
+	add.s32 %r13, %r12, 127;
+	shr.s32 %r14, %r13, 7;
+	shl.b32 %r15, %r10, 2;
+	add.s32 %r16, %r4, %r15;
+	.loc	1 675 5
+	.loc	1 95 13, function_name $L__info_string1, inlined_at 1 675 5
+	st.shared.u32 [%r16], %r14;
+	add.s32 %r11, %r11, %r14;
+	.loc	1 675 5
+	.loc	1 97 13, function_name $L__info_string1, inlined_at 1 675 5
+	st.shared.u32 [%r16+128], %r11;
+	add.s32 %r10, %r10, 1;
+	add.s64 %rd5, %rd5, 4;
+	setp.lt.s32 %p2, %r10, %r1;
+	@%p2 bra $L_S_G;
+$L_S_SYNC100:
+	.loc	1 675 5
+	.loc	1 100 5, function_name $L__info_string1, inlined_at 1 675 5
+	bar.sync 0;
+	mov.u32 %r17, 0;
+	mov.u32 %r18, %r4;
+$L_S_SEARCH:
+	.loc	1 675 5
+	.loc	1 106 27, function_name $L__info_string1, inlined_at 1 675 5
+	ld.shared.u32 %r19, [%r18+128];
+	setp.lt.s32 %p3, %r6, %r19;
+	@%p3 bra $L_S_FOUND;
+	add.s32 %r17, %r17, 1;
+	add.s32 %r18, %r18, 4;
+	setp.lt.s32 %p4, %r17, %r1;
+	@%p4 bra $L_S_SEARCH;
+	bra.uni $L_S_RET;
+$L_S_FOUND:
+	.loc	1 675 5
+	.loc	1 110 41, function_name $L__info_string1, inlined_at 1 675 5
+	ld.shared.u32 %r20, [%r18];
+	sub.s32 %r21, %r20, %r6;
+	.loc	1 686 5
+	setp.lt.s32 %p5, %r21, 1;
+	@%p5 bra $L_S_RET;
+	.loc	1 694 5
+	@%p1 bra $L_S_SYNC700;
+	.loc	1 695 9
+	ld.global.u32 %r22, [%rd4];
+	mov.u32 %r23, s_in_start_s;
+	st.shared.u32 [%r23], %r22;
+	.loc	1 696 9
+	ld.global.u32 %r24, [%rd4+4];
+	mov.u32 %r25, s_in_end_s;
+	st.shared.u32 [%r25], %r24;
+	.loc	1 697 9
+	mov.u32 %r26, s_out_start_s;
+	st.shared.u32 [%r26], %r22;
+$L_S_SYNC700:
+	.loc	1 700 5
+	bar.sync 0;
+	.loc	1 701 37
+	mov.u32 %r27, s_in_start_s;
+	ld.shared.u32 %r28, [%r27];
+	.loc	1 702 35
+	mov.u32 %r29, s_in_end_s;
+	ld.shared.u32 %r30, [%r29];
+	.loc	1 703 38
+	mov.u32 %r31, s_out_start_s;
+	ld.shared.u32 %r32, [%r31];
+	.loc	1 711 30
+	setp.lt.s32 %p6, %r3, %r30;
+	mov.u32 %r33, 0;
+	mov.u32 %r34, 0;
+	mov.u32 %r35, 0;
+	mov.u32 %r36, 0;
+	@!%p6 bra $L_S_SCATTER;
+	.loc	1 730 24
+	ld.global.v4.u32 {%r33, %r34, %r35, %r36}, [%rd1];
+$L_S_SCATTER:
+	mov.u32 %r37, 0;
+	mov.u32 %r38, %r33;
+	shl.b32 %r39, %r3, 4;
+	add.s32 %r40, %r5, %r39;
+$L_S_TILE:
+	.loc	1 779 13
+	shl.b32 %r41, %r37, 2;
+	setp.ge.s32 %p7, %r41, %r2;
+	@%p7 bra $L_S_NEXT;
+	.loc	1 783 13
+	st.shared.u32 [%r40], %r38;
+$L_S_NEXT:
+	add.s32 %r37, %r37, 1;
+	add.s32 %r40, %r40, 512;
+	setp.lt.s32 %p8, %r37, 4;
+	@%p8 bra $L_S_TILE;
+	.loc	1 788 5
+	bar.sync 0;
+	.loc	1 789 5
+	.loc	2 169 3, function_name $L__info_string2, inlined_at 1 789 5
+	fence.proxy.async.shared::cta;
+	.loc	1 791 5
+	@%p1 bra $L_S_WAIT;
+	mov.u32 %r42, 0;
+	mov.u32 %r43, %r5;
+	mov.u64 %rd6, %rd3;
+$L_S_STORE:
+	.loc	1 806 13
+	.loc	2 116 3, function_name $L__info_string3, inlined_at 1 806 13
+	cp.async.bulk.global.shared::cta.bulk_group [%rd6], [%r43], 512;
+	add.s32 %r42, %r42, 1;
+	add.s32 %r43, %r43, 512;
+	add.s64 %rd6, %rd6, 512;
+	setp.lt.s32 %p9, %r42, %r2;
+	@%p9 bra $L_S_STORE;
+	.loc	1 812 9
+	.loc	2 160 3, function_name $L__info_string4, inlined_at 1 812 9
+	cp.async.bulk.commit_group;
+$L_S_WAIT:
+	.loc	1 816 5
+	.loc	2 136 3, function_name $L__info_string5, inlined_at 1 816 5
+	cp.async.bulk.wait_group 0;
+$L_S_RET:
+	.loc	1 817 1
+	ret;
+}
+
+.visible .entry _Z36mx_blocked_layout_2d_M_groups_kernelILi64ELi4EEvPKhiiiiPKiPhii14CUtensorMap_st(
+	.param .u64 p_in,
+	.param .u32 p_stride0,
+	.param .u32 p_rows,
+	.param .u32 p_cols,
+	.param .u32 p_padded,
+	.param .u64 p_offs,
+	.param .u64 p_out,
+	.param .u32 p_ostride,
+	.param .u32 p_ngroups,
+	.param .align 64 .b8 p_tmap[128]
+)
+{
+	.reg .pred %p<24>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<24>;
+
+	ld.param.u64 %rd2, [p_offs];
+	ld.param.u64 %rd3, [p_out];
+	ld.param.u32 %r1, [p_ngroups];
+	ld.param.u32 %r2, [p_cols];
+	cvta.to.global.u64 %rd4, %rd2;
+	mov.u64 %rd7, p_tmap;
+	mov.u32 %r3, %tid.x;
+	setp.ne.s32 %p1, %r3, 0;
+	mov.u32 %r4, smem_group_data_p;
+	mov.u32 %r5, smem_buffers;
+	mov.u32 %r6, %ctaid.y;
+	mov.u32 %r7, mbar;
+	// ---- find_group_and_local_offset_for_superblock<4>, inlined at :190
+	.loc	1 190 5
+	.loc	1 87 5, function_name $L__info_string1, inlined_at 1 190 5
+	@%p1 bra $L_P_SYNC100;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u64 %rd5, %rd4;
+$L_P_G:
+	.loc	1 190 5
+	.loc	1 92 9, function_name $L__info_string1, inlined_at 1 190 5
+	ld.global.u32 %r12, [%rd5];
+	add.s32 %r13, %r12, 511;
+	shr.s32 %r14, %r13, 9;
+	shl.b32 %r15, %r10, 2;
+	add.s32 %r16, %r4, %r15;
+	.loc	1 190 5
+	.loc	1 95 13, function_name $L__info_string1, inlined_at 1 190 5
+	st.shared.u32 [%r16], %r14;
+	add.s32 %r11, %r11, %r14;
+	.loc	1 190 5
+	.loc	1 97 13, function_name $L__info_string1, inlined_at 1 190 5
+	st.shared.u32 [%r16+128], %r11;
+	add.s32 %r10, %r10, 1;
+	add.s64 %rd5, %rd5, 4;
+	setp.lt.s32 %p2, %r10, %r1;
+	@%p2 bra $L_P_G;
+$L_P_SYNC100:
+	.loc	1 190 5
+	.loc	1 100 5, function_name $L__info_string1, inlined_at 1 190 5
+	bar.sync 0;
+	mov.u32 %r17, 0;
+	mov.u32 %r18, %r4;
+$L_P_SEARCH:
+	.loc	1 190 5
+	.loc	1 106 27, function_name $L__info_string1, inlined_at 1 190 5
+	ld.shared.u32 %r19, [%r18+128];
+	setp.lt.s32 %p3, %r6, %r19;
+	@%p3 bra $L_P_FOUND;
+	add.s32 %r17, %r17, 1;
+	add.s32 %r18, %r18, 4;
+	setp.lt.s32 %p4, %r17, %r1;
+	@%p4 bra $L_P_SEARCH;
+	bra.uni $L_P_RET;
+$L_P_FOUND:
+	.loc	1 190 5
+	.loc	1 110 41, function_name $L__info_string1, inlined_at 1 190 5
+	ld.shared.u32 %r20, [%r18];
+	sub.s32 %r21, %r20, %r6;
+	.loc	1 201 5
+	setp.lt.s32 %p5, %r21, 1;
+	@%p5 bra $L_P_RET;
+	// ---- thread 0 group boundaries :209-215
+	.loc	1 209 5
+	@%p1 bra $L_P_SYNC215;
+	.loc	1 210 9
+	ld.global.u32 %r22, [%rd4];
+	mov.u32 %r23, s_in_start_p;
+	st.shared.u32 [%r23], %r22;
+	.loc	1 211 9
+	ld.global.u32 %r24, [%rd4+4];
+	mov.u32 %r25, s_in_end_p;
+	st.shared.u32 [%r25], %r24;
+	.loc	1 212 9
+	mov.u32 %r26, s_out_start_p;
+	st.shared.u32 [%r26], %r22;
+$L_P_SYNC215:
+	.loc	1 215 5
+	bar.sync 0;
+	.loc	1 216 37
+	mov.u32 %r27, s_in_start_p;
+	ld.shared.u32 %r28, [%r27];
+	.loc	1 217 35
+	mov.u32 %r29, s_in_end_p;
+	ld.shared.u32 %r30, [%r29];
+	.loc	1 218 38
+	mov.u32 %r31, s_out_start_p;
+	ld.shared.u32 %r32, [%r31];
+	// ---- initialize_barriers<2, 512> (ptx.cuh:176-190), inlined at :232
+	.loc	1 232 5
+	.loc	2 179 3, function_name $L__info_string6, inlined_at 1 232 5
+	@%p1 bra $L_P_INITSYNC;
+	.loc	1 232 5
+	.loc	2 184 7, function_name $L__info_string6, inlined_at 1 232 5
+	.loc	2 21 3, function_name $L__info_string7, inlined_at 2 184 7
+	mbarrier.init.shared.b64 [%r7], 512;
+	mbarrier.init.shared.b64 [%r7+8], 512;
+	.loc	1 232 5
+	.loc	2 186 5, function_name $L__info_string6, inlined_at 1 232 5
+	.loc	2 169 3, function_name $L__info_string2, inlined_at 2 186 5
+	fence.proxy.async.shared::cta;
+$L_P_INITSYNC:
+	.loc	1 232 5
+	.loc	2 189 3, function_name $L__info_string6, inlined_at 1 232 5
+	bar.sync 0;
+	// chunks_to_process (:365-368)
+	.loc	1 367 36
+	sub.s32 %r33, %r30, %r28;
+	add.s32 %r34, %r33, 127;
+	shr.s32 %r35, %r34, 7;
+	min.s32 %r36, %r35, 4;
+	.loc	1 370 5
+	setp.lt.s32 %p6, %r36, 1;
+	@%p6 bra $L_P_DESTROY;
+	mov.u32 %r40, 0;              // chunk
+	setp.ne.s32 %p17, %r40, 0;    // false: not yet the last process_chunk (:387)
+	mov.u32 %r41, 0;              // buf_parity (one register for both buffers: enough for the model)
+	shl.b32 %r42, %r3, 4;         // this thread's 16-byte column
+	add.s32 %r43, %r5, %r42;
+$L_P_LOOP:
+	// ---- load_chunk(chunk, chunk & 1), inlined at :378
+	.loc	1 378 9
+	.loc	1 252 13, function_name $L__info_string8, inlined_at 1 378 9
+	setp.lt.s32 %p7, %r40, 2;
+	@%p7 bra $L_P_LOAD;
+	.loc	1 378 9
+	.loc	1 254 13, function_name $L__info_string8, inlined_at 1 378 9
+	.loc	2 142 3, function_name $L__info_string9, inlined_at 1 254 13
+	cp.async.bulk.wait_group.read 0;
+	.loc	1 378 9
+	.loc	1 255 13, function_name $L__info_string8, inlined_at 1 378 9
+	bar.sync 0;
+$L_P_LOAD:
+	and.b32 %r44, %r40, 1;
+	shl.b32 %r45, %r44, 13;
+	add.s32 %r46, %r5, %r45;          // &smem_buffers[buf_idx]
+	shl.b32 %r47, %r44, 3;
+	add.s32 %r48, %r7, %r47;          // &mbar[buf_idx]
+	shl.b32 %r49, %r40, 7;            // tma_y
+	.loc	1 267 9
+	.loc	2 228 3, function_name $L__info_string10, inlined_at 1 267 9
+	@%p1 bra $L_P_ARRIVE;
+	.loc	1 267 9
+	.loc	2 230 5, function_name $L__info_string10, inlined_at 1 267 9
+	.loc	2 82 3, function_name $L__info_string11, inlined_at 2 230 5
+	cp.async.bulk.tensor.2d.shared::cluster.global.tile.mbarrier::complete_tx::bytes [%r46], [%rd7, {%r2, %r49}], [%r48];
+	.loc	1 267 9
+	.loc	2 235 5, function_name $L__info_string10, inlined_at 1 267 9
+	.loc	2 42 3, function_name $L__info_string12, inlined_at 2 235 5
+	mbarrier.arrive.expect_tx.shared.b64 _, [%r48], 8192;
+	bra.uni $L_P_LOADED;
+$L_P_ARRIVE:
+	.loc	1 267 9
+	.loc	2 238 5, function_name $L__info_string10, inlined_at 1 267 9
+	.loc	2 34 3, function_name $L__info_string13, inlined_at 2 238 5
+	mbarrier.arrive.shared.b64 _, [%r48];
+$L_P_LOADED:
+	.loc	1 379 9
+	setp.eq.s32 %p8, %r40, 0;
+	@%p8 bra $L_P_NEXT;
+$L_P_PROCESS:
+	// ---- process_chunk(chunk - 1, (chunk - 1) & 1), inlined at :381 (and at :387 for the last)
+	add.s32 %r50, %r40, -1;
+	and.b32 %r51, %r50, 1;
+	shl.b32 %r52, %r51, 13;
+	add.s32 %r53, %r5, %r52;          // &smem_buffers[prev_buf_idx]
+	shl.b32 %r54, %r51, 3;
+	add.s32 %r55, %r7, %r54;          // &mbar[prev_buf_idx]
+$L_P_WAITLOOP:
+	.loc	1 287 9
+	.loc	2 94 3, function_name $L__info_string14, inlined_at 1 287 9
+	mbarrier.try_wait.parity.shared::cta.b64 %p9, [%r55], %r41;
+	@!%p9 bra $L_P_WAITLOOP;
+	xor.b32 %r41, %r41, 1;
+	.loc	1 291 9
+	.loc	2 169 3, function_name $L__info_string2, inlined_at 1 291 9
+	fence.proxy.async.shared::cta;
+	.loc	1 297 30
+	setp.lt.s32 %p10, %r3, %r30;
+	mov.u32 %r56, 0;
+	mov.u32 %r57, 0;
+	mov.u32 %r58, 0;
+	mov.u32 %r59, 0;
+	@!%p10 bra $L_P_SYNC304;
+	add.s32 %r60, %r53, %r42;
+	.loc	1 301 24
+	ld.shared.v4.u32 {%r56, %r57, %r58, %r59}, [%r60];
+$L_P_SYNC304:
+	.loc	1 304 9
+	bar.sync 0;
+	.loc	1 309 9
+	setp.ge.s32 %p11, %r42, %r2;
+	@%p11 bra $L_P_SYNC319;
+	add.s32 %r61, %r53, %r42;
+	.loc	1 314 17
+	st.shared.u32 [%r61], %r56;
+	st.shared.u32 [%r61+512], %r57;
+	st.shared.u32 [%r61+1024], %r58;
+	st.shared.u32 [%r61+1536], %r59;
+$L_P_SYNC319:
+	.loc	1 319 9
+	bar.sync 0;
+	.loc	1 322 9
+	.loc	2 169 3, function_name $L__info_string2, inlined_at 1 322 9
+	fence.proxy.async.shared::cta;
+	.loc	1 339 9
+	setp.gt.s32 %p12, %r30, %r28;
+	@%p1 bra $L_P_NEXT;
+	@!%p12 bra $L_P_NEXT;
+	mov.u32 %r62, 0;
+	mov.u32 %r63, %r53;
+	mov.u64 %rd8, %rd3;
+$L_P_STORE:
+	.loc	1 352 17
+	.loc	2 116 3, function_name $L__info_string3, inlined_at 1 352 17
+	cp.async.bulk.global.shared::cta.bulk_group [%rd8], [%r63], 512;
+	add.s32 %r62, %r62, 1;
+	add.s32 %r63, %r63, 512;
+	add.s64 %rd8, %rd8, 512;
+	setp.lt.s32 %p14, %r62, 16;
+	@%p14 bra $L_P_STORE;
+	.loc	1 358 13
+	.loc	2 160 3, function_name $L__info_string4, inlined_at 1 358 13
+	cp.async.bulk.commit_group;
+$L_P_NEXT:
+	@%p17 bra $L_P_TAIL;
+	.loc	1 376 5
+	add.s32 %r40, %r40, 1;
+	setp.lt.s32 %p15, %r40, %r36;
+	@%p15 bra $L_P_LOOP;
+	// the last chunk: process_chunk(chunks_to_process - 1, ...) at :387 (chunk == chunks_to_process)
+	.loc	1 387 5
+	setp.eq.s32 %p17, %r40, %r36;
+	bra.uni $L_P_PROCESS;
+$L_P_TAIL:
+	.loc	1 390 5
+	.loc	2 136 3, function_name $L__info_string5, inlined_at 1 390 5
+	cp.async.bulk.wait_group 0;
+$L_P_DESTROY:
+	.loc	1 393 5
+	.loc	2 198 3, function_name $L__info_string15, inlined_at 1 393 5
+	@%p1 bra $L_P_RET;
+	.loc	1 393 5
+	.loc	2 201 7, function_name $L__info_string15, inlined_at 1 393 5
+	.loc	2 28 3, function_name $L__info_string16, inlined_at 2 201 7
+	mbarrier.inval.shared.b64 [%r7];
+	mbarrier.inval.shared.b64 [%r7+8];
+$L_P_RET:
+	.loc	1 394 1
+	ret;
+}
+	.file	1 "/model/torchao/csrc/cuda/mx_kernels/mx_block_rearrange_2d_M_groups.cu"
+	.file	2 "/model/torchao/csrc/cuda/mx_kernels/ptx.cuh"
+	.section	.debug_str
+	{
+$L__info_string1:
+.b8 102,105,110,100,95,103,114,111,117,112,95,97,110,100,95,108,111,99,97,108,95,111,102,102,115,101,116,95,102,111,114,95,115,117,112,101,114,98,108,111,99,107,0
+$L__info_string2:
+.b8 102,101,110,99,101,95,112,114,111,120,121,95,97,115,121,110,99,95,115,104,97,114,101,100,95,99,116,97,0
+$L__info_string3:
+.b8 99,112,95,97,115,121,110,99,95,98,117,108,107,95,116,101,110,115,111,114,95,49,100,95,115,104,97,114,101,100,95,116,111,95,103,108,111,98,97,108,0
+$L__info_string4:
+.b8 99,112,95,97,115,121,110,99,95,98,117,108,107,95,99,111,109,109,105,116,95,103,114,111,117,112,0
+$L__info_string5:
+.b8 99,112,95,97,115,121,110,99,95,98,117,108,107,95,119,97,105,116,95,103,114,111,117,112,0
+$L__info_string6:
+.b8 105,110,105,116,105,97,108,105,122,101,95,98,97,114,114,105,101,114,115,0
+$L__info_string7:
+.b8 109,98,97,114,114,105,101,114,95,105,110,105,116,0
+$L__info_string8:
+.b8 108,111,97,100,95,99,104,117,110,107,0
+$L__info_string9:
+.b8 99,112,95,97,115,121,110,99,95,98,117,108,107,95,119,97,105,116,95,103,114,111,117,112,95,114,101,97,100,0
+$L__info_string10:
+.b8 99,111,112,121,95,50,100,95,116,111,95,115,104,97,114,101,100,0
+$L__info_string11:
+.b8 99,112,95,97,115,121,110,99,95,98,117,108,107,95,116,101,110,115,111,114,95,50,100,95,103,108,111,98,97,108,95,116,111,95,115,104,97,114,101,100,0
+$L__info_string12:
+.b8 109,98,97,114,114,105,101,114,95,97,114,114,105,118,101,95,101,120,112,101,99,116,95,116,120,0
+$L__info_string13:
+.b8 109,98,97,114,114,105,101,114,95,97,114,114,105,118,101,0
+$L__info_string14:
+.b8 109,98,97,114,114,105,101,114,95,116,114,121,95,119,97,105,116,95,112,97,114,105,116,121,0
+$L__info_string15:
+.b8 100,101,115,116,114,111,121,95,98,97,114,114,105,101,114,115,0
+$L__info_string16:
+.b8 109,98,97,114,114,105,101,114,95,105,110,118,97,108,105,100,0
+	}

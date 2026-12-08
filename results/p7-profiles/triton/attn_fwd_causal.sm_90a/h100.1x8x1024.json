@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "map_sha256": "c909b2737919837cd148ac2ca0e70b0a01c98297c53656ee5e5fbe675c5543cd",
+ "file": "corpus/out/triton/attn_fwd_causal.sm_90a.ptx",
+ "arch": "sm_90a",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "gpu_uuid": "GPU-8fdea78e-849e-f318-3739-c55e0c16616c",
+ "shape": {
+  "name": "1x8x1024",
+  "args": {
+   "Z": 1,
+   "H": 8,
+   "N_CTX": 1024
+  }
+ },
+ "tiles": 64,
+ "launches": 3,
+ "counts": [
+  256,
+  64,
+  128,
+  256,
+  56,
+  112,
+  56,
+  112,
+  32,
+  224,
+  1792,
+  1792,
+  1792,
+  392,
+  784,
+  392,
+  784,
+  224,
+  1568,
+  256,
+  64,
+  128,
+  64,
+  128,
+  0,
+  256,
+  512,
+  512,
+  512,
+  64,
+  128,
+  64,
+  128,
+  256,
+  256,
+  256,
+  256,
+  0,
+  256,
+  256,
+  0,
+  256,
+  256,
+  0,
+  256,
+  256,
+  0,
+  256,
+  128
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.0465,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "2750d4cbf1f0af4fc47daa13643d62b5bd2a5161f298ac3d75d424b57bd78c45",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0547,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.045,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "2750d4cbf1f0af4fc47daa13643d62b5bd2a5161f298ac3d75d424b57bd78c45",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0547,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.0433,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "0811ceb26dc949c88407d0936dbd154f3d52589d50e9dae9e8a48dd2366b47e5",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0929,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "attn_fwd_causal.sm_90a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    8,
+    8,
+    1
+   ],
+   "block": 128,
+   "smem": 98336
+  },
+  "part": "triton_causal_h100"
+ }
+}

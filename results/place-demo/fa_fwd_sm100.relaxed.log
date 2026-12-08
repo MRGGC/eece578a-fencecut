@@ -1,0 +1,12 @@
+[heavy.sh] slot 1: scripts/capped.sh -m 4G .venv/bin/fencecut repair corpus/out/tilelang/fa_fwd.sm_100a.ptx -o results/place-demo/fa_fwd.sm_100a.relaxed.ptx --mode relaxed --verify --ptxas --sass
+== main_kernel: 8 added; cost 8 static units, lower bound 8 (exact); single
+  fence before 322
+  fence before 390
+  fence before 450
+  fence before 511
+  fence before 572
+  fence before 634
+  fence before 694
+  fence before 755
+wrote results/place-demo/fa_fwd.sm_100a.relaxed.ptx: 8 fence(s) added
+verify main_kernel: diff ok; rerun ok (left 0, relaxed 0); ptxas ok regs [240, 240]; sass ok

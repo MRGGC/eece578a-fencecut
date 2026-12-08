@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "map_sha256": "a4c1dad5a3ce978d60cae5d0f178d26d8bdad853edbbf8e66c3a74b6720f9bb0",
+ "file": "build/p7/outputs/triton/matmul_persistent_subtile.sm_90a/d3a19a626f016ff3.ptx",
+ "arch": "sm_90a",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "gpu_uuid": "GPU-af532b71-4390-8aa4-b6ac-3aed98b1ae9b",
+ "shape": {
+  "name": "4096x4096x512",
+  "args": {
+   "M": 4096,
+   "N": 4096,
+   "K": 512
+  }
+ },
+ "tiles": 512,
+ "launches": 3,
+ "counts": [
+  0,
+  0,
+  132,
+  132,
+  132,
+  132,
+  32768,
+  3832,
+  3832,
+  1024,
+  1024
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.0636,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "56cbcde09711a88eff83291f35c0310ce4eb36507aea746430bd18d13d48dbe5",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.0612,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "56cbcde09711a88eff83291f35c0310ce4eb36507aea746430bd18d13d48dbe5",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.0584,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "c6ec705753d70836796d48865ee7045abf0642a7749ea578b80cf26b9759d91d",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "matmul_persistent_subtile.sm_90a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    132,
+    1,
+    1
+   ],
+   "block": 256,
+   "smem": 180248
+  },
+  "part": "triton_fu_h100",
+  "build": "atf_d3a19a626f01",
+  "kind": "at_fences",
+  "cubin_sha256": "6771ba490b76cb438cd0eaac1e746c38827a25038f86a3adc5bb747fd73aa3fd",
+  "require_bitwise": true
+ }
+}

@@ -1,0 +1,158 @@
+// fencecut P8 bug model b3_trtllm_17621 (@VERSION): TensorRT-LLM #17621, fused MoE all-to-all.
+// moeAllToAllKernel<1, false> with hasBasicFields: one warp = one channel; sender blocks
+// (blockIdx.z == 0) run doSend, receiver blocks doReceive. Loops over fields/128B blocks are one
+// iteration; inlined helpers carry the kernel-file line of their call (.loc lines are the real
+// cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu lines of this version).
+.version 9.0
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 16 .b8 allWarpShm[];
+.shared .align 8 .b8 allWarpSmemBar[256];
+
+.visible .entry _ZN12tensorrt_llm7kernels14fused_moe_impl17moeAllToAllKernelILi1ELb0EEEvNS0_23FusedMoeCommKernelParamENS0_17FusedMoeWorkspaceEb(
+	.param .u64 p_src,
+	.param .u64 p_dst,
+	.param .u64 p_fifo,
+	.param .u32 p_count
+)
+{
+	.reg .pred %p<16>;
+	.reg .b32 %r<64>;
+	.reg .b64 %rd<24>;
+	ld.param.u64 %rd1, [p_src];
+	ld.param.u64 %rd2, [p_dst];
+	ld.param.u64 %rd3, [p_fifo];
+	ld.param.u32 %r40, [p_count];
+	mov.u32 %r1, %tid.x;
+	and.b32 %r2, %r1, 31;
+	shr.u32 %r3, %r1, 5;
+	mov.u32 %r4, allWarpShm;
+	mad.lo.u32 %r5, %r3, 4096, %r4;
+	mov.u32 %r6, allWarpSmemBar;
+	mad.lo.u32 %r7, %r3, 8, %r6;
+	setp.eq.u32 %p1, %r2, 0;
+	mad.lo.u32 %r8, %r2, 16, %r5;
+	mad.lo.u32 %r9, %r2, 4, %r5;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u32 %r12, %ctaid.z;
+	setp.ne.u32 %p2, %r12, 0;
+	.loc	1 {ctor_init} 9
+	@%p1 mbarrier.init.shared.b64 [%r7], 32;
+	bar.warp.sync -1;
+	@%p2 bra $L__recv;
+	.loc	1 {s_gds} 9
+	griddepcontrol.wait;
+$L__send:
+	.loc	1 {s_g2s} 13
+	cp.async.ca.shared.global [%r9], [%rd1], 4;
+	cp.async.commit_group;
+	@%p1 cp.async.bulk.shared::cta.global.mbarrier::complete_tx::bytes [%r5+128], [%rd1], 2048, [%r7];
+	mbarrier.arrive.expect_tx.release.cta.shared::cta.b64 %rd4, [%r7], 2048;
+	.loc	1 {s_upd} 21
+	bar.warp.sync -1;
+	st.global.u64 [%rd3], %rd4;
+	.loc	1 {s_new} 17
+	bar.warp.sync -1;
+	.loc	1 {s_wait} 13
+	cp.async.wait_group 0;
+	bar.warp.sync -1;
+$L__swait:
+	mbarrier.try_wait.parity.shared::cta.b64 %p3, [%r7], %r10;
+	@!%p3 bra $L__swait;
+	xor.b32 %r10, %r10, 1;
+	.loc	1 {pack_mm} 9
+	ld.shared.v4.u32 {%r20, %r21, %r22, %r23}, [%r8+144];
+	bar.warp.sync -1;
+	st.shared.v4.u32 [%r8], {%r20, %r21, %r22, %r23};
+	bar.warp.sync -1;
+	.loc	1 {pack_sw} 5
+	bar.warp.sync -1;
+	.loc	1 {s_proto} 13
+	ld.shared.u64 %rd5, [%r8];
+	st.shared.u64 [%r8], %rd4;
+	st.shared.u64 [%r8+1920], %rd5;
+	bar.warp.sync -1;
+	.loc	1 {s_s2greg} 13
+	ld.shared.v4.u32 {%r20, %r21, %r22, %r23}, [%r8];
+	st.global.v4.u32 [%rd3], {%r20, %r21, %r22, %r23};
+	bar.warp.sync -1;
+	.loc	1 {s_loop} 9
+	add.u32 %r11, %r11, 1;
+	setp.lt.u32 %p4, %r11, %r40;
+	@%p4 bra $L__send;
+	.loc	1 {s_last} 13
+	bar.warp.sync -1;
+	st.global.u64 [%rd3], %rd4;
+	ret;
+$L__recv:
+	.loc	1 {r_gds} 9
+	griddepcontrol.wait;
+$L__rtoken:
+	.loc	1 {r_new} 17
+	bar.warp.sync -1;
+$L__rload:
+	.loc	1 {r_g2s} 17
+	@%p1 cp.async.bulk.shared::cta.global.mbarrier::complete_tx::bytes [%r5], [%rd3], 2048, [%r7];
+	mbarrier.arrive.expect_tx.release.cta.shared::cta.b64 %rd6, [%r7], 2048;
+	.loc	1 {r_upd} 21
+	st.global.u64 [%rd3+8], %rd6;
+	.loc	1 {r_wait} 17
+$L__rwait:
+	mbarrier.try_wait.parity.shared::cta.b64 %p5, [%r7], %r10;
+	@!%p5 bra $L__rwait;
+	xor.b32 %r10, %r10, 1;
+	.loc	1 {r_check} 17
+	ld.shared.u64 %rd7, [%r8];
+	setp.eq.u64 %p6, %rd7, %rd4;
+	bar.warp.sync -1;
+	vote.sync.ballot.b32 %r24, %p6, -1;
+	setp.ne.u32 %p7, %r24, -1;
+	@%p7 bra $L__rload;
+	.loc	1 {r_proto} 13
+	ld.shared.u64 %rd8, [%r8+1920];
+	st.shared.u64 [%r8], %rd8;
+	bar.warp.sync -1;
+	.loc	1 {unpack_mm} 9
+	ld.shared.v4.u32 {%r20, %r21, %r22, %r23}, [%r8];
+	bar.warp.sync -1;
+	st.shared.v4.u32 [%r8+144], {%r20, %r21, %r22, %r23};
+	bar.warp.sync -1;
+	.loc	1 {unpack_sw} 5
+	bar.warp.sync -1;
+	setp.lt.u32 %p8, %r2, 8;
+	.loc	1 {basic_ld1} 13
+	@%p8 ld.shared.u32 %r25, [%r9];
+	.loc	1 {basic_st1} 9
+	@%p8 st.global.u32 [%rd2], %r25;
+	.loc	1 {basic_ld2} 13
+	@%p8 ld.shared.f32 %r26, [%r9+32];
+	@%p8 st.global.f32 [%rd2+4], %r26;
+	@BEFORE .loc	1 {basic_sw} 9
+	@BEFORE bar.warp.sync -1;
+	@AFTER .loc	1 {fence} 5
+	@AFTER fence.proxy.async.shared::cta;
+	@AFTER .loc	1 {fix_sw} 5
+	@AFTER bar.warp.sync -1;
+	.loc	1 {field_s2g} 9
+	@%p1 cp.async.bulk.global.shared::cta.bulk_group [%rd2+64], [%r5+160], 1024;
+	ld.shared.u8 %r27, [%r5+150];
+	st.global.u8 [%rd2+63], %r27;
+	bar.warp.sync -1;
+	.loc	1 {commit} 5
+	cp.async.bulk.commit_group;
+	.loc	1 {r_waitrd} 13
+	cp.async.bulk.wait_group.read 0;
+	bar.warp.sync -1;
+	.loc	1 {r_rearm} 13
+	bar.warp.sync -1;
+	.loc	1 {r_loop} 9
+	add.u32 %r11, %r11, 1;
+	setp.lt.u32 %p9, %r11, %r40;
+	@%p9 bra $L__rtoken;
+	.loc	1 {r_last} 13
+	st.global.u64 [%rd3+8], %rd6;
+	ret;
+}
+	.file	1 "build/bugs/stage/b3_trtllm_17621/cpp/tensorrt_llm/kernels/fusedMoeCommKernels.cu"

@@ -1,0 +1,284 @@
+// fencecut P8 bug model b2_flashinfer_6138 (@VERSION): FlashInfer #6138, pinned NVFP4 MSA decode,
+// kernel_msa_decode_nvfp4_kv_paged_pinned<1, 4, true> (split 1, the failing row). One MMA stands for
+// each unrolled group of 8. .loc lines are the real csrc/msa_decode_nvfp4_specialized.cu lines.
+.version 9.0
+.target sm_100a
+.address_size 64
+
+.extern .shared .align 1024 .b8 smem[];
+.shared .align 8 .b8 bar[16];
+.shared .align 4 .b32 tmem_slot;
+.shared .align 4 .b8 sAlpha[64];
+.shared .align 4 .b8 sSum[64];
+.shared .align 4 .b8 sInv[64];
+.shared .align 8 .b8 sPageOff[128];
+.shared .align 4 .b8 sBlk[64];
+.shared .align 4 .b32 sNpages;
+.shared .align 4 .b8 sSelected[64];
+.shared .align 4 .b8 sPT[512];
+
+.visible .entry @ENTRY(
+	.param .u64 p_q,
+	.param .u64 p_k,
+	.param .u64 p_out
+)
+{
+	.reg .pred %p<24>;
+	.reg .b32 %r<64>;
+	.reg .b64 %rd<16>;
+	mov.u32 %r1, %tid.x;
+	shr.u32 %r2, %r1, 5;
+	and.b32 %r3, %r1, 31;
+	ld.param.u64 %rd1, [p_q];
+	ld.param.u64 %rd2, [p_k];
+	ld.param.u64 %rd3, [p_out];
+	mov.u32 %r10, smem;
+	add.u32 %r11, %r10, 65536;
+	add.u32 %r12, %r10, 131072;
+	add.u32 %r13, %r10, 139264;
+	mov.u32 %r14, bar;
+	add.u32 %r15, %r14, 8;
+	setp.eq.u32 %p1, %r2, 0;
+	setp.lt.u32 %p2, %r3, 16;
+	and.pred %p3, %p1, %p2;
+	.loc	1 {init} 3
+	@!%p1 bra $L__w1;
+	elect.sync _|%p4, -1;
+	@!%p4 bra $L__w1;
+	.loc	1 {mbinit} 5
+	mbarrier.init.shared::cta.b64 [%r14], 1;
+	mbarrier.init.shared::cta.b64 [%r15], 1;
+	fence.mbarrier_init.release.cluster;
+	bra.uni $L__init_done;
+$L__w1:
+	setp.ne.u32 %p5, %r2, 1;
+	@%p5 bra $L__init_done;
+	mov.u32 %r16, tmem_slot;
+	.loc	1 {alloc} 5
+	tcgen05.alloc.cta_group::1.sync.aligned.shared::cta.b32 [%r16], 128;
+	tcgen05.relinquish_alloc_permit.cta_group::1.sync.aligned;
+$L__init_done:
+	mov.u32 %r17, sSelected;
+	mad.lo.u32 %r18, %r3, 4, %r17;
+	.loc	1 {sel} 5
+	@%p3 ld.global.u32 %r19, [%rd1];
+	@%p3 st.shared.u32 [%r18], %r19;
+	mov.u32 %r20, sPT;
+	mad.lo.u32 %r21, %r1, 4, %r20;
+	setp.lt.u32 %p6, %r1, 128;
+	.loc	1 {spt} 48
+	@%p6 ld.global.u32 %r22, [%rd1+4];
+	@%p6 st.shared.u32 [%r21], %r22;
+	.loc	1 {q} 5
+	ld.global.u32 %r23, [%rd1+8];
+	mad.lo.u32 %r24, %r1, 4, %r13;
+	st.shared.u32 [%r24], %r23;
+	.loc	1 {bar_q} 3
+	bar.sync 0;
+	.loc	1 {ldsel} 5
+	@%p3 ld.shared.u32 %r25, [%r18];
+	.loc	1 {ldpt} 7
+	@%p3 ld.shared.u32 %r26, [%r20];
+	mov.u32 %r27, sBlk;
+	mov.u32 %r28, sPageOff;
+	.loc	1 {sblk} 7
+	@%p3 st.shared.u32 [%r27], %r25;
+	.loc	1 {spo} 7
+	@%p3 st.shared.u64 [%r28], %rd1;
+	mov.u32 %r29, sNpages;
+	setp.eq.u32 %p7, %r1, 0;
+	.loc	1 {snp} 5
+	@%p7 st.shared.u32 [%r29], %r26;
+	.loc	1 {bar_sel} 3
+	bar.sync 0;
+	.loc	1 {ldnp} 3
+	ld.shared.u32 %r30, [%r29];
+	mov.u32 %r16, tmem_slot;
+	.loc	1 {ldslot} 3
+	ld.shared.u32 %r31, [%r16];
+	setp.eq.u32 %p8, %r30, 0;
+	mad.lo.u32 %r32, %r1, 4, %r11;
+	.loc	1 {so0} 7
+	@%p8 st.shared.f32 [%r32], 0f00000000;
+	setp.lt.u32 %p9, %r1, %r30;
+	.loc	1 {clamp} 3
+	@!%p9 ld.shared.u64 %rd4, [%r28];
+	@!%p9 st.shared.u64 [%r28+8], %rd4;
+	.loc	1 {bar_clamp} 3
+	bar.sync 0;
+	.loc	1 {pre} 9
+	@!%p8 ld.shared.u64 %rd5, [%r28];
+	@!%p8 ld.global.v4.u32 {%r40, %r41, %r42, %r43}, [%rd2];
+	mov.u32 %r33, 0;
+	mov.u32 %r34, 0;
+	mad.lo.u32 %r35, %r1, 32, %r10;
+	elect.sync _|%p10, -1;
+	and.pred %p11, %p10, %p1;
+	setp.eq.u32 %p12, %r2, 1;
+	setp.lt.u32 %p13, %r2, 4;
+	setp.ne.u32 %p14, %r3, 0;
+	mov.u64 %rd6, 0;
+	mov.u64 %rd7, 0;
+	mov.u32 %r36, 0;
+$L__chunk:
+	.loc	1 {k1} 9
+	st.shared.v4.b32 [%r35], {%r40, %r41, %r42, %r43};
+	.loc	1 {ldk2} 9
+	ld.shared.u64 %rd5, [%r28+8];
+	ld.global.v4.u32 {%r40, %r41, %r42, %r43}, [%rd2+16];
+	@FENCE(k1)
+	.loc	1 {bar_k1} 5
+	bar.sync 0;
+	.loc	1 {aft_k1} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {el_k1} 5
+	@!%p11 bra $L__qk1_done;
+	.loc	1 {mma_qk1} 11
+	tcgen05.mma.cta_group::1.kind::f8f6f4 [%r31], %rd6, %rd7, %r36, %p14;
+	.loc	1 {cm_qk1} 7
+	tcgen05.commit.cta_group::1.mbarrier::arrive::one.shared::cluster.b64 [%r14];
+$L__qk1_done:
+	.loc	1 {k2} 9
+	st.shared.v4.b32 [%r35+16384], {%r40, %r41, %r42, %r43};
+	.loc	1 {ldv1} 9
+	ld.shared.u64 %rd5, [%r28];
+	ld.global.v4.u32 {%r44, %r45, %r46, %r47}, [%rd2+32];
+	@FENCE(k2)
+	.loc	1 {bar_k2} 5
+	bar.sync 0;
+	.loc	1 {aft_k2} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {el_k2} 5
+	@!%p11 bra $L__qk2_done;
+	.loc	1 {mma_qk2} 11
+	tcgen05.mma.cta_group::1.kind::f8f6f4 [%r31], %rd6, %rd7, %r36, %p14;
+	.loc	1 {cm_qk2} 7
+	tcgen05.commit.cta_group::1.mbarrier::arrive::one.shared::cluster.b64 [%r15];
+$L__qk2_done:
+	.loc	1 {wA} 5
+$L__waitA:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p15, [%r14], %r33, 10000000;
+	@!%p15 bra.uni $L__waitA;
+	xor.b32 %r33, %r33, 1;
+	.loc	1 {aft_wA} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {v1} 9
+	st.shared.v4.b32 [%r35], {%r44, %r45, %r46, %r47};
+	.loc	1 {ldv2} 9
+	ld.shared.u64 %rd5, [%r28+8];
+	ld.global.v4.u32 {%r44, %r45, %r46, %r47}, [%rd2+48];
+	.loc	1 {wB} 7
+$L__waitB:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p16, [%r15], %r34, 10000000;
+	@!%p16 bra.uni $L__waitB;
+	xor.b32 %r34, %r34, 1;
+	.loc	1 {aft_wB} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {tld_s} 7
+	tcgen05.ld.sync.aligned.32x32b.x2.b32 {%r48, %r49}, [%r31];
+	.loc	1 {ss} 7
+	st.shared.v2.b32 [%r32], {%r48, %r49};
+	tcgen05.wait::ld.sync.aligned;
+	.loc	1 {bar_s} 5
+	bar.sync 0;
+	.loc	1 {ldss} 13
+	ld.shared.v4.b32 {%r48, %r49, %r50, %r51}, [%r32];
+	.loc	1 {ldblk} 15
+	ld.shared.u32 %r52, [%r27];
+	add.u32 %r53, %r48, %r52;
+	mad.lo.u32 %r54, %r1, 4, %r12;
+	.loc	1 {sp} 9
+	st.shared.u32 [%r54], %r53;
+	setp.ne.u32 %p17, %r36, 0;
+	and.pred %p18, %p17, %p7;
+	mov.u32 %r55, sAlpha;
+	.loc	1 {salpha} 7
+	@%p18 st.shared.f32 [%r55], 0f3F800000;
+	@FENCE(p)
+	.loc	1 {bar_p} 5
+	bar.sync 0;
+	.loc	1 {aft_p} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {resc} 5
+	@!%p17 bra $L__pv1;
+	@!%p13 bra $L__resc_bar;
+	.loc	1 {tld_o} 9
+	tcgen05.ld.sync.aligned.32x32b.x2.b32 {%r56, %r57}, [%r31+64];
+	tcgen05.wait::ld.sync.aligned;
+	.loc	1 {ldalpha} 15
+	ld.shared.v2.b32 {%r58, %r59}, [%r55];
+	mul.lo.u32 %r56, %r56, %r58;
+	.loc	1 {tst_o} 9
+	tcgen05.st.sync.aligned.32x32b.x2.b32 [%r31+64], {%r56, %r57};
+	tcgen05.wait::st.sync.aligned;
+	.loc	1 {bef} 9
+	tcgen05.fence::before_thread_sync;
+$L__resc_bar:
+	.loc	1 {bar_r} 7
+	bar.sync 0;
+	.loc	1 {aft_r} 7
+	tcgen05.fence::after_thread_sync;
+$L__pv1:
+	.loc	1 {el_pv1} 5
+	@!%p11 bra $L__pv1_done;
+	.loc	1 {mma_pv1} 11
+	tcgen05.mma.cta_group::1.kind::f8f6f4 [%r31+64], %rd6, %rd7, %r36, %p17;
+$L__pv1_done:
+	.loc	1 {v2} 9
+	st.shared.v4.b32 [%r35+16384], {%r44, %r45, %r46, %r47};
+	.loc	1 {ldk} 11
+	ld.shared.u64 %rd5, [%r28];
+	ld.global.v4.u32 {%r40, %r41, %r42, %r43}, [%rd2+64];
+	@FENCE(v2)
+	.loc	1 {bar_v2} 5
+	bar.sync 0;
+	.loc	1 {aft_v2} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {el_pv2} 5
+	@!%p11 bra $L__pv2_done;
+	.loc	1 {mma_pv2} 11
+	tcgen05.mma.cta_group::1.kind::f8f6f4 [%r31+64], %rd6, %rd7, %r36, %p11;
+	.loc	1 {cm_pv2} 9
+	tcgen05.commit.cta_group::1.mbarrier::arrive::one.shared::cluster.b64 [%r14];
+$L__pv2_done:
+	.loc	1 {wA2} 9
+$L__waitA2:
+	mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p19, [%r14], %r33, 10000000;
+	@!%p19 bra.uni $L__waitA2;
+	xor.b32 %r33, %r33, 1;
+	.loc	1 {bar_end} 5
+	bar.sync 0;
+	.loc	1 {aft_end} 5
+	tcgen05.fence::after_thread_sync;
+	.loc	1 {loop} 3
+	add.u32 %r36, %r36, 1;
+	setp.lt.u32 %p20, %r36, 4;
+	@%p20 bra $L__chunk;
+	.loc	1 {tld_e} 5
+	@%p13 tcgen05.ld.sync.aligned.32x32b.x2.b32 {%r56, %r57}, [%r31+64];
+	tcgen05.wait::ld.sync.aligned;
+	.loc	1 {so} 5
+	@%p13 st.shared.v2.b32 [%r32], {%r56, %r57};
+	mov.u32 %r60, sSum;
+	setp.eq.u32 %p21, %r3, 0;
+	.loc	1 {ssum} 7
+	@%p21 st.shared.u32 [%r60], %r53;
+	.loc	1 {bar_e} 3
+	bar.sync 0;
+	.loc	1 {dealloc} 5
+	@%p12 tcgen05.dealloc.cta_group::1.sync.aligned.b32 %r31, 128;
+	mov.u32 %r61, sInv;
+	setp.lt.u32 %p22, %r1, 16;
+	.loc	1 {sinv} 5
+	@%p22 ld.shared.u32 %r62, [%r60];
+	@%p22 st.shared.u32 [%r61], %r62;
+	.loc	1 {bar_inv} 5
+	bar.sync 0;
+	.loc	1 {out} 7
+	ld.shared.u32 %r62, [%r32];
+	ld.shared.u32 %r63, [%r61];
+	add.u32 %r62, %r62, %r63;
+	st.global.u32 [%rd3], %r62;
+	ret;
+}
+	.file	1 "build/bugs/stage/b2_flashinfer_6138/csrc/msa_decode_nvfp4_specialized.cu"

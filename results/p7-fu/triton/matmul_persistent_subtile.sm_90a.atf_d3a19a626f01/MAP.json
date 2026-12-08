@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "mode": "at_fences",
+ "file": "build/p7/outputs/triton/matmul_persistent_subtile.sm_90a/d3a19a626f016ff3.ptx",
+ "sha256": "d3a19a626f016ff3f9cc9a104d8704d772a3e9bf7c66907e488003e2f40c2725",
+ "symbol": "__fencecut_prof",
+ "declared": "added",
+ "capacity": 11,
+ "counters": [
+  {
+   "i": 0,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 120,
+   "line": 162,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 120,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 1,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 138,
+   "line": 184,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 138,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 2,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 234,
+   "line": 295,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 234,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 3,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 241,
+   "line": 305,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 241,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 4,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 285,
+   "line": 356,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 285,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 5,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 293,
+   "line": 367,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 293,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 6,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 662,
+   "line": 745,
+   "site": "Before",
+   "guarded": false,
+   "fence_stmt": 662,
+   "predicated": false,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 7,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 732,
+   "line": 835,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 732,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 8,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 740,
+   "line": 846,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 740,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 9,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 831,
+   "line": 946,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 831,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  },
+  {
+   "i": 10,
+   "entry": "matmul_kernel_tma_persistent",
+   "stmt": 882,
+   "line": 1001,
+   "site": "Before",
+   "guarded": true,
+   "fence_stmt": 882,
+   "predicated": true,
+   "op": "fence.proxy.async.shared::cta"
+  }
+ ],
+ "entries": {
+  "matmul_kernel_tma_persistent": {
+   "counters": 11
+  }
+ }
+}

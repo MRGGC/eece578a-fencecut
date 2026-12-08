@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "map_sha256": "485d8707b7c7d58afd784aae8d2d39f3020a21ebe7cde7a398ff7eddb53c33d1",
+ "file": "corpus/out/triton/matmul_persistent_subtile.sm_100a.ptx",
+ "arch": "sm_100a",
+ "gpu": "NVIDIA B200",
+ "gpu_uuid": "GPU-ad4c921a-89f3-3d69-ab12-643554625ed1",
+ "shape": {
+  "name": "1000x1992x1048",
+  "args": {
+   "M": 1000,
+   "N": 1992,
+   "K": 1048
+  }
+ },
+ "tiles": 64,
+ "launches": 3,
+ "counts": [
+  512,
+  64,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  512,
+  64,
+  64,
+  64,
+  512,
+  0,
+  512,
+  64,
+  64,
+  64,
+  512,
+  0,
+  512,
+  512,
+  0,
+  512,
+  512,
+  448,
+  64,
+  64,
+  512,
+  64,
+  64,
+  64,
+  0,
+  512,
+  8192,
+  7680,
+  8192,
+  7680,
+  512,
+  8192,
+  8192,
+  7168,
+  1024,
+  1024,
+  8192,
+  8192,
+  896,
+  896,
+  896,
+  8192,
+  0,
+  0,
+  0,
+  512,
+  512,
+  0,
+  512,
+  512,
+  0,
+  512,
+  128,
+  128,
+  512,
+  512
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "launches": [
+   {
+    "seed": 7000,
+    "ms": 0.0854,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "45830bf05d15c3ba801a044dddb795a5b28c488ed3adf3fa8a5076b716096a7c",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7000,
+    "ms": 0.0832,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "45830bf05d15c3ba801a044dddb795a5b28c488ed3adf3fa8a5076b716096a7c",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   },
+   {
+    "seed": 7001,
+    "ms": 0.0775,
+    "ok": true,
+    "bitwise_vs_original": true,
+    "digest": "dc41950991d6ef28661996f152f33d905bd62e7117b1be84aaf7d35c172f9668",
+    "check": {
+     "ref_ok": true,
+     "ref_err_over_tol": 0.0,
+     "ref_bad": 0,
+     "sentinel_elements": 0
+    }
+   }
+  ],
+  "bitwise_vs_original": true,
+  "kernel": "matmul_persistent_subtile.sm_100a",
+  "harness": "hw/triton/run.py",
+  "launch": {
+   "grid": [
+    64,
+    1,
+    1
+   ],
+   "block": 256,
+   "smem": 180272
+  },
+  "part": "triton_b200"
+ }
+}

@@ -1,0 +1,32 @@
+diff --git a/csrc/kernels/legacy/internode_ll.cu b/csrc/kernels/legacy/internode_ll.cu
+index 9ede8e40f..b1ff80d7c 100644
+--- a/csrc/kernels/legacy/internode_ll.cu
++++ b/csrc/kernels/legacy/internode_ll.cu
+@@ -1060,6 +1060,7 @@ LOW_LATENCY_COMBINE_RECV:
+                             num_casted = (info >> 1) + (info & 1);
+                         }
+                         int num_tma_bytes = num_casted * kNumLogFMTPerWarpBytes + (num_decode_warps - num_casted) * kNumBF16PerWarpBytes;
++                        fence_view_async_shared();
+                         tma_load_1d(
+                             tma_ld_buffers[stage_idx], buffer + (kUseLogFMT ? kNumMetaBytes : 0), full_barriers[stage_idx], num_tma_bytes);
+                         mbarrier_arrive_and_expect_tx(full_barriers[stage_idx], num_tma_bytes);
+diff --git a/csrc/kernels/legacy/utils.cuh b/csrc/kernels/legacy/utils.cuh
+index d6ee6a418..a28d8b864 100644
+--- a/csrc/kernels/legacy/utils.cuh
++++ b/csrc/kernels/legacy/utils.cuh
+@@ -382,6 +382,15 @@ __device__ __forceinline__ void tma_store_fence() {
+     asm volatile("fence.proxy.async.shared::cta;");
+ }
+ 
++__device__ __forceinline__ void fence_view_async_shared() {
++    asm volatile (
++        "{\n\t"
++        "fence.proxy.async.shared::cta; \n"
++        "}"
++        ::
++        : "memory");
++}
++
+ constexpr uint64_t kEvictFirst = 0x12f0000000000000;
+ constexpr uint64_t kEvictNormal = 0x1000000000000000;
+ 

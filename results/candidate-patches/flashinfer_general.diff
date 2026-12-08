@@ -1,0 +1,62 @@
+--- a/csrc/msa_decode_nvfp4_specialized.cu
++++ b/csrc/msa_decode_nvfp4_specialized.cu
+@@ -257,6 +257,11 @@
+          e.seqlen_q == 1 && pinned_split_for(e.total_q, e.num_pages) == 1;
+ }
+ 
++// Orders generic st.shared before tcgen05.mma reads it via the async proxy.
++__device__ __forceinline__ void fence_proxy_async_smem() {
++  asm volatile("fence.proxy.async.shared::cta;" ::: "memory");
++}
++
+ namespace general {
+ 
+ constexpr int kHeadDim = 128;
+@@ -932,6 +937,7 @@
+   }
+   // All warps publish Q/K, but only warp 0 consumes those tiles for QK.
+   // Producers arrive and advance into V staging while warp 0 waits.
++  fence_proxy_async_smem();
+   if (warp == 0)
+     asm volatile("bar.sync 1, 512;" ::: "memory");
+   else
+@@ -994,6 +1000,7 @@
+       }
+       if (loaded) tmem_wait_ld();
+     }
++    fence_proxy_async_smem();
+     __syncthreads();
+ 
+     // ---- Softmax over both pages: warp `shead` owns query head `shead` ----
+@@ -1064,6 +1071,7 @@
+     // Only warps 0..3 consume P/O. Other warps publish their probability rows
+     // and immediately advance toward the next K stage. Every consumer warp
+     // derives the same CTA-wide origin decision with one shared load per lane.
++    fence_proxy_async_smem();
+     if (warp < 4)
+       asm volatile("bar.sync 2, 512;" ::: "memory");
+     else
+@@ -1128,7 +1136,11 @@
+ 
+     // The epilogue begins with its own CTA/cluster rendezvous, so only an
+     // intermediate iteration needs to protect the next QK shared-memory tile.
++    fence_proxy_async_smem();
+     if (it + 1 < nbatch) __syncthreads();
++    // Warp 0 issues the next QK tcgen05.mma at the loop top: order it after this barrier,
++    // as the pinned family does.
++    asm volatile("tcgen05.fence::after_thread_sync;");
+   }
+ 
+   float run_sum = run_sum2.x + run_sum2.y;
+@@ -1484,11 +1496,6 @@
+ 
+ __device__ __forceinline__ void tmem_wait_st() { asm volatile("tcgen05.wait::st.sync.aligned;"); }
+ 
+-// Orders generic st.shared before tcgen05.mma reads it via the async proxy.
+-__device__ __forceinline__ void fence_proxy_async_smem() {
+-  asm volatile("fence.proxy.async.shared::cta;" ::: "memory");
+-}
+-
+ __device__ __forceinline__ float ex2(float x) { return exp2f(x); }
+ 
+ __device__ __forceinline__ float warp_max(float x) {

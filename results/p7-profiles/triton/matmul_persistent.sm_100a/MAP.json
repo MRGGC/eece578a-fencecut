@@ -1,0 +1,892 @@
+{
+ "version": 1,
+ "mode": "keys",
+ "file": "corpus/out/triton/matmul_persistent.sm_100a.ptx",
+ "sha256": "77b66148a35f8333eee762a852627099c886d6d43a88607c9e430f687d5a23ed",
+ "symbol": "__fencecut_prof",
+ "declared": "added",
+ "capacity": 64,
+ "counters": [
+  {
+   "i": 0,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    0
+   ],
+   "stmt": 14,
+   "line": 53,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 1,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    0,
+    6
+   ],
+   "stmt": 14,
+   "line": 53,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 2,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    1
+   ],
+   "stmt": 54,
+   "line": 99,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 3,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    1,
+    0
+   ],
+   "stmt": 54,
+   "line": 99,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 4,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    2
+   ],
+   "stmt": 70,
+   "line": 116,
+   "site": "After",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 5,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    3
+   ],
+   "stmt": 96,
+   "line": 142,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 6,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    3,
+    88
+   ],
+   "stmt": 126,
+   "line": 173,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 40
+  },
+  {
+   "i": 7,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    3,
+    1
+   ],
+   "stmt": 132,
+   "line": 181,
+   "site": "FallInto",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 8,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    3,
+    0
+   ],
+   "stmt": 132,
+   "line": 181,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 9,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    4
+   ],
+   "stmt": 134,
+   "line": 183,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 10,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    5
+   ],
+   "stmt": 226,
+   "line": 293,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 11,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    5,
+    167
+   ],
+   "stmt": 230,
+   "line": 298,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 12,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    5,
+    174
+   ],
+   "stmt": 238,
+   "line": 309,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 13,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    5,
+    179
+   ],
+   "stmt": 244,
+   "line": 318,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 14,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    5,
+    0
+   ],
+   "stmt": 250,
+   "line": 326,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 15,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    6
+   ],
+   "stmt": 276,
+   "line": 353,
+   "site": "After",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 16,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    7
+   ],
+   "stmt": 280,
+   "line": 357,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 17,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    7,
+    202
+   ],
+   "stmt": 282,
+   "line": 360,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 18,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    7,
+    208
+   ],
+   "stmt": 289,
+   "line": 370,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 19,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    7,
+    214
+   ],
+   "stmt": 296,
+   "line": 380,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 20,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    7,
+    0
+   ],
+   "stmt": 300,
+   "line": 386,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 21,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    8
+   ],
+   "stmt": 324,
+   "line": 411,
+   "site": "After",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 22,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    9
+   ],
+   "stmt": 331,
+   "line": 420,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 23,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    9,
+    1
+   ],
+   "stmt": 331,
+   "line": 420,
+   "site": "FallInto",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 24,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    9,
+    0
+   ],
+   "stmt": 331,
+   "line": 420,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 25,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    10,
+    1
+   ],
+   "stmt": 337,
+   "line": 426,
+   "site": "FallInto",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 26,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    11
+   ],
+   "stmt": 343,
+   "line": 435,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 27,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    11,
+    0
+   ],
+   "stmt": 345,
+   "line": 437,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 28,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    12
+   ],
+   "stmt": 354,
+   "line": 448,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 29,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    12,
+    248
+   ],
+   "stmt": 354,
+   "line": 448,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 8
+  },
+  {
+   "i": 30,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    13
+   ],
+   "stmt": 379,
+   "line": 487,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 31,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    13,
+    271
+   ],
+   "stmt": 381,
+   "line": 490,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 32,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    13,
+    277
+   ],
+   "stmt": 388,
+   "line": 500,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 33,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    13,
+    283
+   ],
+   "stmt": 395,
+   "line": 510,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 1
+  },
+  {
+   "i": 34,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    13,
+    0
+   ],
+   "stmt": 402,
+   "line": 519,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 35,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    14
+   ],
+   "stmt": 443,
+   "line": 561,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 36,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    15
+   ],
+   "stmt": 457,
+   "line": 575,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 37,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    15,
+    1
+   ],
+   "stmt": 457,
+   "line": 575,
+   "site": "FallInto",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 38,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    16
+   ],
+   "stmt": 467,
+   "line": 585,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 39,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    16,
+    0
+   ],
+   "stmt": 467,
+   "line": 585,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 40,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    17
+   ],
+   "stmt": 491,
+   "line": 610,
+   "site": "After",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 41,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    18
+   ],
+   "stmt": 503,
+   "line": 622,
+   "site": "After",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 42,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    20
+   ],
+   "stmt": 520,
+   "line": 644,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 43,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    20,
+    0
+   ],
+   "stmt": 521,
+   "line": 645,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 70
+  },
+  {
+   "i": 44,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    21
+   ],
+   "stmt": 538,
+   "line": 664,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 10
+  },
+  {
+   "i": 45,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    21,
+    394
+   ],
+   "stmt": 538,
+   "line": 664,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 10
+  },
+  {
+   "i": 46,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    22
+   ],
+   "stmt": 561,
+   "line": 701,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 47,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    24
+   ],
+   "stmt": 584,
+   "line": 729,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 48,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    24,
+    430
+   ],
+   "stmt": 586,
+   "line": 732,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 10
+  },
+  {
+   "i": 49,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    24,
+    438
+   ],
+   "stmt": 595,
+   "line": 744,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 10
+  },
+  {
+   "i": 50,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    24,
+    444
+   ],
+   "stmt": 602,
+   "line": 754,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 10
+  },
+  {
+   "i": 51,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    24,
+    0
+   ],
+   "stmt": 604,
+   "line": 758,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 52,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    25
+   ],
+   "stmt": 956,
+   "line": 1114,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 80
+  },
+  {
+   "i": 53,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    25,
+    677
+   ],
+   "stmt": 979,
+   "line": 1138,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 40
+  },
+  {
+   "i": 54,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    26
+   ],
+   "stmt": 986,
+   "line": 1147,
+   "site": "After",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 55,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    27
+   ],
+   "stmt": 989,
+   "line": 1150,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 56,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    27,
+    0
+   ],
+   "stmt": 991,
+   "line": 1152,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 57,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    28
+   ],
+   "stmt": 992,
+   "line": 1154,
+   "site": "After",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 58,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    30
+   ],
+   "stmt": 1003,
+   "line": 1170,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 59,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "edge",
+    30,
+    0
+   ],
+   "stmt": 1003,
+   "line": 1170,
+   "site": "Split",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 60,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    31
+   ],
+   "stmt": 1359,
+   "line": 1530,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 61,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "run",
+    31,
+    942
+   ],
+   "stmt": 1399,
+   "line": 1571,
+   "site": "Before",
+   "guarded": true,
+   "static_w": 4
+  },
+  {
+   "i": 62,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    32
+   ],
+   "stmt": 1414,
+   "line": 1597,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  },
+  {
+   "i": 63,
+   "entry": "matmul_kernel_tma_persistent",
+   "key": [
+    "block",
+    33
+   ],
+   "stmt": 1424,
+   "line": 1613,
+   "site": "Before",
+   "guarded": false,
+   "static_w": 8
+  }
+ ],
+ "entries": {
+  "matmul_kernel_tma_persistent": {
+   "fingerprint": "2f704903b4dd1f6b0e415dd8ab859057ec9615be",
+   "counters": 64,
+   "cuttable_edges": 192,
+   "keys": {
+    "block": 30,
+    "run": 18,
+    "edge": 16
+   },
+   "fence_counters": 0,
+   "fences": 3,
+   "fences_without_slot": []
+  }
+ }
+}

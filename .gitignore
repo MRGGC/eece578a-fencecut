@@ -1,0 +1,47 @@
+# --- Environment and fetched sources (setup.sh) ----------------------------------------------
+.venv/
+third_party/
+__pycache__/
+*.pyc
+.pytest_cache/
+# --- Unpacked from data/*.tar.xz (setup.sh) or rebuilt ----------------------------------------
+corpus/out/
+build/
+results/raw/
+*.cubin
+
+# --- Outputs that reproduce.sh regenerates ---------------------------------------------------
+# The tables (*.md, their .json, plots) stay tracked, so the results can be read without running
+# anything; bulky rows and run logs (wall times, memory) do not. Grouped by the stage that writes them.
+# static
+results/checker.jsonl
+results/checker-signatures.json
+results/async-generic.json
+results/graph-stats.json
+results/place.jsonl
+results/place-strict-unweighted.jsonl
+results/place-files.jsonl
+results/place-strict-unweighted-files.jsonl
+results/place-strict-unweighted-summary.json
+results/place-demo/cutlass_ex52.relaxed.ptx
+results/place-demo/cutlass_ex77.relaxed.ptx
+results/litmus-replace/*/
+# profiled
+results/profiled-place.jsonl
+results/profiled-place-summary.json
+results/profiled-counters.json
+# bugs
+results/known-bugs-checker.jsonl
+results/known-bugs-checker-signatures.json
+results/known-bugs-checker-after.jsonl
+results/known-bugs-checker-after-signatures.json
+results/known-bugs-checker-summary.json
+results/known-bugs-checker-after-summary.json
+results/known-bugs-recall.json
+results/known-bugs-recall.md
+results/known-bugs-triage-after-todo.json
+# hw
+results/timing.json
+
+# --- GPU reruns (reproduce.sh gpu): kept apart from the tables in results/ ------------------
+results/rerun/

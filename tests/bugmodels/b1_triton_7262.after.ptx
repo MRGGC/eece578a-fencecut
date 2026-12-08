@@ -1,0 +1,112 @@
+// PTX model of b1_triton_7262 (Triton PR #7262), version `after`: Triton 3.5.0 compiling
+// corpus/src/triton_issue7262.py:persistent_rmsnorm_tma (BLOCK_M=64, N=128, 4 warps, sm_90a).
+// Hand-written (agent B, P8 wave 1a) from the source, the pass and Triton's lowering; `.loc` lines
+// are those of the staged triton_issue7262_kernels.py (14 = the x_desc.load line, 15 = tl.sum).
+// Per iteration of the persistent loop (TTGIR, from the MLIR dump only):
+//   the TMA destination x (64x128 fp16, offset 0) and its mbarrier (offset 16384) are allocated in
+//   the loop: thread 0 inits the mbarrier, bar.sync, thread 0 expect_tx, bar.sync (membar: the
+//   reload of x after the previous iteration's reads), elected lanes of warps 0-1 issue the TMA
+//   load (two 64-column boxes), bar.sync, all threads wait on the mbarrier, bar.sync, thread 0
+//   invalidates it; every thread reads x (local_load: ld.shared, 64 per thread, 2 kept); the row
+//   sum crosses warps through a scratch buffer at offset 0 that aliases x: bar.sync, st.shared
+//   partials, bar.sync, ld.shared + st.shared, bar.sync, ld.shared; then st.global of y.
+// Triton 3.5.0's ProxyFenceInsertion (after shared-memory allocation): the TMA load into x
+// (offset 0) meets pending generic reads/writes of an intersecting interval (the previous
+// iteration's local_load of x and the scratch at offset 0; mbarrier ops are filtered out), so it
+// inserts fence_async_shared right before the TMA op; Membar's barrier for the same hazard is
+// inserted later, between them. Every thread runs the fence, then bar.sync, then the elected issue.
+.version 8.7
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 16 .b8 global_smem[];
+
+.visible .entry persistent_rmsnorm_tma(
+	.param .align 64 .b8 persistent_rmsnorm_tma_param_0[128],
+	.param .u64 persistent_rmsnorm_tma_param_1,
+	.param .u64 persistent_rmsnorm_tma_param_2,
+	.param .u32 persistent_rmsnorm_tma_param_3
+)
+.reqntid 128
+{
+	.reg .pred 	%p<16>;
+	.reg .b16 	%rs<8>;
+	.reg .b32 	%r<64>;
+	.reg .b64 	%rd<16>;
+	.reg .f32 	%f<16>;
+
+	.loc	1 9 0
+	mov.b64 	%rd1, persistent_rmsnorm_tma_param_0;
+	cvta.param.u64 	%rd2, %rd1;
+	ld.param.u64 	%rd3, [persistent_rmsnorm_tma_param_2];
+	ld.param.u32 	%r1, [persistent_rmsnorm_tma_param_3];
+	mov.u32 	%r2, %ctaid.x;
+	mov.u32 	%r3, %tid.x;
+	setp.eq.s32 	%p1, %r3, 0;
+	setp.lt.u32 	%p2, %r3, 64;
+	and.b32 	%r4, %r3, 31;
+	shr.u32 	%r5, %r3, 5;
+	setp.eq.s32 	%p3, %r4, 0;
+	mov.u32 	%r6, global_smem;
+	add.s32 	%r7, %r6, 16384;
+	shl.b32 	%r8, %r5, 13;
+	add.s32 	%r9, %r6, %r8;
+	shl.b32 	%r10, %r4, 1;
+	add.s32 	%r11, %r6, %r10;
+	shl.b32 	%r12, %r5, 2;
+	add.s32 	%r13, %r6, %r12;
+	mov.u32 	%r20, %r2;
+	.loc	1 13 0
+	setp.ge.s32 	%p8, %r20, %r1;
+	@%p8 bra.uni 	$L__END;
+$L__BB0_LOOP:
+	.loc	1 14 0
+	@%p1 mbarrier.init.shared::cta.b64 	[%r7], 1;
+	bar.sync 	0;
+	@%p1 mbarrier.arrive.expect_tx.shared.b64 	_, [%r7], 16384;
+	fence.proxy.async.shared::cta;
+	bar.sync 	0;
+	elect.sync 	%r21|%p4, -1;
+	and.pred 	%p5, %p2, %p4;
+	shl.b32 	%r22, %r20, 6;
+	shl.b32 	%r23, %r5, 6;
+	@%p5 cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%r9], [%rd2, {%r23, %r22}], [%r7];
+	bar.sync 	0;
+	mov.b32 	%r24, 0;
+$L__WAIT:
+	mbarrier.try_wait.parity.shared.b64 	%p6, [%r7], %r24;
+	@!%p6 bra.uni 	$L__WAIT;
+	bar.sync 	0;
+	@%p1 mbarrier.inval.shared::cta.b64 	[%r7];
+	ld.shared.b16 	%rs1, [%r11];
+	ld.shared.b16 	%rs2, [%r11+256];
+	cvt.f32.f16 	%f1, %rs1;
+	cvt.f32.f16 	%f2, %rs2;
+	mul.f32 	%f3, %f1, %f1;
+	shfl.sync.bfly.b32 	%f4, %f3, 16, 31, -1;
+	add.f32 	%f3, %f3, %f4;
+	.loc	1 15 0
+	bar.sync 	0;
+	@%p3 st.shared.b32 	[%r13], %f3;
+	bar.sync 	0;
+	@%p2 ld.shared.b32 	%f5, [%r13];
+	shfl.sync.bfly.b32 	%f6, %f5, 2, 31, -1;
+	add.f32 	%f5, %f5, %f6;
+	@%p2 st.shared.b32 	[%r13], %f5;
+	bar.sync 	0;
+	ld.shared.b32 	%f7, [%r6];
+	rsqrt.approx.f32 	%f8, %f7;
+	.loc	1 18 0
+	mul.f32 	%f9, %f1, %f8;
+	mul.wide.u32 	%rd4, %r3, 2;
+	add.s64 	%rd5, %rd3, %rd4;
+	cvt.rn.f16.f32 	%rs3, %f9;
+	st.global.b16 	[%rd5], %rs3;
+	.loc	1 13 0
+	add.s32 	%r20, %r20, 132;
+	setp.lt.s32 	%p7, %r20, %r1;
+	@%p7 bra.uni 	$L__BB0_LOOP;
+$L__END:
+	ret;
+}
+	.file	1 "build/bugs/stage/b1_triton_7262/triton_issue7262_kernels.py"

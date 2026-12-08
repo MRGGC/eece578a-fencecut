@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "map_sha256": "d5963c2ee5a4c216b90b323884153ff3de743164bac7aa7b70b32e5326981f5f",
+ "file": "corpus/out/tilelang/fa_fwd.sm_100a.ptx",
+ "arch": "sm_100a",
+ "gpu": "NVIDIA B200",
+ "gpu_uuid": "GPU-ad4c921a-89f3-3d69-ab12-643554625ed1",
+ "shape": {
+  "name": "b1h1s256d64",
+  "args": {
+   "batch": 1,
+   "heads": 1,
+   "seq": 256,
+   "dim": 64,
+   "causal": false,
+   "grid": [
+    4,
+    1,
+    1
+   ],
+   "block": 256,
+   "smem": 24576
+  }
+ },
+ "tiles": 4,
+ "launches": 4,
+ "counts": [
+  32,
+  32,
+  4,
+  32,
+  32,
+  4,
+  32,
+  32,
+  4,
+  32,
+  16,
+  12,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  16,
+  64,
+  48,
+  16,
+  16,
+  64,
+  64,
+  64,
+  48,
+  16,
+  16,
+  4,
+  32
+ ],
+ "varying": [],
+ "check": {
+  "ok": true,
+  "kind": "bitwise equal to the original's output (per seed) + reference rows",
+  "bitwise_equal_launches": 4,
+  "ref_max_err_over_tol": 0.0575,
+  "seeds": [
+   6000,
+   6001
+  ],
+  "original_deterministic": true,
+  "inputs_intact": true,
+  "truncated": false
+ },
+ "harness": {
+  "runner": "hw/tilelang/run.py",
+  "kernel": "fa_fwd.sm_100a",
+  "variant": "prof",
+  "launch_order": [
+   [
+    6000,
+    0
+   ],
+   [
+    6000,
+    1
+   ],
+   [
+    6001,
+    0
+   ],
+   [
+    6001,
+    1
+   ]
+  ]
+ }
+}

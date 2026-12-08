@@ -1,0 +1,29 @@
+# Figure 2: is a fence in the rare branch cheaper than the join? (2026-12-04)
+#
+# 1. Saved rows (results/place.jsonl, optimize, sm_90a). Both shipped variants cost the same:
+#      fig2_guide  (fence in every thread before the join bar.sync, fig2.cu:85-86):  strict cost 44 = shipped 44, LB 44 exact, extra:shipped+none
+#      fig2_mincut (fence in every thread inside the rare branch, fig2.cu:81-82):     strict cost 44 = shipped 44, LB 44 exact, extra:shipped+none
+#    In fig2_mincut nvcc gives the rare branch one exit block ($L__BB0_22, fence at its PTX 301), so its fence is
+#    1 edge x depth 1 x 4 warps = 40, the same as the join fence (fig2_guide PTX 299). Static weights tie them.
+#
+# 2. On fig2_none's own CFG (corpus/out/synthetic/fig2_none.sm_90a.ptx) the rare region leaves through two edges
+#    into the join block $L__BB0_21: `@%p15 bra $L__BB0_21` (270) and the fall-through after the inner loop (288).
+#    Scratch variant fig2_rare: fig2_none + fences before 170, before 270 and after 288 (the fall-through edge).
+#      scripts/capped.sh -m 3G .venv/bin/fencecut check <scratch>/fig2_rare.sm_90a.ptx --reading all
+#      scripts/capped.sh -m 3G .venv/bin/fencecut optimize <scratch>/fig2_rare.sm_90a.ptx -o <scratch>/fig2_rare.opt.ptx --mode strict
+#    fig2
+#      verdict   relaxed clean, strict clean, issuer unfenced, defensive unfenced
+#      relaxed   0 findings (-)
+#      strict    0 findings (-)
+#    == fig2: 0 added, 2 kept, 0 removed, 1 pinned; cost 80 static units, lower bound 40, shipped 80; extra:shipped+none
+#      pinned fence 170: mbarrier.init neighbour
+#      note: optimize safety: 1 re-solve(s); kept {138: 'async->generic route'}
+#    wrote /tmp/claude-1000/s/458315569291/scratchpad/fig2_rare.opt.ptx: 0 fence(s) added
+#    The two rare-branch fences cost 80 (2 x 10 x 4 warps; the prologue fence at 170 is pinned, so not counted),
+#    twice the join's 40. (The optimizer keeps them here because removing them opens an async->generic route;
+#    that does not change the comparison.)
+#
+# Reading: the static weight of an edge is 10^depth x warps whatever the branch probability, so a rare-branch fence
+# is never cheaper than the join fence (equal on fig2_mincut's CFG, dearer on fig2_none's). The strict optimum of
+# fig2_none fences at the join (before PTX 292), on the path every iteration takes. Only profiled weights could
+# make the rare edges cheap.

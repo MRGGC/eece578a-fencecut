@@ -1,0 +1,133 @@
+kernel,placement,mean_per_tile,shapes
+cutlass/gemm_sm100_1sm_c1.sm_100a,shipped,23.0,4
+cutlass/gemm_sm100_1sm_c1.sm_100a,at-use,122.0,4
+cutlass/gemm_sm100_1sm_c1.sm_100a,static relaxed,27.0,4
+cutlass/gemm_sm100_1sm_c1.sm_100a,static strict,27.5029296875,4
+cutlass/gemm_sm100_1sm_c1.sm_100a,profiled relaxed,27.0,4
+cutlass/gemm_sm100_1sm_c1.sm_100a,profiled strict,27.5029296875,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,shipped,22.5,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,at-use,22.5,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,static relaxed,22.5,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,static strict,27.0029296875,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,profiled relaxed,22.5,4
+cutlass/gemm_sm100_2sm_c2.sm_100a,profiled strict,27.0029296875,4
+cutlass/gemm_sm90_coop_c1.sm_90a,shipped,32.0,4
+cutlass/gemm_sm90_coop_c1.sm_90a,at-use,173.0,4
+cutlass/gemm_sm90_coop_c1.sm_90a,static relaxed,11.0,4
+cutlass/gemm_sm90_coop_c1.sm_90a,static strict,32.0,4
+cutlass/gemm_sm90_coop_c1.sm_90a,profiled relaxed,8.1953125,4
+cutlass/gemm_sm90_coop_c1.sm_90a,profiled strict,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,shipped,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,at-use,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,static relaxed,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,static strict,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,profiled relaxed,32.0,4
+cutlass/gemm_sm90_coop_c2.sm_90a,profiled strict,32.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,shipped,32.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,at-use,107.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,static relaxed,11.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,static strict,32.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,profiled relaxed,11.0,4
+cutlass/gemm_sm90_pingpong_c1.sm_90a,profiled strict,32.0,4
+synthetic/fig2_none.sm_100a,shipped,0.0,8
+synthetic/fig2_none.sm_100a,at-use,3.0,8
+synthetic/fig2_none.sm_100a,static relaxed,2.0,8
+synthetic/fig2_none.sm_100a,static strict,4.062624007936508,8
+synthetic/fig2_none.sm_100a,profiled relaxed,1.7853422619047619,8
+synthetic/fig2_none.sm_100a,profiled strict,1.7853422619047619,8
+synthetic/fig2_none.sm_90a,shipped,0.0,8
+synthetic/fig2_none.sm_90a,at-use,3.0,8
+synthetic/fig2_none.sm_90a,static relaxed,2.0,8
+synthetic/fig2_none.sm_90a,static strict,4.062624007936508,8
+synthetic/fig2_none.sm_90a,profiled relaxed,1.7853422619047619,8
+synthetic/fig2_none.sm_90a,profiled strict,1.7853422619047619,8
+tilelang/fa_fwd.sm_100a,shipped,1.0,1
+tilelang/fa_fwd.sm_100a,at-use,9.0,1
+tilelang/fa_fwd.sm_100a,static relaxed,9.0,1
+tilelang/fa_fwd.sm_100a,static strict,37.0,1
+tilelang/fa_fwd.sm_100a,profiled relaxed,9.0,1
+tilelang/fa_fwd.sm_100a,profiled strict,37.0,1
+tilelang/fa_fwd.sm_90a,shipped,1.0,1
+tilelang/fa_fwd.sm_90a,at-use,1.0,1
+tilelang/fa_fwd.sm_90a,static relaxed,1.0,1
+tilelang/fa_fwd.sm_90a,static strict,4.0,1
+tilelang/fa_fwd.sm_90a,profiled relaxed,1.0,1
+tilelang/fa_fwd.sm_90a,profiled strict,4.0,1
+tilelang/fa_fwd_causal.sm_100a,shipped,1.0,1
+tilelang/fa_fwd_causal.sm_100a,at-use,67.0,1
+tilelang/fa_fwd_causal.sm_100a,static relaxed,34.0,1
+tilelang/fa_fwd_causal.sm_100a,static strict,273.0,1
+tilelang/fa_fwd_causal.sm_100a,profiled relaxed,34.0,1
+tilelang/fa_fwd_causal.sm_100a,profiled strict,273.0,1
+tilelang/fa_fwd_perf.sm_100a,shipped,1.0,1
+tilelang/fa_fwd_perf.sm_100a,at-use,129.0,1
+tilelang/fa_fwd_perf.sm_100a,static relaxed,65.0,1
+tilelang/fa_fwd_perf.sm_100a,static strict,521.0,1
+tilelang/fa_fwd_perf.sm_100a,profiled relaxed,65.0,1
+tilelang/fa_fwd_perf.sm_100a,profiled strict,521.0,1
+tilelang/issue2634_dense.sm_90a,shipped,16.0,1
+tilelang/issue2634_dense.sm_90a,at-use,16.0,1
+tilelang/issue2634_dense.sm_90a,static relaxed,16.0,1
+tilelang/issue2634_dense.sm_90a,static strict,144.0,1
+tilelang/issue2634_dense.sm_90a,profiled relaxed,16.0,1
+tilelang/issue2634_dense.sm_90a,profiled strict,144.0,1
+triton/attn_fwd.sm_100a,shipped,8.0,3
+triton/attn_fwd.sm_100a,at-use,300.0,3
+triton/attn_fwd.sm_100a,static relaxed,13.0,3
+triton/attn_fwd.sm_100a,static strict,13.0,3
+triton/attn_fwd.sm_100a,profiled relaxed,13.0,3
+triton/attn_fwd.sm_100a,profiled strict,13.0,3
+triton/attn_fwd.sm_90a,shipped,8.0,3
+triton/attn_fwd.sm_90a,at-use,228.0,3
+triton/attn_fwd.sm_90a,static relaxed,16.0,3
+triton/attn_fwd.sm_90a,static strict,16.0,3
+triton/attn_fwd.sm_90a,profiled relaxed,16.0,3
+triton/attn_fwd.sm_90a,profiled strict,16.0,3
+triton/attn_fwd_causal.sm_100a,shipped,8.0,3
+triton/attn_fwd_causal.sm_100a,at-use,172.0,3
+triton/attn_fwd_causal.sm_100a,static relaxed,13.0,3
+triton/attn_fwd_causal.sm_100a,static strict,13.0,3
+triton/attn_fwd_causal.sm_100a,profiled relaxed,13.0,3
+triton/attn_fwd_causal.sm_100a,profiled strict,13.0,3
+triton/attn_fwd_causal.sm_90a,shipped,8.0,3
+triton/attn_fwd_causal.sm_90a,at-use,132.0,3
+triton/attn_fwd_causal.sm_90a,static relaxed,16.0,3
+triton/attn_fwd_causal.sm_90a,static strict,16.0,3
+triton/attn_fwd_causal.sm_90a,profiled relaxed,16.0,3
+triton/attn_fwd_causal.sm_90a,profiled strict,16.0,3
+triton/attn_fwd_ws.sm_100a,shipped,7.0,3
+triton/attn_fwd_ws.sm_100a,at-use,299.0,3
+triton/attn_fwd_ws.sm_100a,static relaxed,143.0,3
+triton/attn_fwd_ws.sm_100a,static strict,332.0,3
+triton/attn_fwd_ws.sm_100a,profiled relaxed,119.0,3
+triton/attn_fwd_ws.sm_100a,profiled strict,332.0,3
+triton/matmul_persistent.sm_100a,shipped,8.0,3
+triton/matmul_persistent.sm_100a,at-use,126.0,3
+triton/matmul_persistent.sm_100a,static relaxed,14.8671875,3
+triton/matmul_persistent.sm_100a,static strict,14.8671875,3
+triton/matmul_persistent.sm_100a,profiled relaxed,14.8671875,3
+triton/matmul_persistent.sm_100a,profiled strict,14.8671875,3
+triton/matmul_persistent.sm_90a,shipped,8.0,3
+triton/matmul_persistent.sm_90a,at-use,194.0,3
+triton/matmul_persistent.sm_90a,static relaxed,8.0,3
+triton/matmul_persistent.sm_90a,static strict,8.0,3
+triton/matmul_persistent.sm_90a,profiled relaxed,8.0,3
+triton/matmul_persistent.sm_90a,profiled strict,8.0,3
+triton/matmul_persistent_subtile.sm_100a,shipped,16.0,3
+triton/matmul_persistent_subtile.sm_100a,at-use,134.0,3
+triton/matmul_persistent_subtile.sm_100a,static relaxed,22.8671875,3
+triton/matmul_persistent_subtile.sm_100a,static strict,22.8671875,3
+triton/matmul_persistent_subtile.sm_100a,profiled relaxed,22.8671875,3
+triton/matmul_persistent_subtile.sm_100a,profiled strict,22.8671875,3
+triton/matmul_persistent_subtile.sm_90a,shipped,16.0,3
+triton/matmul_persistent_subtile.sm_90a,at-use,194.0,3
+triton/matmul_persistent_subtile.sm_90a,static relaxed,194.0,3
+triton/matmul_persistent_subtile.sm_90a,static strict,16.0,3
+triton/matmul_persistent_subtile.sm_90a,profiled relaxed,16.0,3
+triton/matmul_persistent_subtile.sm_90a,profiled strict,16.0,3
+triton/matmul_persistent_ws.sm_100a,shipped,16.0,3
+triton/matmul_persistent_ws.sm_100a,at-use,134.0,3
+triton/matmul_persistent_ws.sm_100a,static relaxed,43.46875,3
+triton/matmul_persistent_ws.sm_100a,static strict,46.520833333333336,3
+triton/matmul_persistent_ws.sm_100a,profiled relaxed,24.052083333333332,3
+triton/matmul_persistent_ws.sm_100a,profiled strict,44.231770833333336,3

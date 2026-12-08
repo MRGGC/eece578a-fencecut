@@ -1,0 +1,97 @@
+{
+ "job": "p9-main-g-h100",
+ "gpu": "h100",
+ "order_seed": 9100,
+ "note": "P9 main-G H100 (plan Part 3): R + K for the 3 Hopper GEMMs (dose series on coop_c1 at 4096x4096x64 and 8192x4096x64). L for a batch of about 2 ms from the pilots",
+ "defaults": {
+  "rounds": 200,
+  "warmup_s": 1.0,
+  "time_budget_s": 40,
+  "case_timeout_s": 150
+ },
+ "target_batch_ms": 2.0,
+ "kernels": [
+  {
+   "kernel": "coop_c1",
+   "shapes": [
+    "4096x4096x64",
+    "8192x4096x64"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "4096x4096x64": 128,
+    "8192x4096x64": 64
+   }
+  },
+  {
+   "kernel": "coop_c1",
+   "shapes": [
+    "8192x8192x64",
+    "2048x2048x2048",
+    "1024x2048x1024"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "8192x8192x64": 32,
+    "2048x2048x2048": 64,
+    "1024x2048x1024": 224
+   },
+   "variants": [
+    "shipped",
+    "aa",
+    "rd",
+    "or",
+    "oa",
+    "por",
+    "stripped",
+    "cold1",
+    "cold2",
+    "cold4"
+   ]
+  },
+  {
+   "kernel": "pingpong_c1",
+   "shapes": [
+    "4096x4096x64",
+    "8192x4096x64",
+    "8192x8192x64",
+    "2048x2048x2048",
+    "1024x2048x1024"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "4096x4096x64": 128,
+    "8192x4096x64": 64,
+    "8192x8192x64": 32,
+    "2048x2048x2048": 64,
+    "1024x2048x1024": 224
+   }
+  },
+  {
+   "kernel": "coop_c2",
+   "shapes": [
+    "4096x4096x64",
+    "8192x4096x64",
+    "8192x8192x64",
+    "2048x2048x2048",
+    "1024x2048x1024"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "4096x4096x64": 128,
+    "8192x4096x64": 64,
+    "8192x8192x64": 32,
+    "2048x2048x2048": 64,
+    "1024x2048x1024": 224
+   }
+  }
+ ]
+}

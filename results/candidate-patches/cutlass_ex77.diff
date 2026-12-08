@@ -1,0 +1,30 @@
+P11 draft patch (not applied anywhere; third_party/ is untouched). Base: CUTLASS v4.9.0 0383f97
+(main fec108a has the same lines per the 2026-12-06 planning check; re-checked in results/candidates-upstream.md).
+Apply from the CUTLASS repo root: git apply --check cutlass_ex77.diff
+
+Hunk, part 1 (C1): correction_empty() zeroes smem_o stage 0 with generic stores (:1208) and hands it to the
+epilogue's TMA store via producer_commit (:1224) with no generic->async proxy fence. Stage 1 already has one
+(:1228, :1244). Add the same fence_view_async_shared() before the stage-0 commit.
+
+Hunk, part 2 (C1b): correction_empty() writes stage 1 (:1227) before producer_acquire (:1229). Under the
+persistent tile scheduler the epilogue may still be reading stage 1 of the previous tile with its TMA store
+(epilogue :211; stage 1 is released only after tma_store_wait<0>, :220-227). Acquire first, then write, as
+correction() does (:1142 then :1144). No fence can fix this one; it is an ordering fix.
+
+--- a/examples/77_blackwell_fmha/collective/sm100_fmha_fwd_mainloop_tma_warpspecialized.hpp
++++ b/examples/77_blackwell_fmha/collective/sm100_fmha_fwd_mainloop_tma_warpspecialized.hpp
+@@ -1221,12 +1221,13 @@
+       }
+     }
+ 
++    cutlass::arch::fence_view_async_shared();
+     pipeline_epi.producer_commit(pipeline_epi_producer_state);
+     ++pipeline_epi_producer_state;
+ 
++    pipeline_epi.producer_acquire(pipeline_epi_producer_state);
+     copy(tiled_copy, tOrO, tOgO(_,_,_,_1{}));
+     cutlass::arch::fence_view_async_shared();
+-    pipeline_epi.producer_acquire(pipeline_epi_producer_state);
+ 
+     if (epilogue.params.ptr_LSE != nullptr) {
+       int row_idx = thread_idx + get<0>(TileShape{}) * get<0>(blk_coord) + get<0>(TileShapeQK{});

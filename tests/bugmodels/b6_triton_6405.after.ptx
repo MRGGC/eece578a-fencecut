@@ -1,0 +1,150 @@
+// PTX model of b6_triton_6405, version `after`: Triton 3.4.0, same kernel and settings as the
+// before (agent B, P8 wave 1a; probe opcode order; `.loc` lines as in the before).
+// 3.4.0 also pipelines the loop: A/B double-buffered (buffer k%2: A at (k%2)*49152, B 16384 above),
+// two mbarriers (98304, 98312; the TMEM slot at 98320, assumed) initialised before the loop,
+// iteration 0 peeled; iteration k >= 1 waits for the MMA of k-1 (which barrier and phase is not
+// visible from the opcodes: assumed), ld.global / bar.sync / st.shared A, ld.global / st.shared B.
+// PR #6405: every thread runs fence.proxy.async.shared::cta after its stores, before the bar.sync
+// that precedes the elected thread's tcgen05.mma (2 fences: the peeled iteration and the loop).
+.version 8.7
+.target sm_100a
+.address_size 64
+
+.extern .shared .align 16 .b8 global_smem[];
+
+.visible .entry matmul_kernel(
+	.param .u64 matmul_kernel_param_0,
+	.param .u64 matmul_kernel_param_1,
+	.param .u64 matmul_kernel_param_2,
+	.param .u32 matmul_kernel_param_3
+)
+.reqntid 256
+{
+	.reg .pred 	%p<16>;
+	.reg .b16 	%rs<8>;
+	.reg .b32 	%r<64>;
+	.reg .b64 	%rd<16>;
+
+	.loc	1 7 0
+	ld.param.u64 	%rd1, [matmul_kernel_param_0];
+	ld.param.u64 	%rd2, [matmul_kernel_param_1];
+	ld.param.u64 	%rd3, [matmul_kernel_param_2];
+	ld.param.u32 	%r1, [matmul_kernel_param_3];
+	mov.u32 	%r2, %tid.x;
+	setp.lt.u32 	%p1, %r2, 32;
+	setp.eq.s32 	%p2, %r2, 0;
+	mov.u32 	%r3, global_smem;
+	add.s32 	%r4, %r3, 98304;
+	add.s32 	%r5, %r3, 98320;
+	shl.b32 	%r6, %r2, 4;
+	add.s32 	%r7, %r3, %r6;
+	add.s32 	%r8, %r7, 16384;
+	mul.wide.u32 	%rd4, %r2, 16;
+	@%p1 tcgen05.alloc.cta_group::1.sync.aligned.shared::cta.b32 	[%r5], 256;
+	bar.sync 	0;
+	ld.shared.u32 	%r9, [%r5];
+	bar.sync 	0;
+	@%p1 tcgen05.relinquish_alloc_permit.cta_group::1.sync.aligned;
+	.loc	1 65 0
+	mov.b32 	%r10, 0;
+	@%p1 tcgen05.st.sync.aligned.32x32b.x1.b32 	[%r9], {%r10};
+	tcgen05.wait::st.sync.aligned;
+	bar.sync 	0;
+	.loc	1 59 0
+	add.s32 	%r11, %r4, 8;
+	@%p2 mbarrier.init.shared::cta.b64 	[%r4], 1;
+	bar.sync 	0;
+	@%p2 mbarrier.init.shared::cta.b64 	[%r11], 1;
+	.loc	1 62 0
+	add.s64 	%rd5, %rd1, %rd4;
+	ld.global.b16 	%rs1, [%rd5];
+	st.shared.b16 	[%r7], %rs1;
+	.loc	1 63 0
+	add.s64 	%rd6, %rd2, %rd4;
+	ld.global.b16 	%rs2, [%rd6];
+	st.shared.b16 	[%r8], %rs2;
+	.loc	1 65 0
+	fence.proxy.async.shared::cta;
+	bar.sync 	0;
+	elect.sync 	%r22|%p6, -1;
+	and.pred 	%p7, %p1, %p6;
+	shr.u32 	%r23, %r3, 4;
+	cvt.u64.u32 	%rd7, %r23;
+	or.b64 	%rd8, %rd7, 4611756662317916160;
+	add.s32 	%r24, %r3, 16384;
+	shr.u32 	%r25, %r24, 4;
+	cvt.u64.u32 	%rd9, %r25;
+	or.b64 	%rd10, %rd9, 4611756662317916160;
+	mov.b32 	%r26, 136380560;
+	setp.ne.s32 	%p8, %r1, 0;
+	@!%p7 bra 	$L__BB0_2;
+	tcgen05.mma.cta_group::1.kind::f16 	[%r9], %rd8, %rd10, %r26, 0;
+	tcgen05.commit.cta_group::1.mbarrier::arrive::one.b64 	[%r4];
+$L__BB0_2:
+	.loc	1 59 0
+	mov.u32 	%r20, 1;
+	bra.uni 	$L__BB0_3;
+$L__BB0_6:
+	add.s32 	%r20, %r20, 1;
+$L__BB0_3:
+	setp.ge.s32 	%p5, %r20, %r1;
+	@%p5 bra 	$L__BB0_7;
+	.loc	1 65 0
+	and.b32 	%r28, %r20, 1;
+	mad.lo.s32 	%r31, %r28, -8, %r11;
+	bfe.u32 	%r34, %r20, 1, 1;
+$L__WAIT:
+	mbarrier.try_wait.parity.shared.b64 	%p4, [%r31], %r34;
+	@!%p4 bra.uni 	$L__WAIT;
+	and.b32 	%r35, %r20, 1;
+	mul.lo.s32 	%r36, %r35, 49152;
+	add.s32 	%r37, %r7, %r36;
+	.loc	1 62 0
+	ld.global.b16 	%rs1, [%rd5];
+	bar.sync 	0;
+	st.shared.b16 	[%r37], %rs1;
+	.loc	1 63 0
+	ld.global.b16 	%rs2, [%rd6];
+	st.shared.b16 	[%r37+16384], %rs2;
+	.loc	1 65 0
+	fence.proxy.async.shared::cta;
+	bar.sync 	0;
+	@!%p7 bra 	$L__BB0_6;
+	mul.wide.u32 	%rd11, %r35, 3072;
+	add.s64 	%rd12, %rd8, %rd11;
+	add.s64 	%rd14, %rd10, %rd11;
+	mad.lo.s32 	%r43, %r35, 8, %r4;
+	tcgen05.mma.cta_group::1.kind::f16 	[%r9], %rd12, %rd14, %r26, 1;
+	tcgen05.commit.cta_group::1.mbarrier::arrive::one.b64 	[%r43];
+	bra.uni 	$L__BB0_6;
+$L__BB0_7:
+	.loc	1 59 0
+	setp.lt.s32 	%p9, %r1, 1;
+	@%p9 bra 	$L__BB0_9;
+	.loc	1 65 0
+	add.s32 	%r44, %r1, -1;
+	and.b32 	%r45, %r44, 1;
+	mad.lo.s32 	%r47, %r45, 8, %r4;
+	bfe.u32 	%r49, %r44, 1, 1;
+$L__WAIT2:
+	mbarrier.try_wait.parity.shared.b64 	%p10, [%r47], %r49;
+	@!%p10 bra.uni 	$L__WAIT2;
+$L__BB0_9:
+	.loc	1 59 0
+	bar.sync 	0;
+	@%p2 mbarrier.inval.shared::cta.b64 	[%r4];
+	bar.sync 	0;
+	@%p2 mbarrier.inval.shared::cta.b64 	[%r11];
+	.loc	1 65 0
+	tcgen05.ld.sync.aligned.32x32b.x1.b32 	{%r30}, [%r9];
+	tcgen05.wait::ld.sync.aligned;
+	.loc	1 81 0
+	st.shared.b16 	[%r7], %r30;
+	bar.sync 	0;
+	ld.shared.b16 	%rs3, [%r7];
+	add.s64 	%rd15, %rd3, %rd4;
+	st.global.b16 	[%rd15], %rs3;
+	@%p1 tcgen05.dealloc.cta_group::1.sync.aligned.b32 	%r9, 256;
+	ret;
+}
+	.file	1 "build/bugs/stage/b6_triton_6405/03_matrix_multiplication_kernels.py"

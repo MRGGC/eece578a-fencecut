@@ -1,0 +1,132 @@
+{
+ "job": "p9-main-t-h100",
+ "gpu": "h100",
+ "order_seed": 9150,
+ "note": "P9 main-T H100 (plan Part 3): K for Triton sm_90a, TileLang sm_90a + #2634 dense; F (Figure 2). L for a batch of about 2 ms from the pilots",
+ "defaults": {
+  "rounds": 200,
+  "warmup_s": 1.0,
+  "time_budget_s": 40,
+  "case_timeout_s": 150
+ },
+ "target_batch_ms": 2.0,
+ "kernels": [
+  {
+   "kernel": "fig2.sm_90a",
+   "shapes": [
+    "it64_rare0",
+    "it64_rare4",
+    "it64_rare64"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": 32,
+   "launch_us": 62
+  },
+  {
+   "kernel": "attn_fwd.sm_90a",
+   "shapes": [
+    "1x8x1024",
+    "2x16x2048",
+    "3x5x384"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "1x8x1024": 96,
+    "2x16x2048": 8,
+    "3x5x384": 192
+   },
+   "launch_us": {
+    "2x16x2048": 250
+   }
+  },
+  {
+   "kernel": "attn_fwd_causal.sm_90a",
+   "shapes": [
+    "1x8x1024",
+    "2x16x2048",
+    "3x5x384"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "1x8x1024": 128,
+    "2x16x2048": 16,
+    "3x5x384": 256
+   },
+   "launch_us": {
+    "1x8x1024": 16,
+    "2x16x2048": 130,
+    "3x5x384": 8
+   }
+  },
+  {
+   "kernel": "matmul_persistent.sm_90a",
+   "shapes": [
+    "2048x2048x2048",
+    "4096x4096x512",
+    "1000x1992x1048"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "2048x2048x2048": 96,
+    "4096x4096x512": 96,
+    "1000x1992x1048": 256
+   },
+   "launch_us": {
+    "2048x2048x2048": 24,
+    "4096x4096x512": 24,
+    "1000x1992x1048": 8
+   }
+  },
+  {
+   "kernel": "matmul_persistent_subtile.sm_90a",
+   "shapes": [
+    "2048x2048x2048",
+    "4096x4096x512",
+    "1000x1992x1048"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": {
+    "2048x2048x2048": 96,
+    "4096x4096x512": 96,
+    "1000x1992x1048": 256
+   },
+   "launch_us": {
+    "2048x2048x2048": 24,
+    "4096x4096x512": 24,
+    "1000x1992x1048": 8
+   }
+  },
+  {
+   "kernel": "fa_fwd.sm_90a",
+   "shapes": [
+    "b1h1s256d64"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": 416,
+   "launch_us": 4.7
+  },
+  {
+   "kernel": "issue2634_dense.sm_90a",
+   "shapes": [
+    "256x256x256"
+   ],
+   "data_seeds": [
+    1
+   ],
+   "L": 448,
+   "launch_us": 4.5
+  }
+ ]
+}

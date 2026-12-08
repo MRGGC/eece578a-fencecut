@@ -1,0 +1,50 @@
+# ex88, one warp-specialized forward entry (the n = 1 tie: shipped 8 = relaxed 8)
+# 2026-12-04. Checker only (no placer run on ex88). The entry was cut out of
+# corpus/out/cutlass/cutlass_ex88.sm_90a.ptx into a scratch file:
+#   header (input lines 1-13) + `.extern .shared .align 16 .b8 _ZN7cutlass4smemE[];` + input lines 66458-71889
+# so scratch line s = input line s + 66443 (and s + 66442 after the inserted fence in "move").
+# Entry: _ZN7cutlass13device_kernelINS_4fmha6kernel28FmhaKernelTmaWarpSpecialized...FmhaFwdEpilogue...IndividualTileScheduler (ntid 384)
+#
+# Input PTX lines (cutlass_ex88.sm_90a.ptx):
+#   71606  setp.gt.u32 %p137, %r95, 62   with %r95 = (tid & 127) + 31 (71445, 71605): warp 0 of each 128-thread consumer warpgroup issues (I = 2)
+#   71782, 71800  stmatrix (the epilogue's generic writes)
+#   71808  fence.proxy.async.shared::cta  (shipped, epi:736, before the barrier, all 8 consumer warps)
+#   71817  bar.sync %r726, %r727  (barrier 1, 128 threads)
+#   71820  @%p137 bra $L__BB22_64   (the issuer skip)
+#   71844  cp.async.bulk.tensor.4d.global.shared::cta  (the TMA store)
+#   71866  cp.async.bulk.wait_group.read 0
+#   71881  mbarrier.arrive.shared::cta.b64 [smem + 28816 + ...]   then ret (71887)
+# No loop encloses the epilogue (depth 0): IndividualTileScheduler, not persistent.
+#
+# Commands (from fencecut/):
+#   scripts/capped.sh -m 3G .venv/bin/fencecut check <scratch>/ex88_ws1.ptx --reading all
+#   scratch "drop": the fence at 71808 commented out
+#   scratch "move": drop + a fence just before the TMA store at 71844 (inside the issuer branch, cost 2 = I)
+#   scripts/capped.sh -m 3G .venv/bin/fencecut check <scratch file> --reading relaxed --findings 200
+#
+# Results
+#   unchanged: relaxed 0, strict 0 (verdict relaxed clean, strict clean)
+#   drop:      relaxed 25 findings (w->async-r po 2, w->async-r sync 36, w->async-w sync 12)
+#   move:      relaxed 24 findings, all `may-alias` (18 also W1-marked):
+#                18 consumer wgmma (m64n64k16 x6, m64n32k16 x12), 6 producer TMA loads (cp.async.bulk.tensor ... shared::cluster.global)
+#              every witness runs stmatrix -> bar.sync -> 71881 mbarrier.arrive -> [mbar] -> a mainloop try_wait -> the async op.
+# So the all-warp term here comes from the same kind of route as coop_c1's 4th fence (epilogue writes reaching mainloop async
+# ops through a may-sync edge), but through the final mbarrier.arrive, not a tile-loop back edge. Its buffers were NOT hand-checked.
+#
+# First findings of "move" (scratch line numbers):
+_ZN7cutlass13device_kernelINS_4fmha6kernel28FmhaKernelTmaWarpSpecializedINS1_10collective30FmhaMainloopTmaWarpSpecializedINS_6half_tEffN4cute5tupleIJNS7_1CILi128EEENS9_ILi64EEENS9_ILi32EEEEEENS8_IJiNS9_ILi1EEENS8_IJiiEEEEEESG_SG_NS4_12CausalFusionEJEEENS4_15FmhaFwdEpilogueIS6_fNS8_IJSB_SC_SB_EEEEENS2_23IndividualTileSchedulerEJEEEEEvNT_6ParamsE
+  verdict   relaxed unfenced
+  relaxed   24 findings (w->async-r sync 36, w->async-w sync 12)
+    [tier 1] pair w->async-r layer sync: wgmma.mma_async.sync.aligned.m64n64k16.f32.f16.f16 @1613 <- 2 source(s) 5339, 5357
+        tags W1-marked, alt-route-fenced, may-alias; triage hardware-window?
+        witness 5339 -> 5357 -> 5374 -> 5424 -> 5439 -> [mbar] -> 1444 -> 1572 -> 1613
+        source  <file 58>:91 < <file 39>:158 < <file 39>:185 < <file 57>:133 < ...
+        target  <file 44>:1384 < <file 39>:215 < <file 43>:425 < <file 42>:104 < ...
+    [tier 1] pair w->async-r layer sync: wgmma.mma_async.sync.aligned.m64n64k16.f32.f16.f16 @1633 <- 2 source(s) 5339, 5357
+        tags W1-marked, alt-route-fenced, may-alias; triage hardware-window?
+        witness 5339 -> 5357 -> 5374 -> 5424 -> ... (2 steps) -> 1444 -> 1572 -> 1613 -> 1633
+        source  <file 58>:91 < <file 39>:158 < <file 39>:185 < <file 57>:133 < ...
+        target  <file 44>:1384 < <file 39>:215 < <file 43>:425 < <file 42>:104 < ...
+    [tier 1] pair w->async-r layer sync: wgmma.mma_async.sync.aligned.m64n32k16.f32.f16.f16 @2436 <- 2 source(s) 5339, 5357
+        tags W1-marked, alt-route-fenced, may-alias; triage hardware-window?
+        witness 5339 -> 5357 -> 5374 -> 5424 -> 5439 -> [mbar] -> 2320 -> 2414 -> 2436

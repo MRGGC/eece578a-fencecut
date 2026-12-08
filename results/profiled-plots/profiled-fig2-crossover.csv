@@ -1,0 +1,113 @@
+kernel,shape,rare_fraction,placement,per_tile
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,at-use,3.0
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,static strict,4.063492063492063
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,profiled relaxed in,2.0
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,profiled strict in,2.0952380952380953
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,profiled relaxed,2.0952380952380953
+synthetic/fig2_none.sm_100a,it63_rare32,0.5079365079365079,profiled strict,2.0952380952380953
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,profiled relaxed in,0.0625
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,profiled strict in,0.0625
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,profiled relaxed,0.0625
+synthetic/fig2_none.sm_100a,it64_rare0,0.0,profiled strict,0.0625
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,profiled relaxed in,1.0625
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,profiled strict in,1.0625
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,profiled relaxed,1.0625
+synthetic/fig2_none.sm_100a,it64_rare16,0.25,profiled strict,1.0625
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,profiled relaxed in,1.5625
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,profiled strict in,1.5625
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,profiled relaxed,1.5625
+synthetic/fig2_none.sm_100a,it64_rare24,0.375,profiled strict,1.5625
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,profiled relaxed in,2.0
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,profiled strict in,2.0625
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,profiled relaxed,2.0625
+synthetic/fig2_none.sm_100a,it64_rare32,0.5,profiled strict,2.0625
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,profiled relaxed in,0.3125
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,profiled strict in,0.3125
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,profiled relaxed,0.3125
+synthetic/fig2_none.sm_100a,it64_rare4,0.0625,profiled strict,0.3125
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,profiled relaxed in,2.0
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,profiled strict in,3.0625
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,profiled relaxed,3.0625
+synthetic/fig2_none.sm_100a,it64_rare48,0.75,profiled strict,3.0625
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,at-use,3.0
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,static relaxed,2.0
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,static strict,4.0625
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,profiled relaxed in,2.0
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,profiled strict in,4.0625
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,profiled relaxed,4.0625
+synthetic/fig2_none.sm_100a,it64_rare64,1.0,profiled strict,4.0625
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,at-use,3.0
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,static strict,4.063492063492063
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,profiled relaxed in,2.0
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,profiled strict in,2.0952380952380953
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,profiled relaxed,2.0952380952380953
+synthetic/fig2_none.sm_90a,it63_rare32,0.5079365079365079,profiled strict,2.0952380952380953
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,profiled relaxed in,0.0625
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,profiled strict in,0.0625
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,profiled relaxed,0.0625
+synthetic/fig2_none.sm_90a,it64_rare0,0.0,profiled strict,0.0625
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,profiled relaxed in,1.0625
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,profiled strict in,1.0625
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,profiled relaxed,1.0625
+synthetic/fig2_none.sm_90a,it64_rare16,0.25,profiled strict,1.0625
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,profiled relaxed in,1.5625
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,profiled strict in,1.5625
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,profiled relaxed,1.5625
+synthetic/fig2_none.sm_90a,it64_rare24,0.375,profiled strict,1.5625
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,profiled relaxed in,2.0
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,profiled strict in,2.0625
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,profiled relaxed,2.0625
+synthetic/fig2_none.sm_90a,it64_rare32,0.5,profiled strict,2.0625
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,profiled relaxed in,0.3125
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,profiled strict in,0.3125
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,profiled relaxed,0.3125
+synthetic/fig2_none.sm_90a,it64_rare4,0.0625,profiled strict,0.3125
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,profiled relaxed in,2.0
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,profiled strict in,3.0625
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,profiled relaxed,3.0625
+synthetic/fig2_none.sm_90a,it64_rare48,0.75,profiled strict,3.0625
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,at-use,3.0
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,static relaxed,2.0
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,static strict,4.0625
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,profiled relaxed in,2.0
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,profiled strict in,4.0625
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,profiled relaxed,4.0625
+synthetic/fig2_none.sm_90a,it64_rare64,1.0,profiled strict,4.0625

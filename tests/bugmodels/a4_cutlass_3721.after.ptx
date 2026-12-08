@@ -1,0 +1,255 @@
+// PTX model of a4_cutlass_3721 (CUTLASS #3721), version `after`: PR #3724 on CUTLASS v4.9.0:
+// fence_view_async_shared() after each consumer_wait (C52 :413, :440, :466 after the patch), in
+// every consumer thread, before warpgroup_arrive / wgmma. Otherwise the same as the before model:
+// CUTLASS v4.9.0 (0383f97)
+// example 52, GemmGather with the KernelCpAsyncWarpSpecialized mainloop
+// include/cutlass/gemm/collective/sm90_mma_multistage_gmma_ss_warpspecialized.hpp (C52).
+// Hand-written (agent D, P8 wave 1a); `.loc` lines are C52's and gather_gemm.hpp's own lines.
+// Shape kept: 1 producer warp group, 1 consumer warp group, a 2-stage full/empty mbarrier ring
+// (PipelineAsync). Producer: stage 0 with residue predication (cp.async at :271/:281, or clear()
+// zero-fill st.u16 through a cvta.shared pointer at :274/:284), producer_commit(cpasync_barrier_arrive)
+// at :291 (cp.async.mbarrier.arrive + mbarrier.arrive), then the mainloop (:305/:306 cp.async,
+// :310 commit), then load_tail. Consumer: try_wait/wait :410/:411 -> wgmma :421; mainloop
+// :459/:460 -> wgmma :467 -> wait_group 1 -> consumer_release :475; mma_tail release :498; the
+// epilogue writes global memory only. K_PIPE_MMAS = 1, so the :432 prologue loop is empty (as in
+// the real PTX: two wgmma.fence). One cp.async / one zero-fill store / one wgmma stand for many.
+.version 9.5
+.target sm_90a
+.address_size 64
+
+.extern .shared .align 1024 .b8 smem_buf[];
+
+.visible .entry ex52_GemmGather_MainloopSm90CpAsyncGmmaWarpSpecialized(
+	.param .u64 p_A,
+	.param .u64 p_D,
+	.param .u32 p_ktiles,
+	.param .u32 p_residue
+)
+.maxntid 256, 1, 1
+{
+	.reg .pred 	%p<24>;
+	.reg .b16 	%rs<4>;
+	.reg .b32 	%r<64>;
+	.reg .b64 	%rd<32>;
+	.reg .f32 	%f<9>;
+
+	.loc	1 227 3
+	ld.param.u64 	%rd1, [p_A];
+	ld.param.u64 	%rd2, [p_D];
+	ld.param.u32 	%r1, [p_ktiles];
+	ld.param.u32 	%r2, [p_residue];
+	mov.u32 	%r3, %tid.x;
+	mov.u32 	%r4, smem_buf;              // smem_A / smem_B stages
+	add.s32 	%r5, %r4, 98304;            // full_barrier[0..1]
+	add.s32 	%r6, %r4, 98320;            // empty_barrier[0..1]
+	shr.u32 	%r7, %r3, 7;                // warp group index
+	and.b32 	%r8, %r3, 127;              // thread index in the warp group
+	setp.eq.s32 	%p1, %r3, 0;
+	.loc	1 264 5
+	@!%p1 bra 	$L__INIT_DONE;
+	mbarrier.init.shared::cta.b64 	[%r5], 128;
+	add.s32 	%r9, %r5, 8;
+	mbarrier.init.shared::cta.b64 	[%r9], 128;
+	mbarrier.init.shared::cta.b64 	[%r6], 128;
+	add.s32 	%r10, %r6, 8;
+	mbarrier.init.shared::cta.b64 	[%r10], 128;
+$L__INIT_DONE:
+	fence.mbarrier_init.release.cluster;
+	.loc	1 338 5
+	bar.sync 	0;
+	.loc	1 344 5
+	setp.ne.s32 	%p2, %r7, 0;
+	@%p2 bra 	$L__CONSUMER;
+
+	// ---------------- producer warp group: CollectiveMma::load (C52:263-314)
+	mov.u32 	%r11, 0;                    // write stage
+	mov.u32 	%r12, 1;                    // producer start phase
+	.loc	2 263 7
+$L__ACQ0:
+	shl.b32 	%r13, %r11, 3;
+	add.s32 	%r14, %r6, %r13;
+	mbarrier.try_wait.parity.shared::cta.b64 	%p3, [%r14], %r12;
+	@!%p3 bra 	$L__ACQ0;
+	mul.lo.s32 	%r15, %r8, 16;
+	add.s32 	%r16, %r4, %r15;            // tAsA(_,_,k,write_stage)
+	add.s32 	%r17, %r16, 32768;          // tBsB(_,_,k,write_stage)
+	.loc	2 270 9
+	setp.lt.s32 	%p4, %r2, 0;            // blk_k coord < residue_k ?
+	@%p4 bra 	$L__CLEAR_A;
+	.loc	2 271 11
+	.loc	10 104 5, function_name $L__info_string0, inlined_at 2 271 11
+	cp.async.ca.shared.global.L2::128B [%r16], [%rd1], 16, 16;
+	bra.uni 	$L__B0;
+$L__CLEAR_A:
+	.loc	2 274 11
+	cvt.u64.u32 	%rd3, %r16;
+	cvta.shared.u64 	%rd4, %rd3;
+	mov.u16 	%rs1, 0;
+	.loc	9 73 5, function_name $L__info_string1, inlined_at 2 274 11
+	st.u16 	[%rd4], %rs1;
+$L__B0:
+	.loc	2 280 9
+	@%p4 bra 	$L__CLEAR_B;
+	.loc	2 281 11
+	.loc	10 104 5, function_name $L__info_string0, inlined_at 2 281 11
+	cp.async.ca.shared.global.L2::128B [%r17], [%rd1], 16, 16;
+	bra.uni 	$L__COMMIT0;
+$L__CLEAR_B:
+	.loc	2 284 11
+	cvt.u64.u32 	%rd5, %r17;
+	cvta.shared.u64 	%rd6, %rd5;
+	.loc	9 73 5, function_name $L__info_string1, inlined_at 2 284 11
+	st.u16 	[%rd6], %rs1;
+$L__COMMIT0:
+	.loc	2 291 7
+	add.s32 	%r18, %r5, %r13;
+	.loc	7 823 3, function_name $L__info_string2, inlined_at 2 291 7
+	cp.async.mbarrier.arrive.shared::cta.b64 	[%r18];
+	.loc	5 1213 5, function_name $L__info_string3, inlined_at 2 291 7
+	mbarrier.arrive.shared::cta.b64 	%rd7, [%r18];
+	.loc	2 294 7
+	xor.b32 	%r11, %r11, 1;
+	add.s32 	%r19, %r1, -1;              // --k_tile_count
+	.loc	2 299 5
+	setp.lt.s32 	%p5, %r19, 1;
+	@%p5 bra 	$L__TAIL;
+$L__MAIN_P:
+	.loc	2 301 7
+	shl.b32 	%r13, %r11, 3;
+	add.s32 	%r14, %r6, %r13;
+$L__ACQ:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p6, [%r14], %r12;
+	@!%p6 bra 	$L__ACQ;
+	mul.lo.s32 	%r20, %r11, 16384;
+	add.s32 	%r21, %r16, %r20;
+	add.s32 	%r22, %r17, %r20;
+	.loc	2 305 7
+	.loc	10 104 5, function_name $L__info_string0, inlined_at 2 305 7
+	cp.async.ca.shared.global.L2::128B [%r21], [%rd1], 16, 16;
+	.loc	2 306 7
+	.loc	10 104 5, function_name $L__info_string0, inlined_at 2 306 7
+	cp.async.ca.shared.global.L2::128B [%r22], [%rd1], 16, 16;
+	.loc	2 310 7
+	add.s32 	%r18, %r5, %r13;
+	.loc	7 823 3, function_name $L__info_string2, inlined_at 2 310 7
+	cp.async.mbarrier.arrive.shared::cta.b64 	[%r18];
+	.loc	5 1213 5, function_name $L__info_string3, inlined_at 2 310 7
+	mbarrier.arrive.shared::cta.b64 	%rd8, [%r18];
+	.loc	2 313 7
+	xor.b32 	%r11, %r11, 1;
+	xor.b32 	%r12, %r12, %r11;
+	add.s32 	%r19, %r19, -1;
+	setp.gt.s32 	%p7, %r19, 0;
+	@%p7 bra 	$L__MAIN_P;
+$L__TAIL:
+	.loc	2 329 5
+	shl.b32 	%r13, %r11, 3;
+	add.s32 	%r14, %r6, %r13;
+$L__TAILW:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p8, [%r14], %r12;
+	@!%p8 bra 	$L__TAILW;
+	bra.uni 	$L__EXIT;
+
+	// ---------------- consumer warp group: CollectiveMma::mma (C52:338-483) + mma_tail
+$L__CONSUMER:
+	mov.u32 	%r30, 0;                    // read stage
+	mov.u32 	%r31, 0;                    // read phase
+	cvt.u64.u32 	%rd10, %r4;             // descriptor of sA
+	add.s64 	%rd11, %rd10, 32768;        // descriptor of sB
+	.loc	2 410 7
+$L__W0:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p10, [%r5], %r31;
+	.loc	2 411 7
+	@!%p10 bra 	$L__W0;
+	.loc	2 413 7
+	.loc	7 790 5, function_name $L__info_string6, inlined_at 2 413 7
+	fence.proxy.async.shared::cta;
+	.loc	2 417 7
+	wgmma.fence.sync.aligned;
+	.loc	2 423 9
+	.loc	8 1597 5, function_name $L__info_string4, inlined_at 2 423 9
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd10, %rd11, %p1, 1, 1, 0, 0;
+	.loc	2 427 7
+	wgmma.commit_group.sync.aligned;
+	mov.u32 	%r30, 1;
+	mov.u32 	%r32, 0;                    // release stage
+	add.s32 	%r33, %r1, -1;
+	.loc	2 460 5
+	setp.lt.s32 	%p11, %r33, 1;
+	@%p11 bra 	$L__MMA_TAIL;
+$L__MAIN_C:
+	.loc	2 463 7
+	shl.b32 	%r34, %r30, 3;
+	add.s32 	%r35, %r5, %r34;
+$L__W1:
+	mbarrier.try_wait.parity.shared::cta.b64 	%p12, [%r35], %r31;
+	.loc	2 464 7
+	@!%p12 bra 	$L__W1;
+	.loc	2 466 7
+	.loc	7 790 5, function_name $L__info_string6, inlined_at 2 466 7
+	fence.proxy.async.shared::cta;
+	mul.lo.s32 	%r36, %r30, 16384;
+	cvt.u64.u32 	%rd12, %r36;
+	add.s64 	%rd13, %rd10, %rd12;
+	add.s64 	%rd14, %rd11, %rd12;
+	.loc	2 471 7
+	wgmma.fence.sync.aligned;
+	.loc	2 473 7
+	.loc	8 1597 5, function_name $L__info_string4, inlined_at 2 473 7
+	wgmma.mma_async.sync.aligned.m64n16k16.f32.f16.f16 {%f1, %f2, %f3, %f4, %f5, %f6, %f7, %f8}, %rd13, %rd14, %p1, 1, 1, 0, 0;
+	.loc	2 474 7
+	wgmma.commit_group.sync.aligned;
+	.loc	2 477 7
+	wgmma.wait_group.sync.aligned 1;
+	.loc	2 481 7
+	shl.b32 	%r37, %r32, 3;
+	add.s32 	%r38, %r6, %r37;
+	.loc	7 498 7, function_name $L__info_string5, inlined_at 2 481 7
+	mbarrier.arrive.shared::cta.b64 	%rd15, [%r38];
+	.loc	2 484 7
+	xor.b32 	%r30, %r30, 1;
+	xor.b32 	%r32, %r32, 1;
+	xor.b32 	%r31, %r31, %r30;
+	add.s32 	%r33, %r33, -1;
+	setp.gt.s32 	%p13, %r33, 0;
+	@%p13 bra 	$L__MAIN_C;
+$L__MMA_TAIL:
+	.loc	2 501 5
+	wgmma.wait_group.sync.aligned 0;
+	.loc	2 504 7
+	shl.b32 	%r37, %r32, 3;
+	add.s32 	%r38, %r6, %r37;
+	.loc	7 498 7, function_name $L__info_string5, inlined_at 2 504 7
+	mbarrier.arrive.shared::cta.b64 	%rd16, [%r38];
+	.loc	1 402 7
+	mov.b32 	%r39, %f1;
+	st.global.u32 	[%rd2], %r39;       // epilogue: registers -> global (scatter), no shared memory
+$L__EXIT:
+	.loc	1 416 3
+	ret;
+
+}
+	.file	1 "third_party/cutlass/examples/52_hopper_gather_scatter_fusion/gather_gemm.hpp"
+	.file	2 "third_party/cutlass/include/cutlass/gemm/collective/sm90_mma_multistage_gmma_ss_warpspecialized.hpp"
+	.file	5 "third_party/cutlass/include/cutlass/pipeline/sm90_pipeline.hpp"
+	.file	7 "third_party/cutlass/include/cutlass/arch/barrier.h"
+	.file	8 "third_party/cutlass/include/cute/arch/mma_sm90_gmma.hpp"
+	.file	9 "third_party/cutlass/include/cute/algorithm/fill.hpp"
+	.file	10 "third_party/cutlass/include/cute/arch/copy_sm80.hpp"
+	.section	.debug_str
+	{
+$L__info_string0:
+.b8 95,0
+$L__info_string1:
+.b8 95,0
+$L__info_string2:
+.b8 95,0
+$L__info_string3:
+.b8 95,0
+$L__info_string4:
+.b8 95,0
+$L__info_string5:
+.b8 95,0
+$L__info_string6:
+.b8 95,0
+	}
